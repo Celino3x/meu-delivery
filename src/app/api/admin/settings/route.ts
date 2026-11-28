@@ -22,6 +22,8 @@ export async function PUT(req: Request) {
         logoUrl: body.logoUrl,
         whatsappNumber: body.whatsappNumber,
         freeShippingThreshold: freeShippingThreshold,
+        isOpen: body.isOpen ?? true,            // <--- SALVANDO O STATUS AQUI
+        statusMessage: body.statusMessage || '', // <--- SALVANDO A MENSAGEM AQUI
       },
       create: {
         id: "singleton",
@@ -31,6 +33,8 @@ export async function PUT(req: Request) {
         logoUrl: body.logoUrl,
         whatsappNumber: body.whatsappNumber,
         freeShippingThreshold: freeShippingThreshold,
+        isOpen: body.isOpen ?? true,            // <--- SALVANDO O STATUS AQUI
+        statusMessage: body.statusMessage || '', // <--- SALVANDO A MENSAGEM AQUI
       },
     })
 
