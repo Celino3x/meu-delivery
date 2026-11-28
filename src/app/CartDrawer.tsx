@@ -7,10 +7,8 @@ export default function CartDrawer({ onClose, primaryColor, settings, suggestedP
   const cart = useCartStore()
   const [step, setStep] = useState<'cart' | 'checkout'>('cart')
   
-  // Controle de tela de sucesso
   const [orderCreated, setOrderCreated] = useState<any>(null)
 
-  // Estados do Formulário
   const [name, setName] = useState('')
   const [phone, setPhone] = useState('')
   const [cep, setCep] = useState('')
@@ -21,12 +19,10 @@ export default function CartDrawer({ onClose, primaryColor, settings, suggestedP
   const [complement, setComplement] = useState('')
   const [payment, setPayment] = useState('PIX')
   
-  // Estados do Cupom
   const [couponCode, setCouponCode] = useState('')
   const [appliedCoupon, setAppliedCoupon] = useState<any>(null)
   const [loadingCoupon, setLoadingCoupon] = useState(false)
 
-  // Estados de Entrega
   const [loadingCep, setLoadingCep] = useState(false)
   const [loadingGps, setLoadingGps] = useState(false)
   const [isRedirecting, setIsRedirecting] = useState(false)
@@ -55,7 +51,6 @@ export default function CartDrawer({ onClose, primaryColor, settings, suggestedP
     }
   }, [isFreeShipping, step])
 
-  // 1. Busca apenas o CEP e mostra o campo de número
   const fetchCep = async () => {
     if (!cep || cep.length < 8) return alert('Digite um CEP válido primeiro.')
     setLoadingCep(true)
@@ -76,7 +71,6 @@ export default function CartDrawer({ onClose, primaryColor, settings, suggestedP
     }
   }
 
-  // 2. Calcula a taxa com base no CEP + Número
   const calculateFee = async () => {
     if (!addressNumber) return alert('Por favor, digite o número da casa.')
     
@@ -106,7 +100,6 @@ export default function CartDrawer({ onClose, primaryColor, settings, suggestedP
     }
   }
 
-  // 3. Pega a localização GPS do celular
   const handleGetLocation = () => {
     if (!navigator.geolocation) {
       return alert('Seu navegador não suporta geolocalização.')
@@ -118,7 +111,6 @@ export default function CartDrawer({ onClose, primaryColor, settings, suggestedP
         const { latitude, longitude } = position.coords
         setCoordinates({ lat: latitude, lng: longitude })
         
-        // Simulação de taxa por GPS (idealmente você chamaria uma API de geocodificação reversa aqui)
         setDistance(5) 
         setDeliveryFee(isFreeShipping ? 0 : 10.00) 
         
@@ -175,7 +167,6 @@ export default function CartDrawer({ onClose, primaryColor, settings, suggestedP
       : 'Endereço via GPS'
 
     try {
-      // 1. SALVAR NO BANCO E PEGAR O CÓDIGO DO PEDIDO
       const res = await fetch('/api/orders', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -198,9 +189,8 @@ export default function CartDrawer({ onClose, primaryColor, settings, suggestedP
       })
       
       const orderData = await res.json()
-      setOrderCreated(orderData) // <--- ATIVA A TELA DE SUCESSO
+      setOrderCreated(orderData)
 
-      // 2. PREPARAR MENSAGEM DO WHATSAPP
       let message = `*NOVO PEDIDO #${orderData.code}*\n\n*Cliente:* ${name}\n*Telefone:* ${phone}\n`
       if (!isFreeShipping) {
          message += `*Endereço:* ${fullAddress}\n`
@@ -213,8 +203,16 @@ export default function CartDrawer({ onClose, primaryColor, settings, suggestedP
       message += `\n*ITENS:*\n`
       cart.items.forEach(item => {
         message += `*${item.quantity}x ${item.name}*\n`
-        if (item.selectedOptions?.length > 0) item.selectedOptions.forEach(opt => message += `   + ${opt.name}\n`)
-        message += `   R$ ${((item.price + (item.selectedOptions?.reduce((a, b) => a + b.price, 0) || 0)) * item.quantity).toFixed(2)}\n`
+        
+        // CORREÇÃO DO TYPESCRIPT AQUI:
+        if (item.selectedOptions && item.selectedOptions.length > 0) {
+          item.selectedOptions.forEach((opt: any) => {
+            message += `   + ${opt.name}\n`
+          })
+        }
+        
+        const optTotal = item.selectedOptions?.reduce((a: any, b: any) => a + b.price, 0) || 0
+        message += `   R$ ${((item.price + optTotal) * item.quantity).toFixed(2)}\n`
       })
 
       message += `\n*Subtotal:* R$ ${subtotal.toFixed(2)}\n`
@@ -228,7 +226,6 @@ export default function CartDrawer({ onClose, primaryColor, settings, suggestedP
       
       cart.clearCart()
       
-      // Abre o WhatsApp após um pequeno delay para o usuário ver a tela de sucesso
       setTimeout(() => { window.location.assign(url) }, 1500)
 
     } catch (error) {
@@ -247,7 +244,6 @@ export default function CartDrawer({ onClose, primaryColor, settings, suggestedP
     })
   }
 
-  // TELA DE SUCESSO (RECIBO)
   if (orderCreated) {
     return (
       <div className="fixed inset-0 z-[9999] w-screen h-screen flex items-end sm:items-center justify-center bg-black/60 backdrop-blur-sm p-4">
@@ -266,7 +262,6 @@ export default function CartDrawer({ onClose, primaryColor, settings, suggestedP
           <div className="flex flex-col gap-3">
              <button 
               onClick={() => {
-                // Caso o redirecionamento automático falhe, o cliente pode clicar aqui
                 const rawPhone = settings?.whatsappNumber || '5511999999999'
                 const cleanPhone = rawPhone.replace(/\D/g, '') 
                 window.location.assign(`https://wa.me/${cleanPhone}?text=Olá, acabei de fazer o pedido #${orderCreated.code}`)
@@ -285,14 +280,12 @@ export default function CartDrawer({ onClose, primaryColor, settings, suggestedP
     )
   }
 
-  // TELA NORMAL DO CARRINHO
   return (
     <div className="fixed inset-0 z-[9999] w-screen h-screen flex justify-end bg-black/60 backdrop-blur-sm">
       <button type="button" aria-label="Fechar" onClick={onClose} className="absolute inset-0 w-full h-full cursor-default bg-transparent" />
       
       <div className="relative bg-[#FAF7F2] w-full max-w-md h-full flex flex-col animate-in slide-in-from-right-full duration-300 shadow-2xl">
         
-        {/* Header */}
         <div className="p-5 bg-white border-b border-[#1C1917]/10 flex justify-between items-center">
           <h2 className="font-serif text-xl font-bold flex items-center gap-2">
             {step === 'cart' ? <><ShoppingBag size={20} style={{ color: primaryColor }} /> Sua Sacola</> : <><MapPin size={20} style={{ color: primaryColor }} /> Finalizar</>}
@@ -302,7 +295,6 @@ export default function CartDrawer({ onClose, primaryColor, settings, suggestedP
           </button>
         </div>
 
-        {/* Barra de Frete Grátis */}
         {step === 'cart' && (
           <div className="px-5 py-3 bg-[#E8F0E7] border-b border-[#2D5A27]/15">
             <div className="flex justify-between text-xs font-semibold text-[#2D5A27] mb-1.5">
@@ -314,7 +306,6 @@ export default function CartDrawer({ onClose, primaryColor, settings, suggestedP
           </div>
         )}
 
-        {/* Corpo do Carrinho */}
         <div className="flex-1 overflow-y-auto p-5">
           {step === 'cart' ? (
             cart.items.length === 0 ? (
@@ -325,13 +316,13 @@ export default function CartDrawer({ onClose, primaryColor, settings, suggestedP
             ) : (
               <div className="space-y-4">
                 {cart.items.map((item, index) => {
-                  const itemOptionsTotal = item.selectedOptions?.reduce((a, b) => a + b.price, 0) || 0
+                  const itemOptionsTotal = item.selectedOptions?.reduce((a: any, b: any) => a + b.price, 0) || 0
                   const itemTotal = (item.price + itemOptionsTotal) * item.quantity
                   return (
                     <div key={index} className="flex gap-3 bg-white p-4 rounded-2xl border border-[#1C1917]/10 shadow-sm">
                       <div className="flex-1">
                         <h3 className="font-bold text-base">{item.name}</h3>
-                        {item.selectedOptions?.map((opt, i) => (
+                        {item.selectedOptions?.map((opt: any, i: number) => (
                           <p key={i} className="text-xs text-[#6B655E]">+ {opt.name}</p>
                         ))}
                         <p className="font-bold text-sm mt-2" style={{ color: primaryColor }}>R$ {itemTotal.toFixed(2)}</p>
@@ -363,7 +354,6 @@ export default function CartDrawer({ onClose, primaryColor, settings, suggestedP
               {!isFreeShipping && (
                 <div className="space-y-4 p-4 bg-white rounded-2xl border border-[#1C1917]/10">
                   
-                  {/* OPÇÃO 1: GPS */}
                   <button 
                     type="button" 
                     onClick={handleGetLocation} 
@@ -378,7 +368,6 @@ export default function CartDrawer({ onClose, primaryColor, settings, suggestedP
                     ou digite o CEP
                   </div>
 
-                  {/* OPÇÃO 2: CEP E NÚMERO */}
                   <div>
                     <label className="text-xs font-bold text-[#6B655E] mb-1 block">CEP</label>
                     <div className="flex gap-2">
@@ -441,7 +430,6 @@ export default function CartDrawer({ onClose, primaryColor, settings, suggestedP
             </div>
           )}
 
-          {/* Sugestões de Bebidas/Sobremesas */}
           {step === 'cart' && cart.items.length > 0 && suggestedProducts && suggestedProducts.length > 0 && (
             <div className="mt-8 pt-6 border-t border-[#1C1917]/10">
               <h3 className="font-serif font-bold text-lg mb-3">Que tal complementar?</h3>
@@ -460,11 +448,9 @@ export default function CartDrawer({ onClose, primaryColor, settings, suggestedP
           )}
         </div>
 
-        {/* Rodapé Totais e Cupom */}
         {cart.items.length > 0 && (
           <div className="p-5 border-t border-[#1C1917]/10 bg-white pb-8 sm:pb-5">
             
-            {/* Campo de Cupom */}
             <div className="flex gap-2 mb-4">
               <div className="relative flex-1">
                 <Tag size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#6B655E]" />
