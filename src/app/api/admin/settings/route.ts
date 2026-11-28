@@ -6,18 +6,48 @@ import { authOptions } from "@/lib/auth"
 export async function PUT(req: Request) {
   const session = await getServerSession(authOptions)
   if (!session) return NextResponse.json({ error: "Não autorizado" }, { status: 401 })
+
   try {
     const body = await req.json()
+    
+    // Converte para número caso venha como string
+    const freeShippingThreshold = Number(body.freeShippingThreshold) || 80
+
     const settings = await prisma.storeSettings.upsert({
       where: { id: "singleton" },
-      update: { storeName: body.storeName, primaryColor: body.primaryColor, logoUrl: body.logoUrl },
-      create: { id: "singleton", storeName: body.storeName, primaryColor: body.primaryColor, logoUrl: body.logoUrl, whatsappNumber: "5511999999999" },
+      update: {
+        storeName: body.storeName,
+        slogan: body.slogan,
+        primaryColor: body.primaryColor,
+        logoUrl: body.logoUrl,
+        whatsappNumber: body.whatsappNumber,
+        freeShippingThreshold: freeShippingThreshold,
+      },
+      create: {
+        id: "singleton",
+        storeName: body.storeName,
+        slogan: body.slogan,
+        primaryColor: body.primaryColor,
+        logoUrl: body.logoUrl,
+        whatsappNumber: body.whatsappNumber,
+        freeShippingThreshold: freeShippingThreshold,
+      },
     })
+
     return NextResponse.json(settings)
-  } catch (error) { return NextResponse.json({ error: "Erro" }, { status: 500 }) }
+  } catch (error) {
+    console.error("Erro ao salvar configurações:", error)
+    return NextResponse.json({ error: "Erro ao salvar configurações" }, { status: 500 })
+  }
 }
 
 export async function GET() {
-  const settings = await prisma.storeSettings.findUnique({ where: { id: "singleton" } })
-  return NextResponse.json(settings)
+  try {
+    const settings = await prisma.storeSettings.findUnique({
+      where: { id: "singleton" }
+    })
+    return NextResponse.json(settings)
+  } catch (error) {
+    return NextResponse.json({ error: "Erro ao buscar configurações" }, { status: 500 })
+  }
 }

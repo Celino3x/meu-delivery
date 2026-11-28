@@ -5,9 +5,11 @@ import { useRouter } from 'next/navigation'
 
 export default function AparenciaClient({ initialData }: { initialData: any }) {
   const [storeName, setStoreName] = useState(initialData?.storeName || 'Minha Loja')
+  const [slogan, setSlogan] = useState(initialData?.slogan || '')
   const [primaryColor, setPrimaryColor] = useState(initialData?.primaryColor || '#FF5A1F')
   const [logoUrl, setLogoUrl] = useState(initialData?.logoUrl || '')
   const [whatsappNumber, setWhatsappNumber] = useState(initialData?.whatsappNumber || '')
+  const [freeShippingThreshold, setFreeShippingThreshold] = useState(initialData?.freeShippingThreshold || 80)
   const [loading, setLoading] = useState(false)
   
   const fileInputRef = useRef<HTMLInputElement>(null)
@@ -27,7 +29,14 @@ export default function AparenciaClient({ initialData }: { initialData: any }) {
     await fetch('/api/admin/settings', {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ storeName, primaryColor, logoUrl, whatsappNumber })
+      body: JSON.stringify({ 
+        storeName, 
+        slogan, 
+        primaryColor, 
+        logoUrl, 
+        whatsappNumber, 
+        freeShippingThreshold 
+      })
     })
     setLoading(false)
     router.refresh()
@@ -86,12 +95,34 @@ export default function AparenciaClient({ initialData }: { initialData: any }) {
               </div>
 
               <div>
+                <label className="text-xs font-bold text-[#5A5A66] uppercase tracking-wider mb-2 block">Slogan / Subtítulo</label>
+                <input 
+                  type="text" 
+                  value={slogan} 
+                  onChange={e => setSlogan(e.target.value)}
+                  placeholder="Ex: Pastificio Urbano"
+                  className="w-full px-4 py-3 rounded-xl border border-[#EFEFF3] focus:border-[#FF5A1F] focus:outline-none text-sm" 
+                />
+              </div>
+
+              <div>
                 <label className="text-xs font-bold text-[#5A5A66] uppercase tracking-wider mb-2 block">WhatsApp para Receber Pedidos</label>
                 <input 
                   type="text" 
                   value={whatsappNumber} 
                   onChange={e => setWhatsappNumber(e.target.value)}
                   placeholder="Ex: 5511999999999"
+                  className="w-full px-4 py-3 rounded-xl border border-[#EFEFF3] focus:border-[#FF5A1F] focus:outline-none text-sm" 
+                />
+              </div>
+
+              <div>
+                <label className="text-xs font-bold text-[#5A5A66] uppercase tracking-wider mb-2 block">Meta de Frete Grátis (R$)</label>
+                <input 
+                  type="number" 
+                  value={freeShippingThreshold} 
+                  onChange={e => setFreeShippingThreshold(Number(e.target.value))}
+                  placeholder="80.00"
                   className="w-full px-4 py-3 rounded-xl border border-[#EFEFF3] focus:border-[#FF5A1F] focus:outline-none text-sm" 
                 />
               </div>
@@ -132,7 +163,10 @@ export default function AparenciaClient({ initialData }: { initialData: any }) {
               ) : (
                 <div className="w-8 h-8 rounded-lg" style={{ backgroundColor: primaryColor }}></div>
               )}
-              <div className="font-bold text-sm">{storeName || 'Nome da Loja'}</div>
+              <div>
+                <div className="font-bold text-sm leading-tight">{storeName || 'Nome da Loja'}</div>
+                <div className="text-[10px] text-[#9A9AA8] uppercase tracking-wider">{slogan || 'Subtítulo'}</div>
+              </div>
             </div>
             <div className="p-4 bg-[#FAFAFB]">
               <div className="bg-white p-3 rounded-xl border border-[#EFEFF3] flex gap-3">

@@ -1,33 +1,33 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
 @import "tailwindcss";
 
 :root {
-  --primary: #FF5A1F;
-  --primary-soft: #FFF1EB;
-  --on-primary: #FFFFFF;
-  --ink: #0F0F12;
-  --ink-2: #5A5A66;
-  --ink-3: #9A9AA8;
-  --bg: #FAFAFB;
-  --surface: #FFFFFF;
-  --line: #EFEFF3;
-  --success: #12B76A;
-  --radius-sm: 12px;
-  --radius: 16px;
-  --radius-lg: 22px;
+  /* Cores Editoriais */
+  --cream: #FAF7F2;
+  --sand: #F2ECE1;
+  --terracotta: #C84B31;
+  --terracottaDark: #A63A23;
+  --basil: #2D5A27;
+  --basilLight: #E8F0E7;
+  --charcoal: #1C1917;
+  --warmGray: #6B655E;
+  
+  /* Tokens White-Label */
+  --brand-primary: #C84B31;
+  --surface-bg: #FAF7F2;
+  --surface-card: #FFFFFF;
+  --border-subtle: #E4E4E7;
+  --radius-card: 24px;
+  --radius-control: 16px;
+  --radius-pill: 9999px;
 }
 
 body {
-  background-color: var(--bg);
-  color: var(--ink);
-  font-family: system-ui, -apple-system, sans-serif;
+  background-color: var(--surface-bg);
+  color: var(--charcoal);
+  font-family: 'Plus Jakarta Sans', sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 
-/* Esconde a barra de rolagem nas categorias mas permite rolar */
-.hide-scrollbar::-webkit-scrollbar {
-  display: none;
-}
-.hide-scrollbar {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
-}
+/* Utilitários de Fonte */
+.font-serif { font-family: 'Fraunces', serif; }

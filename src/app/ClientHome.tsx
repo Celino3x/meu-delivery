@@ -1,19 +1,48 @@
 'use client'
-import { useState } from 'react'
-import { Search, ShoppingBag } from 'lucide-react'
+import { useState, useEffect } from 'react'
+import { createPortal } from 'react-dom'
+import { Search, ShoppingBag, MapPin, Clock, Star, UtensilsCrossed } from 'lucide-react'
 import { useCartStore } from '@/store/useCartStore'
 import ProductModal from './ProductModal'
 import CartDrawer from './CartDrawer'
+import BuilderModal from './BuilderModal'
 
-export default function ClientHome({ categories, settings }: { categories: any[], settings: any }) {
+// Adicionado deliveryRates nas props para receber as taxas do banco de dados
+export default function ClientHome({ 
+  categories, 
+  settings, 
+  builderOptions,
+  deliveryRates = [] 
+}: { 
+  categories: any[], 
+  settings: any, 
+  builderOptions: any[],
+  deliveryRates?: any[] 
+}) {
   const [activeCategory, setActiveCategory] = useState(categories[0]?.id)
   const [search, setSearch] = useState('')
   const [selectedProduct, setSelectedProduct] = useState<any>(null)
   const [isCartOpen, setIsCartOpen] = useState(false)
-  
+  const [isBuilderOpen, setIsBuilderOpen] = useState(false)
+  const [mounted, setMounted] = useState(false)
+
   const cart = useCartStore()
   const totalItems = cart.items.reduce((acc, item) => acc + item.quantity, 0)
-  const primaryColor = settings?.primaryColor || '#FF5A1F'
+
+  const brandPrimary = settings?.primaryColor || '#C84B31'
+
+  const heroProduct = categories.flatMap((c: any) => c.products)[0]
+
+  // NOVO: Filtra bebidas e sobremesas para sugerir no carrinho
+  const suggestedProducts = categories
+    .filter(cat => 
+      cat.name.toLowerCase().includes('bebida') || 
+      cat.name.toLowerCase().includes('sobremesa') ||
+      cat.name.toLowerCase().includes('doce')
+    )
+    .flatMap(cat => cat.products)
+
+  useEffect(() => setMounted(true), [])
 
   const filteredCategories = categories.filter(cat => {
     if (search) {
@@ -23,111 +52,206 @@ export default function ClientHome({ categories, settings }: { categories: any[]
   })
 
   return (
-    // MUDANÇA AQUI: Removido 'max-w-md' e adicionado limite só para telas grandes
-    <div className="min-h-screen bg-[#FAFAFB] pb-24 w-full flex flex-col items-center">
-      
-      {/* Container Central - no celular 100%, no PC fica limitado a 1200px */}
-      <div className="w-full max-w-6xl flex flex-col items-center">
-        
-        {/* Header */}
-        <header className="sticky top-0 z-20 w-full bg-white/80 backdrop-blur-md border-b border-[#EFEFF3] p-4 flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl flex items-center justify-center text-white font-bold text-lg overflow-hidden" style={{ backgroundColor: primaryColor }}>
-            {settings?.logoUrl ? <img src={settings.logoUrl} className="w-full h-full object-cover" /> : settings?.storeName?.charAt(0) || 'L'}
-          </div>
-          <div className="flex-1">
-            <h1 className="font-extrabold text-sm">{settings?.storeName || 'Minha Loja'}</h1>
-            <div className="flex items-center gap-1 text-[11px] text-[#5A5A66] mt-0.5">
-              <div className="w-1.5 h-1.5 rounded-full bg-green-500"></div> Aberto agora
+    <div className="min-h-screen pb-24 w-full flex flex-col items-center bg-[#FAF7F2] font-sans text-[#1C1917]">
+
+      <div className="w-full max-w-7xl flex flex-col items-center">
+
+        {/* 1. Header */}
+        <header className="sticky top-0 z-30 w-full h-[72px] bg-[#FAF7F2]/90 backdrop-blur-md border-b border-[#1C1917]/10 px-4 md:px-6 flex items-center justify-between gap-4">
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 rounded-2xl text-white flex items-center justify-center font-serif text-xl font-bold shadow-sm overflow-hidden" style={{ backgroundColor: brandPrimary }}>
+              {settings?.logoUrl ? <img src={settings.logoUrl} className="w-full h-full object-cover" alt="Logo" /> : settings?.storeName?.charAt(0) || 'L'}
+            </div>
+            <div>
+              <h1 className="font-serif text-xl font-bold leading-none">{settings?.storeName || 'Minha Loja'}</h1>
+              <div className="flex items-center gap-1 text-[10px] uppercase tracking-[0.15em] text-[#6B655E] font-semibold mt-1">
+                <span>{settings?.slogan || 'Delivery Online'}</span>
+              </div>
             </div>
           </div>
-          <button onClick={() => setIsCartOpen(true)} className="w-10 h-10 rounded-xl bg-[#F6F6F8] flex items-center justify-center relative">
-            <ShoppingBag size={20} className="text-[#0F0F12]" />
-            {totalItems > 0 && (
-              <span className="absolute -top-1 -right-1 w-5 h-5 rounded-full text-white text-[10px] font-bold flex items-center justify-center border-2 border-white" style={{ backgroundColor: primaryColor }}>
-                {totalItems}
-              </span>
-            )}
+
+          <div className="hidden md:flex items-center gap-2 text-xs font-semibold bg-white border border-[#1C1917]/10 px-4 py-2 rounded-full shadow-sm">
+            <MapPin size={14} style={{ color: brandPrimary }} />
+            <span>Entregar agora</span>
+            <span className="text-[#6B655E]">•</span>
+            <span className="text-[#2D5A27]">25–35 min</span>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => setIsCartOpen(true)}
+            className="flex items-center gap-2 bg-[#1C1917] text-white px-4 py-2.5 rounded-full text-xs font-semibold shadow-sm touch-manipulation"
+          >
+            <ShoppingBag size={16} />
+            <span className="hidden sm:inline">Sacola</span>
+            <span className="px-2 py-0.5 rounded-full text-[10px] font-bold" style={{ backgroundColor: brandPrimary }}>{totalItems}</span>
           </button>
         </header>
 
-        {/* Banner - Largura total no Desktop */}
-        <div className="w-full p-4 md:p-6">
-          <div className="rounded-3xl p-8 md:p-12 text-white relative overflow-hidden flex flex-col justify-center h-48 md:h-64" style={{ background: `linear-gradient(135deg, ${primaryColor}, #E84A10)` }}>
-            <div className="relative z-10">
-              <h2 className="text-2xl md:text-4xl font-extrabold mb-2">Bateu a fome?</h2>
-              <p className="text-sm md:text-lg opacity-90">Peça agora e receba em casa.</p>
+        {/* 2. Hero Section */}
+        <section className="w-full px-4 md:px-6 py-8 md:py-16">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+
+            <div className="lg:col-span-6 space-y-6">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#E8F0E7] text-[#2D5A27] text-xs font-semibold border border-[#2D5A27]/15">
+                <Star size={12} className="fill-current" />
+                <span>Feito com ingredientes selecionados</span>
+              </div>
+
+              <h1 className="font-serif text-4xl sm:text-5xl lg:text-[54px] font-bold leading-[1.08] tracking-tight">
+                Massa artesanal feita hoje, na sua mesa em <span className="italic underline decoration-4 underline-offset-4" style={{ color: brandPrimary, textDecorationColor: `${brandPrimary}50` }}>30 min.</span>
+              </h1>
+
+              <p className="text-[#6B655E] text-base sm:text-lg leading-relaxed max-w-xl">
+                Trefilada no bronze para abraçar cada gota do molho e enviada em embalagem térmica selada que preserva o ponto perfeito até a sua porta.
+              </p>
+
+              <div className="flex flex-col sm:flex-row gap-3.5 pt-2">
+                <a
+                  href="#cardapio"
+                  className="inline-flex items-center justify-center gap-2.5 text-white font-semibold px-7 py-4 rounded-2xl shadow-lg transition-transform hover:-translate-y-0.5 touch-manipulation"
+                  style={{ backgroundColor: brandPrimary }}
+                >
+                  <span>Pedir Pratos Prontos</span>
+                </a>
+                <button
+                  type="button"
+                  onClick={() => setIsBuilderOpen(true)}
+                  className="inline-flex items-center justify-center gap-2.5 bg-white border border-[#1C1917]/15 font-semibold px-7 py-4 rounded-2xl transition-all hover:bg-[#F2ECE1] touch-manipulation"
+                >
+                  <UtensilsCrossed size={20} style={{ color: brandPrimary }} />
+                  <span>Monte sua Massa</span>
+                </button>
+              </div>
+            </div>
+
+            <div className="lg:col-span-6 relative">
+              <div className="relative rounded-[32px] overflow-hidden shadow-xl aspect-[4/3] bg-[#F2ECE1] border border-[#1C1917]/10">
+                {heroProduct?.imageUrl ? (
+                  <img src={heroProduct.imageUrl} alt="Destaque" className="w-full h-full object-cover" />
+                ) : (
+                  <div className="w-full h-full flex items-center justify-center text-6xl opacity-30">🍝</div>
+                )}
+                <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                {heroProduct && (
+                  <div className="absolute bottom-6 left-6 right-6 text-white flex justify-between items-end">
+                    <div>
+                      <span className="text-[10px] uppercase tracking-wider text-amber-300 font-bold block mb-1">Destaque do Chef</span>
+                      <p className="font-serif text-xl font-semibold">{heroProduct.name}</p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setSelectedProduct(heroProduct)}
+                      className="bg-white text-black px-4 py-2 rounded-xl text-sm font-bold shadow-lg touch-manipulation"
+                    >
+                      Ver
+                    </button>
+                  </div>
+                )}
+              </div>
             </div>
           </div>
-        </div>
+        </section>
 
-        {/* Busca e Categorias */}
-        <div className="w-full px-4 md:px-6 flex flex-col md:flex-row gap-4">
-          <div className="flex-1 bg-white rounded-xl flex items-center px-4 py-3 border border-[#EFEFF3] shadow-sm">
-            <Search size={18} className="text-[#9A9AA8] mr-2" />
-            <input 
-              type="text" 
-              placeholder="Buscar no cardápio..." 
-              value={search}
-              onChange={e => setSearch(e.target.value)}
-              className="flex-1 bg-transparent outline-none text-sm"
-            />
-          </div>
-          
-          {!search && (
-            <div className="flex gap-2 overflow-x-auto hide-scrollbar">
+        {/* 3. Cardápio */}
+        <section id="cardapio" className="w-full px-4 md:px-6 py-12">
+          <div className="flex flex-col md:flex-row justify-between items-end gap-4 mb-8">
+            <div>
+              <span className="text-xs font-bold uppercase tracking-widest" style={{ color: brandPrimary }}>Receitas da Casa</span>
+              <h2 className="font-serif text-3xl sm:text-4xl font-bold mt-1">Clássicos do Cardápio</h2>
+            </div>
+
+            <div className="flex gap-2 overflow-x-auto w-full md:w-auto pb-2 md:pb-0 hide-scrollbar touch-pan-x">
               {categories.map(cat => (
-                <button 
+                <button
                   key={cat.id}
+                  type="button"
                   onClick={() => setActiveCategory(cat.id)}
-                  className={`px-4 py-2 rounded-xl text-sm font-bold whitespace-nowrap transition-colors ${activeCategory === cat.id ? 'text-white' : 'bg-white text-[#5A5A66] border border-[#EFEFF3]'}`}
-                  style={activeCategory === cat.id ? { backgroundColor: primaryColor } : {}}
+                  className={`px-5 py-2 rounded-full text-xs font-semibold whitespace-nowrap border transition-colors touch-manipulation ${activeCategory === cat.id ? 'text-white border-transparent' : 'bg-white text-[#6B655E] border-[#1C1917]/10'}`}
+                  style={activeCategory === cat.id ? { backgroundColor: brandPrimary } : {}}
                 >
                   {cat.name}
                 </button>
               ))}
             </div>
-          )}
-        </div>
+          </div>
 
-        {/* MUDANÇA AQUI: Grid de Produtos Responsivo */}
-        <div className="w-full p-4 md:p-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-          {filteredCategories.map(category => (
-            category.products.map((product: any) => (
-              <div key={product.id} onClick={() => setSelectedProduct(product)} className="bg-white p-3 rounded-2xl border border-[#EFEFF3] flex gap-4 cursor-pointer hover:shadow-md transition-shadow">
-                <div className="w-24 h-24 rounded-xl bg-[#F6F6F8] overflow-hidden flex-shrink-0">
-                  {product.imageUrl ? (
-                    <img src={product.imageUrl} alt={product.name} className="w-full h-full object-cover" />
-                  ) : (
-                    <div className="w-full h-full flex items-center justify-center text-3xl">🍽️</div>
-                  )}
-                </div>
-                <div className="flex-1 flex flex-col justify-center">
-                  <h3 className="font-bold text-base">{product.name}</h3>
-                  <p className="text-xs text-[#9A9AA8] line-clamp-2 mt-1">{product.description}</p>
-                  <p className="font-extrabold text-base mt-2" style={{ color: primaryColor }}>R$ {product.price.toFixed(2)}</p>
-                </div>
-              </div>
-            ))
-          ))}
-        </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {filteredCategories.map(category => (
+              category.products.map((product: any) => (
+                <article
+                  key={product.id}
+                  role="button"
+                  tabIndex={0}
+                  onClick={() => setSelectedProduct(product)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault()
+                      setSelectedProduct(product)
+                    }
+                  }}
+                  className="w-full text-left bg-white rounded-3xl border border-[#1C1917]/10 overflow-hidden flex flex-col hover:shadow-xl transition-shadow cursor-pointer group touch-manipulation"
+                >
+                  <div className="w-full aspect-[16/10] bg-[#F2ECE1] relative overflow-hidden">
+                    {product.imageUrl ? (
+                      <img src={product.imageUrl} alt={product.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                    ) : (
+                      <div className="w-full h-full flex items-center justify-center text-4xl opacity-30">🍝</div>
+                    )}
+                    <div className="absolute top-3 right-3 bg-white/90 backdrop-blur-sm px-2.5 py-1 rounded-full text-[10px] font-bold flex items-center gap-1 shadow-sm">
+                      <Clock size={12} style={{ color: brandPrimary }} />
+                      <span>25 min</span>
+                    </div>
+                  </div>
 
-        {/* Modais (que já estavam criados) */}
-        {selectedProduct && (
-          <ProductModal 
-            product={selectedProduct} 
-            onClose={() => setSelectedProduct(null)} 
-            primaryColor={primaryColor}
-          />
-        )}
+                  <div className="p-5 flex flex-col flex-1">
+                    <h3 className="font-serif text-xl font-bold leading-snug">{product.name}</h3>
+                    <p className="text-xs text-[#6B655E] mt-1 line-clamp-2 flex-1">{product.description}</p>
 
-        {isCartOpen && (
-          <CartDrawer 
-            onClose={() => setIsCartOpen(false)} 
-            primaryColor={primaryColor}
-            settings={settings}
-          />
-        )}
+                    <div className="flex items-center justify-between mt-4 pt-4 border-t border-[#1C1917]/5">
+                      <p className="font-serif text-xl font-bold">R$ {Number(product.price).toFixed(2)}</p>
+                      <div className="w-10 h-10 rounded-xl bg-[#F2ECE1] flex items-center justify-center font-bold" style={{ color: brandPrimary }}>
+                        +
+                      </div>
+                    </div>
+                  </div>
+                </article>
+              ))
+            ))}
+          </div>
+        </section>
+
       </div>
+
+      {/* MODAIS COM PORTAL */}
+      {mounted && selectedProduct && createPortal(
+        <ProductModal
+          product={selectedProduct}
+          onClose={() => setSelectedProduct(null)}
+          primaryColor={brandPrimary}
+        />,
+        document.body
+      )}
+
+      {mounted && isCartOpen && createPortal(
+        <CartDrawer
+          onClose={() => setIsCartOpen(false)}
+          primaryColor={brandPrimary}
+          settings={settings}
+          suggestedProducts={suggestedProducts} // <--- NOVO: Passando bebidas/sobremesas
+          deliveryRates={deliveryRates}         // <--- NOVO: Passando as taxas para o cálculo
+        />,
+        document.body
+      )}
+
+      {mounted && isBuilderOpen && createPortal(
+        <BuilderModal
+          options={builderOptions}
+          onClose={() => setIsBuilderOpen(false)}
+          primaryColor={brandPrimary}
+        />,
+        document.body
+      )}
     </div>
   )
 }

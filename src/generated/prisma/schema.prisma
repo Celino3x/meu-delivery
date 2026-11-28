@@ -118,10 +118,50 @@ model OrderItem {
 }
 
 model StoreSettings {
-  id             String   @id @default("singleton")
-  storeName      String
-  whatsappNumber String
-  primaryColor   String   @default("#FF5A1F")
-  logoUrl        String?
-  updatedAt      DateTime @updatedAt
+  id                    String   @id @default("singleton")
+  storeName             String
+  slogan                String? // <-- Adicionado (Subtítulo)
+  whatsappNumber        String
+  primaryColor          String   @default("#FF5A1F")
+  logoUrl               String?
+  freeShippingThreshold Decimal  @default(80.00) @db.Decimal(10, 2) // <-- Adicionado (Meta de Frete Grátis)
+  updatedAt             DateTime @updatedAt
+}
+
+// --- MODELOS DO CONSTRUTOR DE MASSAS ---
+
+enum BuilderStepType {
+  FORMATO // Ex: Espaguete, Penne
+  MOLHO // Ex: Bolonhesa, Branco
+  BASE // Ex: Azeite, Manteiga
+  EXTRAS // Ex: Bacon, Frango
+  FINALIZACAO // Ex: Queijo, Salsinha
+}
+
+model BuilderOption {
+  id        String          @id @default(cuid())
+  name      String
+  price     Decimal         @default(0) @db.Decimal(10, 2)
+  stepType  BuilderStepType
+  active    Boolean         @default(true)
+  sortOrder Int             @default(0)
+  createdAt DateTime        @default(now())
+}
+
+// --- MODELO NOVO: TAXAS DE ENTREGA POR DISTÂNCIA ---
+model DeliveryRate {
+  id        String   @id @default(cuid())
+  minKm     Float // Ex: 0
+  maxKm     Float // Ex: 3
+  fee       Decimal  @db.Decimal(10, 2) // Ex: 5.00
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now())
+}
+
+model Coupon {
+  id              String   @id @default(cuid())
+  code            String   @unique // Ex: BEMVINDO10
+  discountPercent Decimal  @db.Decimal(5, 2) // Ex: 10.00 (para 10%)
+  active          Boolean  @default(true)
+  createdAt       DateTime @default(now())
 }

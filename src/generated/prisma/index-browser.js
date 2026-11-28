@@ -199,10 +199,39 @@ exports.Prisma.OrderItemScalarFieldEnum = {
 exports.Prisma.StoreSettingsScalarFieldEnum = {
   id: 'id',
   storeName: 'storeName',
+  slogan: 'slogan',
   whatsappNumber: 'whatsappNumber',
   primaryColor: 'primaryColor',
   logoUrl: 'logoUrl',
+  freeShippingThreshold: 'freeShippingThreshold',
   updatedAt: 'updatedAt'
+};
+
+exports.Prisma.BuilderOptionScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  price: 'price',
+  stepType: 'stepType',
+  active: 'active',
+  sortOrder: 'sortOrder',
+  createdAt: 'createdAt'
+};
+
+exports.Prisma.DeliveryRateScalarFieldEnum = {
+  id: 'id',
+  minKm: 'minKm',
+  maxKm: 'maxKm',
+  fee: 'fee',
+  active: 'active',
+  createdAt: 'createdAt'
+};
+
+exports.Prisma.CouponScalarFieldEnum = {
+  id: 'id',
+  code: 'code',
+  discountPercent: 'discountPercent',
+  active: 'active',
+  createdAt: 'createdAt'
 };
 
 exports.Prisma.SortOrder = {
@@ -245,6 +274,14 @@ exports.OrderStatus = exports.$Enums.OrderStatus = {
   CANCELED: 'CANCELED'
 };
 
+exports.BuilderStepType = exports.$Enums.BuilderStepType = {
+  FORMATO: 'FORMATO',
+  MOLHO: 'MOLHO',
+  BASE: 'BASE',
+  EXTRAS: 'EXTRAS',
+  FINALIZACAO: 'FINALIZACAO'
+};
+
 exports.Prisma.ModelName = {
   User: 'User',
   Category: 'Category',
@@ -253,7 +290,10 @@ exports.Prisma.ModelName = {
   ProductOption: 'ProductOption',
   Order: 'Order',
   OrderItem: 'OrderItem',
-  StoreSettings: 'StoreSettings'
+  StoreSettings: 'StoreSettings',
+  BuilderOption: 'BuilderOption',
+  DeliveryRate: 'DeliveryRate',
+  Coupon: 'Coupon'
 };
 
 /**

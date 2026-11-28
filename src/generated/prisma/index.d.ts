@@ -53,6 +53,21 @@ export type OrderItem = $Result.DefaultSelection<Prisma.$OrderItemPayload>
  * 
  */
 export type StoreSettings = $Result.DefaultSelection<Prisma.$StoreSettingsPayload>
+/**
+ * Model BuilderOption
+ * 
+ */
+export type BuilderOption = $Result.DefaultSelection<Prisma.$BuilderOptionPayload>
+/**
+ * Model DeliveryRate
+ * 
+ */
+export type DeliveryRate = $Result.DefaultSelection<Prisma.$DeliveryRatePayload>
+/**
+ * Model Coupon
+ * 
+ */
+export type Coupon = $Result.DefaultSelection<Prisma.$CouponPayload>
 
 /**
  * Enums
@@ -95,6 +110,17 @@ export const FulfillmentType: {
 
 export type FulfillmentType = (typeof FulfillmentType)[keyof typeof FulfillmentType]
 
+
+export const BuilderStepType: {
+  FORMATO: 'FORMATO',
+  MOLHO: 'MOLHO',
+  BASE: 'BASE',
+  EXTRAS: 'EXTRAS',
+  FINALIZACAO: 'FINALIZACAO'
+};
+
+export type BuilderStepType = (typeof BuilderStepType)[keyof typeof BuilderStepType]
+
 }
 
 export type Role = $Enums.Role
@@ -112,6 +138,10 @@ export const PaymentMethod: typeof $Enums.PaymentMethod
 export type FulfillmentType = $Enums.FulfillmentType
 
 export const FulfillmentType: typeof $Enums.FulfillmentType
+
+export type BuilderStepType = $Enums.BuilderStepType
+
+export const BuilderStepType: typeof $Enums.BuilderStepType
 
 /**
  * ##  Prisma Client ʲˢ
@@ -313,6 +343,36 @@ export class PrismaClient<
     * ```
     */
   get storeSettings(): Prisma.StoreSettingsDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.builderOption`: Exposes CRUD operations for the **BuilderOption** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more BuilderOptions
+    * const builderOptions = await prisma.builderOption.findMany()
+    * ```
+    */
+  get builderOption(): Prisma.BuilderOptionDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.deliveryRate`: Exposes CRUD operations for the **DeliveryRate** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more DeliveryRates
+    * const deliveryRates = await prisma.deliveryRate.findMany()
+    * ```
+    */
+  get deliveryRate(): Prisma.DeliveryRateDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.coupon`: Exposes CRUD operations for the **Coupon** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Coupons
+    * const coupons = await prisma.coupon.findMany()
+    * ```
+    */
+  get coupon(): Prisma.CouponDelegate<ExtArgs, ClientOptions>;
 }
 
 export namespace Prisma {
@@ -767,7 +827,10 @@ export namespace Prisma {
     ProductOption: 'ProductOption',
     Order: 'Order',
     OrderItem: 'OrderItem',
-    StoreSettings: 'StoreSettings'
+    StoreSettings: 'StoreSettings',
+    BuilderOption: 'BuilderOption',
+    DeliveryRate: 'DeliveryRate',
+    Coupon: 'Coupon'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -783,7 +846,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "user" | "category" | "product" | "productOptionGroup" | "productOption" | "order" | "orderItem" | "storeSettings"
+      modelProps: "user" | "category" | "product" | "productOptionGroup" | "productOption" | "order" | "orderItem" | "storeSettings" | "builderOption" | "deliveryRate" | "coupon"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -1379,6 +1442,228 @@ export namespace Prisma {
           }
         }
       }
+      BuilderOption: {
+        payload: Prisma.$BuilderOptionPayload<ExtArgs>
+        fields: Prisma.BuilderOptionFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.BuilderOptionFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BuilderOptionPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.BuilderOptionFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BuilderOptionPayload>
+          }
+          findFirst: {
+            args: Prisma.BuilderOptionFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BuilderOptionPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.BuilderOptionFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BuilderOptionPayload>
+          }
+          findMany: {
+            args: Prisma.BuilderOptionFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BuilderOptionPayload>[]
+          }
+          create: {
+            args: Prisma.BuilderOptionCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BuilderOptionPayload>
+          }
+          createMany: {
+            args: Prisma.BuilderOptionCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.BuilderOptionCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BuilderOptionPayload>[]
+          }
+          delete: {
+            args: Prisma.BuilderOptionDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BuilderOptionPayload>
+          }
+          update: {
+            args: Prisma.BuilderOptionUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BuilderOptionPayload>
+          }
+          deleteMany: {
+            args: Prisma.BuilderOptionDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.BuilderOptionUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.BuilderOptionUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BuilderOptionPayload>[]
+          }
+          upsert: {
+            args: Prisma.BuilderOptionUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BuilderOptionPayload>
+          }
+          aggregate: {
+            args: Prisma.BuilderOptionAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateBuilderOption>
+          }
+          groupBy: {
+            args: Prisma.BuilderOptionGroupByArgs<ExtArgs>
+            result: $Utils.Optional<BuilderOptionGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.BuilderOptionCountArgs<ExtArgs>
+            result: $Utils.Optional<BuilderOptionCountAggregateOutputType> | number
+          }
+        }
+      }
+      DeliveryRate: {
+        payload: Prisma.$DeliveryRatePayload<ExtArgs>
+        fields: Prisma.DeliveryRateFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.DeliveryRateFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DeliveryRatePayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.DeliveryRateFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DeliveryRatePayload>
+          }
+          findFirst: {
+            args: Prisma.DeliveryRateFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DeliveryRatePayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.DeliveryRateFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DeliveryRatePayload>
+          }
+          findMany: {
+            args: Prisma.DeliveryRateFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DeliveryRatePayload>[]
+          }
+          create: {
+            args: Prisma.DeliveryRateCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DeliveryRatePayload>
+          }
+          createMany: {
+            args: Prisma.DeliveryRateCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.DeliveryRateCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DeliveryRatePayload>[]
+          }
+          delete: {
+            args: Prisma.DeliveryRateDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DeliveryRatePayload>
+          }
+          update: {
+            args: Prisma.DeliveryRateUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DeliveryRatePayload>
+          }
+          deleteMany: {
+            args: Prisma.DeliveryRateDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.DeliveryRateUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.DeliveryRateUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DeliveryRatePayload>[]
+          }
+          upsert: {
+            args: Prisma.DeliveryRateUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DeliveryRatePayload>
+          }
+          aggregate: {
+            args: Prisma.DeliveryRateAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateDeliveryRate>
+          }
+          groupBy: {
+            args: Prisma.DeliveryRateGroupByArgs<ExtArgs>
+            result: $Utils.Optional<DeliveryRateGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.DeliveryRateCountArgs<ExtArgs>
+            result: $Utils.Optional<DeliveryRateCountAggregateOutputType> | number
+          }
+        }
+      }
+      Coupon: {
+        payload: Prisma.$CouponPayload<ExtArgs>
+        fields: Prisma.CouponFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.CouponFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CouponPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.CouponFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CouponPayload>
+          }
+          findFirst: {
+            args: Prisma.CouponFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CouponPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.CouponFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CouponPayload>
+          }
+          findMany: {
+            args: Prisma.CouponFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CouponPayload>[]
+          }
+          create: {
+            args: Prisma.CouponCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CouponPayload>
+          }
+          createMany: {
+            args: Prisma.CouponCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.CouponCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CouponPayload>[]
+          }
+          delete: {
+            args: Prisma.CouponDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CouponPayload>
+          }
+          update: {
+            args: Prisma.CouponUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CouponPayload>
+          }
+          deleteMany: {
+            args: Prisma.CouponDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.CouponUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.CouponUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CouponPayload>[]
+          }
+          upsert: {
+            args: Prisma.CouponUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CouponPayload>
+          }
+          aggregate: {
+            args: Prisma.CouponAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateCoupon>
+          }
+          groupBy: {
+            args: Prisma.CouponGroupByArgs<ExtArgs>
+            result: $Utils.Optional<CouponGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.CouponCountArgs<ExtArgs>
+            result: $Utils.Optional<CouponCountAggregateOutputType> | number
+          }
+        }
+      }
     }
   } & {
     other: {
@@ -1510,6 +1795,9 @@ export namespace Prisma {
     order?: OrderOmit
     orderItem?: OrderItemOmit
     storeSettings?: StoreSettingsOmit
+    builderOption?: BuilderOptionOmit
+    deliveryRate?: DeliveryRateOmit
+    coupon?: CouponOmit
   }
 
   /* Types for Logging */
@@ -9673,63 +9961,93 @@ export namespace Prisma {
 
   export type AggregateStoreSettings = {
     _count: StoreSettingsCountAggregateOutputType | null
+    _avg: StoreSettingsAvgAggregateOutputType | null
+    _sum: StoreSettingsSumAggregateOutputType | null
     _min: StoreSettingsMinAggregateOutputType | null
     _max: StoreSettingsMaxAggregateOutputType | null
+  }
+
+  export type StoreSettingsAvgAggregateOutputType = {
+    freeShippingThreshold: Decimal | null
+  }
+
+  export type StoreSettingsSumAggregateOutputType = {
+    freeShippingThreshold: Decimal | null
   }
 
   export type StoreSettingsMinAggregateOutputType = {
     id: string | null
     storeName: string | null
+    slogan: string | null
     whatsappNumber: string | null
     primaryColor: string | null
     logoUrl: string | null
+    freeShippingThreshold: Decimal | null
     updatedAt: Date | null
   }
 
   export type StoreSettingsMaxAggregateOutputType = {
     id: string | null
     storeName: string | null
+    slogan: string | null
     whatsappNumber: string | null
     primaryColor: string | null
     logoUrl: string | null
+    freeShippingThreshold: Decimal | null
     updatedAt: Date | null
   }
 
   export type StoreSettingsCountAggregateOutputType = {
     id: number
     storeName: number
+    slogan: number
     whatsappNumber: number
     primaryColor: number
     logoUrl: number
+    freeShippingThreshold: number
     updatedAt: number
     _all: number
   }
 
 
+  export type StoreSettingsAvgAggregateInputType = {
+    freeShippingThreshold?: true
+  }
+
+  export type StoreSettingsSumAggregateInputType = {
+    freeShippingThreshold?: true
+  }
+
   export type StoreSettingsMinAggregateInputType = {
     id?: true
     storeName?: true
+    slogan?: true
     whatsappNumber?: true
     primaryColor?: true
     logoUrl?: true
+    freeShippingThreshold?: true
     updatedAt?: true
   }
 
   export type StoreSettingsMaxAggregateInputType = {
     id?: true
     storeName?: true
+    slogan?: true
     whatsappNumber?: true
     primaryColor?: true
     logoUrl?: true
+    freeShippingThreshold?: true
     updatedAt?: true
   }
 
   export type StoreSettingsCountAggregateInputType = {
     id?: true
     storeName?: true
+    slogan?: true
     whatsappNumber?: true
     primaryColor?: true
     logoUrl?: true
+    freeShippingThreshold?: true
     updatedAt?: true
     _all?: true
   }
@@ -9772,6 +10090,18 @@ export namespace Prisma {
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
      * 
+     * Select which fields to average
+    **/
+    _avg?: StoreSettingsAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: StoreSettingsSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
      * Select which fields to find the minimum value
     **/
     _min?: StoreSettingsMinAggregateInputType
@@ -9802,6 +10132,8 @@ export namespace Prisma {
     take?: number
     skip?: number
     _count?: StoreSettingsCountAggregateInputType | true
+    _avg?: StoreSettingsAvgAggregateInputType
+    _sum?: StoreSettingsSumAggregateInputType
     _min?: StoreSettingsMinAggregateInputType
     _max?: StoreSettingsMaxAggregateInputType
   }
@@ -9809,11 +10141,15 @@ export namespace Prisma {
   export type StoreSettingsGroupByOutputType = {
     id: string
     storeName: string
+    slogan: string | null
     whatsappNumber: string
     primaryColor: string
     logoUrl: string | null
+    freeShippingThreshold: Decimal
     updatedAt: Date
     _count: StoreSettingsCountAggregateOutputType | null
+    _avg: StoreSettingsAvgAggregateOutputType | null
+    _sum: StoreSettingsSumAggregateOutputType | null
     _min: StoreSettingsMinAggregateOutputType | null
     _max: StoreSettingsMaxAggregateOutputType | null
   }
@@ -9835,40 +10171,48 @@ export namespace Prisma {
   export type StoreSettingsSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     storeName?: boolean
+    slogan?: boolean
     whatsappNumber?: boolean
     primaryColor?: boolean
     logoUrl?: boolean
+    freeShippingThreshold?: boolean
     updatedAt?: boolean
   }, ExtArgs["result"]["storeSettings"]>
 
   export type StoreSettingsSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     storeName?: boolean
+    slogan?: boolean
     whatsappNumber?: boolean
     primaryColor?: boolean
     logoUrl?: boolean
+    freeShippingThreshold?: boolean
     updatedAt?: boolean
   }, ExtArgs["result"]["storeSettings"]>
 
   export type StoreSettingsSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     storeName?: boolean
+    slogan?: boolean
     whatsappNumber?: boolean
     primaryColor?: boolean
     logoUrl?: boolean
+    freeShippingThreshold?: boolean
     updatedAt?: boolean
   }, ExtArgs["result"]["storeSettings"]>
 
   export type StoreSettingsSelectScalar = {
     id?: boolean
     storeName?: boolean
+    slogan?: boolean
     whatsappNumber?: boolean
     primaryColor?: boolean
     logoUrl?: boolean
+    freeShippingThreshold?: boolean
     updatedAt?: boolean
   }
 
-  export type StoreSettingsOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "storeName" | "whatsappNumber" | "primaryColor" | "logoUrl" | "updatedAt", ExtArgs["result"]["storeSettings"]>
+  export type StoreSettingsOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "storeName" | "slogan" | "whatsappNumber" | "primaryColor" | "logoUrl" | "freeShippingThreshold" | "updatedAt", ExtArgs["result"]["storeSettings"]>
 
   export type $StoreSettingsPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "StoreSettings"
@@ -9876,9 +10220,11 @@ export namespace Prisma {
     scalars: $Extensions.GetPayloadResult<{
       id: string
       storeName: string
+      slogan: string | null
       whatsappNumber: string
       primaryColor: string
       logoUrl: string | null
+      freeShippingThreshold: Prisma.Decimal
       updatedAt: Date
     }, ExtArgs["result"]["storeSettings"]>
     composites: {}
@@ -10305,9 +10651,11 @@ export namespace Prisma {
   interface StoreSettingsFieldRefs {
     readonly id: FieldRef<"StoreSettings", 'String'>
     readonly storeName: FieldRef<"StoreSettings", 'String'>
+    readonly slogan: FieldRef<"StoreSettings", 'String'>
     readonly whatsappNumber: FieldRef<"StoreSettings", 'String'>
     readonly primaryColor: FieldRef<"StoreSettings", 'String'>
     readonly logoUrl: FieldRef<"StoreSettings", 'String'>
+    readonly freeShippingThreshold: FieldRef<"StoreSettings", 'Decimal'>
     readonly updatedAt: FieldRef<"StoreSettings", 'DateTime'>
   }
     
@@ -10681,6 +11029,3159 @@ export namespace Prisma {
 
 
   /**
+   * Model BuilderOption
+   */
+
+  export type AggregateBuilderOption = {
+    _count: BuilderOptionCountAggregateOutputType | null
+    _avg: BuilderOptionAvgAggregateOutputType | null
+    _sum: BuilderOptionSumAggregateOutputType | null
+    _min: BuilderOptionMinAggregateOutputType | null
+    _max: BuilderOptionMaxAggregateOutputType | null
+  }
+
+  export type BuilderOptionAvgAggregateOutputType = {
+    price: Decimal | null
+    sortOrder: number | null
+  }
+
+  export type BuilderOptionSumAggregateOutputType = {
+    price: Decimal | null
+    sortOrder: number | null
+  }
+
+  export type BuilderOptionMinAggregateOutputType = {
+    id: string | null
+    name: string | null
+    price: Decimal | null
+    stepType: $Enums.BuilderStepType | null
+    active: boolean | null
+    sortOrder: number | null
+    createdAt: Date | null
+  }
+
+  export type BuilderOptionMaxAggregateOutputType = {
+    id: string | null
+    name: string | null
+    price: Decimal | null
+    stepType: $Enums.BuilderStepType | null
+    active: boolean | null
+    sortOrder: number | null
+    createdAt: Date | null
+  }
+
+  export type BuilderOptionCountAggregateOutputType = {
+    id: number
+    name: number
+    price: number
+    stepType: number
+    active: number
+    sortOrder: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type BuilderOptionAvgAggregateInputType = {
+    price?: true
+    sortOrder?: true
+  }
+
+  export type BuilderOptionSumAggregateInputType = {
+    price?: true
+    sortOrder?: true
+  }
+
+  export type BuilderOptionMinAggregateInputType = {
+    id?: true
+    name?: true
+    price?: true
+    stepType?: true
+    active?: true
+    sortOrder?: true
+    createdAt?: true
+  }
+
+  export type BuilderOptionMaxAggregateInputType = {
+    id?: true
+    name?: true
+    price?: true
+    stepType?: true
+    active?: true
+    sortOrder?: true
+    createdAt?: true
+  }
+
+  export type BuilderOptionCountAggregateInputType = {
+    id?: true
+    name?: true
+    price?: true
+    stepType?: true
+    active?: true
+    sortOrder?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type BuilderOptionAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which BuilderOption to aggregate.
+     */
+    where?: BuilderOptionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of BuilderOptions to fetch.
+     */
+    orderBy?: BuilderOptionOrderByWithRelationInput | BuilderOptionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: BuilderOptionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` BuilderOptions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` BuilderOptions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned BuilderOptions
+    **/
+    _count?: true | BuilderOptionCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: BuilderOptionAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: BuilderOptionSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: BuilderOptionMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: BuilderOptionMaxAggregateInputType
+  }
+
+  export type GetBuilderOptionAggregateType<T extends BuilderOptionAggregateArgs> = {
+        [P in keyof T & keyof AggregateBuilderOption]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateBuilderOption[P]>
+      : GetScalarType<T[P], AggregateBuilderOption[P]>
+  }
+
+
+
+
+  export type BuilderOptionGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: BuilderOptionWhereInput
+    orderBy?: BuilderOptionOrderByWithAggregationInput | BuilderOptionOrderByWithAggregationInput[]
+    by: BuilderOptionScalarFieldEnum[] | BuilderOptionScalarFieldEnum
+    having?: BuilderOptionScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: BuilderOptionCountAggregateInputType | true
+    _avg?: BuilderOptionAvgAggregateInputType
+    _sum?: BuilderOptionSumAggregateInputType
+    _min?: BuilderOptionMinAggregateInputType
+    _max?: BuilderOptionMaxAggregateInputType
+  }
+
+  export type BuilderOptionGroupByOutputType = {
+    id: string
+    name: string
+    price: Decimal
+    stepType: $Enums.BuilderStepType
+    active: boolean
+    sortOrder: number
+    createdAt: Date
+    _count: BuilderOptionCountAggregateOutputType | null
+    _avg: BuilderOptionAvgAggregateOutputType | null
+    _sum: BuilderOptionSumAggregateOutputType | null
+    _min: BuilderOptionMinAggregateOutputType | null
+    _max: BuilderOptionMaxAggregateOutputType | null
+  }
+
+  type GetBuilderOptionGroupByPayload<T extends BuilderOptionGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<BuilderOptionGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof BuilderOptionGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], BuilderOptionGroupByOutputType[P]>
+            : GetScalarType<T[P], BuilderOptionGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type BuilderOptionSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    name?: boolean
+    price?: boolean
+    stepType?: boolean
+    active?: boolean
+    sortOrder?: boolean
+    createdAt?: boolean
+  }, ExtArgs["result"]["builderOption"]>
+
+  export type BuilderOptionSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    name?: boolean
+    price?: boolean
+    stepType?: boolean
+    active?: boolean
+    sortOrder?: boolean
+    createdAt?: boolean
+  }, ExtArgs["result"]["builderOption"]>
+
+  export type BuilderOptionSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    name?: boolean
+    price?: boolean
+    stepType?: boolean
+    active?: boolean
+    sortOrder?: boolean
+    createdAt?: boolean
+  }, ExtArgs["result"]["builderOption"]>
+
+  export type BuilderOptionSelectScalar = {
+    id?: boolean
+    name?: boolean
+    price?: boolean
+    stepType?: boolean
+    active?: boolean
+    sortOrder?: boolean
+    createdAt?: boolean
+  }
+
+  export type BuilderOptionOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "price" | "stepType" | "active" | "sortOrder" | "createdAt", ExtArgs["result"]["builderOption"]>
+
+  export type $BuilderOptionPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "BuilderOption"
+    objects: {}
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      name: string
+      price: Prisma.Decimal
+      stepType: $Enums.BuilderStepType
+      active: boolean
+      sortOrder: number
+      createdAt: Date
+    }, ExtArgs["result"]["builderOption"]>
+    composites: {}
+  }
+
+  type BuilderOptionGetPayload<S extends boolean | null | undefined | BuilderOptionDefaultArgs> = $Result.GetResult<Prisma.$BuilderOptionPayload, S>
+
+  type BuilderOptionCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<BuilderOptionFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: BuilderOptionCountAggregateInputType | true
+    }
+
+  export interface BuilderOptionDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['BuilderOption'], meta: { name: 'BuilderOption' } }
+    /**
+     * Find zero or one BuilderOption that matches the filter.
+     * @param {BuilderOptionFindUniqueArgs} args - Arguments to find a BuilderOption
+     * @example
+     * // Get one BuilderOption
+     * const builderOption = await prisma.builderOption.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends BuilderOptionFindUniqueArgs>(args: SelectSubset<T, BuilderOptionFindUniqueArgs<ExtArgs>>): Prisma__BuilderOptionClient<$Result.GetResult<Prisma.$BuilderOptionPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one BuilderOption that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {BuilderOptionFindUniqueOrThrowArgs} args - Arguments to find a BuilderOption
+     * @example
+     * // Get one BuilderOption
+     * const builderOption = await prisma.builderOption.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends BuilderOptionFindUniqueOrThrowArgs>(args: SelectSubset<T, BuilderOptionFindUniqueOrThrowArgs<ExtArgs>>): Prisma__BuilderOptionClient<$Result.GetResult<Prisma.$BuilderOptionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first BuilderOption that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {BuilderOptionFindFirstArgs} args - Arguments to find a BuilderOption
+     * @example
+     * // Get one BuilderOption
+     * const builderOption = await prisma.builderOption.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends BuilderOptionFindFirstArgs>(args?: SelectSubset<T, BuilderOptionFindFirstArgs<ExtArgs>>): Prisma__BuilderOptionClient<$Result.GetResult<Prisma.$BuilderOptionPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first BuilderOption that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {BuilderOptionFindFirstOrThrowArgs} args - Arguments to find a BuilderOption
+     * @example
+     * // Get one BuilderOption
+     * const builderOption = await prisma.builderOption.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends BuilderOptionFindFirstOrThrowArgs>(args?: SelectSubset<T, BuilderOptionFindFirstOrThrowArgs<ExtArgs>>): Prisma__BuilderOptionClient<$Result.GetResult<Prisma.$BuilderOptionPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more BuilderOptions that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {BuilderOptionFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all BuilderOptions
+     * const builderOptions = await prisma.builderOption.findMany()
+     * 
+     * // Get first 10 BuilderOptions
+     * const builderOptions = await prisma.builderOption.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const builderOptionWithIdOnly = await prisma.builderOption.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends BuilderOptionFindManyArgs>(args?: SelectSubset<T, BuilderOptionFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BuilderOptionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a BuilderOption.
+     * @param {BuilderOptionCreateArgs} args - Arguments to create a BuilderOption.
+     * @example
+     * // Create one BuilderOption
+     * const BuilderOption = await prisma.builderOption.create({
+     *   data: {
+     *     // ... data to create a BuilderOption
+     *   }
+     * })
+     * 
+     */
+    create<T extends BuilderOptionCreateArgs>(args: SelectSubset<T, BuilderOptionCreateArgs<ExtArgs>>): Prisma__BuilderOptionClient<$Result.GetResult<Prisma.$BuilderOptionPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many BuilderOptions.
+     * @param {BuilderOptionCreateManyArgs} args - Arguments to create many BuilderOptions.
+     * @example
+     * // Create many BuilderOptions
+     * const builderOption = await prisma.builderOption.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends BuilderOptionCreateManyArgs>(args?: SelectSubset<T, BuilderOptionCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many BuilderOptions and returns the data saved in the database.
+     * @param {BuilderOptionCreateManyAndReturnArgs} args - Arguments to create many BuilderOptions.
+     * @example
+     * // Create many BuilderOptions
+     * const builderOption = await prisma.builderOption.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many BuilderOptions and only return the `id`
+     * const builderOptionWithIdOnly = await prisma.builderOption.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends BuilderOptionCreateManyAndReturnArgs>(args?: SelectSubset<T, BuilderOptionCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BuilderOptionPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a BuilderOption.
+     * @param {BuilderOptionDeleteArgs} args - Arguments to delete one BuilderOption.
+     * @example
+     * // Delete one BuilderOption
+     * const BuilderOption = await prisma.builderOption.delete({
+     *   where: {
+     *     // ... filter to delete one BuilderOption
+     *   }
+     * })
+     * 
+     */
+    delete<T extends BuilderOptionDeleteArgs>(args: SelectSubset<T, BuilderOptionDeleteArgs<ExtArgs>>): Prisma__BuilderOptionClient<$Result.GetResult<Prisma.$BuilderOptionPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one BuilderOption.
+     * @param {BuilderOptionUpdateArgs} args - Arguments to update one BuilderOption.
+     * @example
+     * // Update one BuilderOption
+     * const builderOption = await prisma.builderOption.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends BuilderOptionUpdateArgs>(args: SelectSubset<T, BuilderOptionUpdateArgs<ExtArgs>>): Prisma__BuilderOptionClient<$Result.GetResult<Prisma.$BuilderOptionPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more BuilderOptions.
+     * @param {BuilderOptionDeleteManyArgs} args - Arguments to filter BuilderOptions to delete.
+     * @example
+     * // Delete a few BuilderOptions
+     * const { count } = await prisma.builderOption.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends BuilderOptionDeleteManyArgs>(args?: SelectSubset<T, BuilderOptionDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more BuilderOptions.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {BuilderOptionUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many BuilderOptions
+     * const builderOption = await prisma.builderOption.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends BuilderOptionUpdateManyArgs>(args: SelectSubset<T, BuilderOptionUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more BuilderOptions and returns the data updated in the database.
+     * @param {BuilderOptionUpdateManyAndReturnArgs} args - Arguments to update many BuilderOptions.
+     * @example
+     * // Update many BuilderOptions
+     * const builderOption = await prisma.builderOption.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more BuilderOptions and only return the `id`
+     * const builderOptionWithIdOnly = await prisma.builderOption.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends BuilderOptionUpdateManyAndReturnArgs>(args: SelectSubset<T, BuilderOptionUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BuilderOptionPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one BuilderOption.
+     * @param {BuilderOptionUpsertArgs} args - Arguments to update or create a BuilderOption.
+     * @example
+     * // Update or create a BuilderOption
+     * const builderOption = await prisma.builderOption.upsert({
+     *   create: {
+     *     // ... data to create a BuilderOption
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the BuilderOption we want to update
+     *   }
+     * })
+     */
+    upsert<T extends BuilderOptionUpsertArgs>(args: SelectSubset<T, BuilderOptionUpsertArgs<ExtArgs>>): Prisma__BuilderOptionClient<$Result.GetResult<Prisma.$BuilderOptionPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of BuilderOptions.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {BuilderOptionCountArgs} args - Arguments to filter BuilderOptions to count.
+     * @example
+     * // Count the number of BuilderOptions
+     * const count = await prisma.builderOption.count({
+     *   where: {
+     *     // ... the filter for the BuilderOptions we want to count
+     *   }
+     * })
+    **/
+    count<T extends BuilderOptionCountArgs>(
+      args?: Subset<T, BuilderOptionCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], BuilderOptionCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a BuilderOption.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {BuilderOptionAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends BuilderOptionAggregateArgs>(args: Subset<T, BuilderOptionAggregateArgs>): Prisma.PrismaPromise<GetBuilderOptionAggregateType<T>>
+
+    /**
+     * Group by BuilderOption.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {BuilderOptionGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends BuilderOptionGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: BuilderOptionGroupByArgs['orderBy'] }
+        : { orderBy?: BuilderOptionGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, BuilderOptionGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetBuilderOptionGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the BuilderOption model
+   */
+  readonly fields: BuilderOptionFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for BuilderOption.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__BuilderOptionClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the BuilderOption model
+   */
+  interface BuilderOptionFieldRefs {
+    readonly id: FieldRef<"BuilderOption", 'String'>
+    readonly name: FieldRef<"BuilderOption", 'String'>
+    readonly price: FieldRef<"BuilderOption", 'Decimal'>
+    readonly stepType: FieldRef<"BuilderOption", 'BuilderStepType'>
+    readonly active: FieldRef<"BuilderOption", 'Boolean'>
+    readonly sortOrder: FieldRef<"BuilderOption", 'Int'>
+    readonly createdAt: FieldRef<"BuilderOption", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * BuilderOption findUnique
+   */
+  export type BuilderOptionFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BuilderOption
+     */
+    select?: BuilderOptionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BuilderOption
+     */
+    omit?: BuilderOptionOmit<ExtArgs> | null
+    /**
+     * Filter, which BuilderOption to fetch.
+     */
+    where: BuilderOptionWhereUniqueInput
+  }
+
+  /**
+   * BuilderOption findUniqueOrThrow
+   */
+  export type BuilderOptionFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BuilderOption
+     */
+    select?: BuilderOptionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BuilderOption
+     */
+    omit?: BuilderOptionOmit<ExtArgs> | null
+    /**
+     * Filter, which BuilderOption to fetch.
+     */
+    where: BuilderOptionWhereUniqueInput
+  }
+
+  /**
+   * BuilderOption findFirst
+   */
+  export type BuilderOptionFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BuilderOption
+     */
+    select?: BuilderOptionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BuilderOption
+     */
+    omit?: BuilderOptionOmit<ExtArgs> | null
+    /**
+     * Filter, which BuilderOption to fetch.
+     */
+    where?: BuilderOptionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of BuilderOptions to fetch.
+     */
+    orderBy?: BuilderOptionOrderByWithRelationInput | BuilderOptionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for BuilderOptions.
+     */
+    cursor?: BuilderOptionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` BuilderOptions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` BuilderOptions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of BuilderOptions.
+     */
+    distinct?: BuilderOptionScalarFieldEnum | BuilderOptionScalarFieldEnum[]
+  }
+
+  /**
+   * BuilderOption findFirstOrThrow
+   */
+  export type BuilderOptionFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BuilderOption
+     */
+    select?: BuilderOptionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BuilderOption
+     */
+    omit?: BuilderOptionOmit<ExtArgs> | null
+    /**
+     * Filter, which BuilderOption to fetch.
+     */
+    where?: BuilderOptionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of BuilderOptions to fetch.
+     */
+    orderBy?: BuilderOptionOrderByWithRelationInput | BuilderOptionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for BuilderOptions.
+     */
+    cursor?: BuilderOptionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` BuilderOptions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` BuilderOptions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of BuilderOptions.
+     */
+    distinct?: BuilderOptionScalarFieldEnum | BuilderOptionScalarFieldEnum[]
+  }
+
+  /**
+   * BuilderOption findMany
+   */
+  export type BuilderOptionFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BuilderOption
+     */
+    select?: BuilderOptionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BuilderOption
+     */
+    omit?: BuilderOptionOmit<ExtArgs> | null
+    /**
+     * Filter, which BuilderOptions to fetch.
+     */
+    where?: BuilderOptionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of BuilderOptions to fetch.
+     */
+    orderBy?: BuilderOptionOrderByWithRelationInput | BuilderOptionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing BuilderOptions.
+     */
+    cursor?: BuilderOptionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` BuilderOptions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` BuilderOptions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of BuilderOptions.
+     */
+    distinct?: BuilderOptionScalarFieldEnum | BuilderOptionScalarFieldEnum[]
+  }
+
+  /**
+   * BuilderOption create
+   */
+  export type BuilderOptionCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BuilderOption
+     */
+    select?: BuilderOptionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BuilderOption
+     */
+    omit?: BuilderOptionOmit<ExtArgs> | null
+    /**
+     * The data needed to create a BuilderOption.
+     */
+    data: XOR<BuilderOptionCreateInput, BuilderOptionUncheckedCreateInput>
+  }
+
+  /**
+   * BuilderOption createMany
+   */
+  export type BuilderOptionCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many BuilderOptions.
+     */
+    data: BuilderOptionCreateManyInput | BuilderOptionCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * BuilderOption createManyAndReturn
+   */
+  export type BuilderOptionCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BuilderOption
+     */
+    select?: BuilderOptionSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the BuilderOption
+     */
+    omit?: BuilderOptionOmit<ExtArgs> | null
+    /**
+     * The data used to create many BuilderOptions.
+     */
+    data: BuilderOptionCreateManyInput | BuilderOptionCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * BuilderOption update
+   */
+  export type BuilderOptionUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BuilderOption
+     */
+    select?: BuilderOptionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BuilderOption
+     */
+    omit?: BuilderOptionOmit<ExtArgs> | null
+    /**
+     * The data needed to update a BuilderOption.
+     */
+    data: XOR<BuilderOptionUpdateInput, BuilderOptionUncheckedUpdateInput>
+    /**
+     * Choose, which BuilderOption to update.
+     */
+    where: BuilderOptionWhereUniqueInput
+  }
+
+  /**
+   * BuilderOption updateMany
+   */
+  export type BuilderOptionUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update BuilderOptions.
+     */
+    data: XOR<BuilderOptionUpdateManyMutationInput, BuilderOptionUncheckedUpdateManyInput>
+    /**
+     * Filter which BuilderOptions to update
+     */
+    where?: BuilderOptionWhereInput
+    /**
+     * Limit how many BuilderOptions to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * BuilderOption updateManyAndReturn
+   */
+  export type BuilderOptionUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BuilderOption
+     */
+    select?: BuilderOptionSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the BuilderOption
+     */
+    omit?: BuilderOptionOmit<ExtArgs> | null
+    /**
+     * The data used to update BuilderOptions.
+     */
+    data: XOR<BuilderOptionUpdateManyMutationInput, BuilderOptionUncheckedUpdateManyInput>
+    /**
+     * Filter which BuilderOptions to update
+     */
+    where?: BuilderOptionWhereInput
+    /**
+     * Limit how many BuilderOptions to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * BuilderOption upsert
+   */
+  export type BuilderOptionUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BuilderOption
+     */
+    select?: BuilderOptionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BuilderOption
+     */
+    omit?: BuilderOptionOmit<ExtArgs> | null
+    /**
+     * The filter to search for the BuilderOption to update in case it exists.
+     */
+    where: BuilderOptionWhereUniqueInput
+    /**
+     * In case the BuilderOption found by the `where` argument doesn't exist, create a new BuilderOption with this data.
+     */
+    create: XOR<BuilderOptionCreateInput, BuilderOptionUncheckedCreateInput>
+    /**
+     * In case the BuilderOption was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<BuilderOptionUpdateInput, BuilderOptionUncheckedUpdateInput>
+  }
+
+  /**
+   * BuilderOption delete
+   */
+  export type BuilderOptionDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BuilderOption
+     */
+    select?: BuilderOptionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BuilderOption
+     */
+    omit?: BuilderOptionOmit<ExtArgs> | null
+    /**
+     * Filter which BuilderOption to delete.
+     */
+    where: BuilderOptionWhereUniqueInput
+  }
+
+  /**
+   * BuilderOption deleteMany
+   */
+  export type BuilderOptionDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which BuilderOptions to delete
+     */
+    where?: BuilderOptionWhereInput
+    /**
+     * Limit how many BuilderOptions to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * BuilderOption without action
+   */
+  export type BuilderOptionDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BuilderOption
+     */
+    select?: BuilderOptionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BuilderOption
+     */
+    omit?: BuilderOptionOmit<ExtArgs> | null
+  }
+
+
+  /**
+   * Model DeliveryRate
+   */
+
+  export type AggregateDeliveryRate = {
+    _count: DeliveryRateCountAggregateOutputType | null
+    _avg: DeliveryRateAvgAggregateOutputType | null
+    _sum: DeliveryRateSumAggregateOutputType | null
+    _min: DeliveryRateMinAggregateOutputType | null
+    _max: DeliveryRateMaxAggregateOutputType | null
+  }
+
+  export type DeliveryRateAvgAggregateOutputType = {
+    minKm: number | null
+    maxKm: number | null
+    fee: Decimal | null
+  }
+
+  export type DeliveryRateSumAggregateOutputType = {
+    minKm: number | null
+    maxKm: number | null
+    fee: Decimal | null
+  }
+
+  export type DeliveryRateMinAggregateOutputType = {
+    id: string | null
+    minKm: number | null
+    maxKm: number | null
+    fee: Decimal | null
+    active: boolean | null
+    createdAt: Date | null
+  }
+
+  export type DeliveryRateMaxAggregateOutputType = {
+    id: string | null
+    minKm: number | null
+    maxKm: number | null
+    fee: Decimal | null
+    active: boolean | null
+    createdAt: Date | null
+  }
+
+  export type DeliveryRateCountAggregateOutputType = {
+    id: number
+    minKm: number
+    maxKm: number
+    fee: number
+    active: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type DeliveryRateAvgAggregateInputType = {
+    minKm?: true
+    maxKm?: true
+    fee?: true
+  }
+
+  export type DeliveryRateSumAggregateInputType = {
+    minKm?: true
+    maxKm?: true
+    fee?: true
+  }
+
+  export type DeliveryRateMinAggregateInputType = {
+    id?: true
+    minKm?: true
+    maxKm?: true
+    fee?: true
+    active?: true
+    createdAt?: true
+  }
+
+  export type DeliveryRateMaxAggregateInputType = {
+    id?: true
+    minKm?: true
+    maxKm?: true
+    fee?: true
+    active?: true
+    createdAt?: true
+  }
+
+  export type DeliveryRateCountAggregateInputType = {
+    id?: true
+    minKm?: true
+    maxKm?: true
+    fee?: true
+    active?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type DeliveryRateAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which DeliveryRate to aggregate.
+     */
+    where?: DeliveryRateWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of DeliveryRates to fetch.
+     */
+    orderBy?: DeliveryRateOrderByWithRelationInput | DeliveryRateOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: DeliveryRateWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` DeliveryRates from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` DeliveryRates.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned DeliveryRates
+    **/
+    _count?: true | DeliveryRateCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: DeliveryRateAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: DeliveryRateSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: DeliveryRateMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: DeliveryRateMaxAggregateInputType
+  }
+
+  export type GetDeliveryRateAggregateType<T extends DeliveryRateAggregateArgs> = {
+        [P in keyof T & keyof AggregateDeliveryRate]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateDeliveryRate[P]>
+      : GetScalarType<T[P], AggregateDeliveryRate[P]>
+  }
+
+
+
+
+  export type DeliveryRateGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: DeliveryRateWhereInput
+    orderBy?: DeliveryRateOrderByWithAggregationInput | DeliveryRateOrderByWithAggregationInput[]
+    by: DeliveryRateScalarFieldEnum[] | DeliveryRateScalarFieldEnum
+    having?: DeliveryRateScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: DeliveryRateCountAggregateInputType | true
+    _avg?: DeliveryRateAvgAggregateInputType
+    _sum?: DeliveryRateSumAggregateInputType
+    _min?: DeliveryRateMinAggregateInputType
+    _max?: DeliveryRateMaxAggregateInputType
+  }
+
+  export type DeliveryRateGroupByOutputType = {
+    id: string
+    minKm: number
+    maxKm: number
+    fee: Decimal
+    active: boolean
+    createdAt: Date
+    _count: DeliveryRateCountAggregateOutputType | null
+    _avg: DeliveryRateAvgAggregateOutputType | null
+    _sum: DeliveryRateSumAggregateOutputType | null
+    _min: DeliveryRateMinAggregateOutputType | null
+    _max: DeliveryRateMaxAggregateOutputType | null
+  }
+
+  type GetDeliveryRateGroupByPayload<T extends DeliveryRateGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<DeliveryRateGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof DeliveryRateGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], DeliveryRateGroupByOutputType[P]>
+            : GetScalarType<T[P], DeliveryRateGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type DeliveryRateSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    minKm?: boolean
+    maxKm?: boolean
+    fee?: boolean
+    active?: boolean
+    createdAt?: boolean
+  }, ExtArgs["result"]["deliveryRate"]>
+
+  export type DeliveryRateSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    minKm?: boolean
+    maxKm?: boolean
+    fee?: boolean
+    active?: boolean
+    createdAt?: boolean
+  }, ExtArgs["result"]["deliveryRate"]>
+
+  export type DeliveryRateSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    minKm?: boolean
+    maxKm?: boolean
+    fee?: boolean
+    active?: boolean
+    createdAt?: boolean
+  }, ExtArgs["result"]["deliveryRate"]>
+
+  export type DeliveryRateSelectScalar = {
+    id?: boolean
+    minKm?: boolean
+    maxKm?: boolean
+    fee?: boolean
+    active?: boolean
+    createdAt?: boolean
+  }
+
+  export type DeliveryRateOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "minKm" | "maxKm" | "fee" | "active" | "createdAt", ExtArgs["result"]["deliveryRate"]>
+
+  export type $DeliveryRatePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "DeliveryRate"
+    objects: {}
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      minKm: number
+      maxKm: number
+      fee: Prisma.Decimal
+      active: boolean
+      createdAt: Date
+    }, ExtArgs["result"]["deliveryRate"]>
+    composites: {}
+  }
+
+  type DeliveryRateGetPayload<S extends boolean | null | undefined | DeliveryRateDefaultArgs> = $Result.GetResult<Prisma.$DeliveryRatePayload, S>
+
+  type DeliveryRateCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<DeliveryRateFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: DeliveryRateCountAggregateInputType | true
+    }
+
+  export interface DeliveryRateDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['DeliveryRate'], meta: { name: 'DeliveryRate' } }
+    /**
+     * Find zero or one DeliveryRate that matches the filter.
+     * @param {DeliveryRateFindUniqueArgs} args - Arguments to find a DeliveryRate
+     * @example
+     * // Get one DeliveryRate
+     * const deliveryRate = await prisma.deliveryRate.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends DeliveryRateFindUniqueArgs>(args: SelectSubset<T, DeliveryRateFindUniqueArgs<ExtArgs>>): Prisma__DeliveryRateClient<$Result.GetResult<Prisma.$DeliveryRatePayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one DeliveryRate that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {DeliveryRateFindUniqueOrThrowArgs} args - Arguments to find a DeliveryRate
+     * @example
+     * // Get one DeliveryRate
+     * const deliveryRate = await prisma.deliveryRate.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends DeliveryRateFindUniqueOrThrowArgs>(args: SelectSubset<T, DeliveryRateFindUniqueOrThrowArgs<ExtArgs>>): Prisma__DeliveryRateClient<$Result.GetResult<Prisma.$DeliveryRatePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first DeliveryRate that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DeliveryRateFindFirstArgs} args - Arguments to find a DeliveryRate
+     * @example
+     * // Get one DeliveryRate
+     * const deliveryRate = await prisma.deliveryRate.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends DeliveryRateFindFirstArgs>(args?: SelectSubset<T, DeliveryRateFindFirstArgs<ExtArgs>>): Prisma__DeliveryRateClient<$Result.GetResult<Prisma.$DeliveryRatePayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first DeliveryRate that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DeliveryRateFindFirstOrThrowArgs} args - Arguments to find a DeliveryRate
+     * @example
+     * // Get one DeliveryRate
+     * const deliveryRate = await prisma.deliveryRate.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends DeliveryRateFindFirstOrThrowArgs>(args?: SelectSubset<T, DeliveryRateFindFirstOrThrowArgs<ExtArgs>>): Prisma__DeliveryRateClient<$Result.GetResult<Prisma.$DeliveryRatePayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more DeliveryRates that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DeliveryRateFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all DeliveryRates
+     * const deliveryRates = await prisma.deliveryRate.findMany()
+     * 
+     * // Get first 10 DeliveryRates
+     * const deliveryRates = await prisma.deliveryRate.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const deliveryRateWithIdOnly = await prisma.deliveryRate.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends DeliveryRateFindManyArgs>(args?: SelectSubset<T, DeliveryRateFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DeliveryRatePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a DeliveryRate.
+     * @param {DeliveryRateCreateArgs} args - Arguments to create a DeliveryRate.
+     * @example
+     * // Create one DeliveryRate
+     * const DeliveryRate = await prisma.deliveryRate.create({
+     *   data: {
+     *     // ... data to create a DeliveryRate
+     *   }
+     * })
+     * 
+     */
+    create<T extends DeliveryRateCreateArgs>(args: SelectSubset<T, DeliveryRateCreateArgs<ExtArgs>>): Prisma__DeliveryRateClient<$Result.GetResult<Prisma.$DeliveryRatePayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many DeliveryRates.
+     * @param {DeliveryRateCreateManyArgs} args - Arguments to create many DeliveryRates.
+     * @example
+     * // Create many DeliveryRates
+     * const deliveryRate = await prisma.deliveryRate.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends DeliveryRateCreateManyArgs>(args?: SelectSubset<T, DeliveryRateCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many DeliveryRates and returns the data saved in the database.
+     * @param {DeliveryRateCreateManyAndReturnArgs} args - Arguments to create many DeliveryRates.
+     * @example
+     * // Create many DeliveryRates
+     * const deliveryRate = await prisma.deliveryRate.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many DeliveryRates and only return the `id`
+     * const deliveryRateWithIdOnly = await prisma.deliveryRate.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends DeliveryRateCreateManyAndReturnArgs>(args?: SelectSubset<T, DeliveryRateCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DeliveryRatePayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a DeliveryRate.
+     * @param {DeliveryRateDeleteArgs} args - Arguments to delete one DeliveryRate.
+     * @example
+     * // Delete one DeliveryRate
+     * const DeliveryRate = await prisma.deliveryRate.delete({
+     *   where: {
+     *     // ... filter to delete one DeliveryRate
+     *   }
+     * })
+     * 
+     */
+    delete<T extends DeliveryRateDeleteArgs>(args: SelectSubset<T, DeliveryRateDeleteArgs<ExtArgs>>): Prisma__DeliveryRateClient<$Result.GetResult<Prisma.$DeliveryRatePayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one DeliveryRate.
+     * @param {DeliveryRateUpdateArgs} args - Arguments to update one DeliveryRate.
+     * @example
+     * // Update one DeliveryRate
+     * const deliveryRate = await prisma.deliveryRate.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends DeliveryRateUpdateArgs>(args: SelectSubset<T, DeliveryRateUpdateArgs<ExtArgs>>): Prisma__DeliveryRateClient<$Result.GetResult<Prisma.$DeliveryRatePayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more DeliveryRates.
+     * @param {DeliveryRateDeleteManyArgs} args - Arguments to filter DeliveryRates to delete.
+     * @example
+     * // Delete a few DeliveryRates
+     * const { count } = await prisma.deliveryRate.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends DeliveryRateDeleteManyArgs>(args?: SelectSubset<T, DeliveryRateDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more DeliveryRates.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DeliveryRateUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many DeliveryRates
+     * const deliveryRate = await prisma.deliveryRate.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends DeliveryRateUpdateManyArgs>(args: SelectSubset<T, DeliveryRateUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more DeliveryRates and returns the data updated in the database.
+     * @param {DeliveryRateUpdateManyAndReturnArgs} args - Arguments to update many DeliveryRates.
+     * @example
+     * // Update many DeliveryRates
+     * const deliveryRate = await prisma.deliveryRate.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more DeliveryRates and only return the `id`
+     * const deliveryRateWithIdOnly = await prisma.deliveryRate.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends DeliveryRateUpdateManyAndReturnArgs>(args: SelectSubset<T, DeliveryRateUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DeliveryRatePayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one DeliveryRate.
+     * @param {DeliveryRateUpsertArgs} args - Arguments to update or create a DeliveryRate.
+     * @example
+     * // Update or create a DeliveryRate
+     * const deliveryRate = await prisma.deliveryRate.upsert({
+     *   create: {
+     *     // ... data to create a DeliveryRate
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the DeliveryRate we want to update
+     *   }
+     * })
+     */
+    upsert<T extends DeliveryRateUpsertArgs>(args: SelectSubset<T, DeliveryRateUpsertArgs<ExtArgs>>): Prisma__DeliveryRateClient<$Result.GetResult<Prisma.$DeliveryRatePayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of DeliveryRates.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DeliveryRateCountArgs} args - Arguments to filter DeliveryRates to count.
+     * @example
+     * // Count the number of DeliveryRates
+     * const count = await prisma.deliveryRate.count({
+     *   where: {
+     *     // ... the filter for the DeliveryRates we want to count
+     *   }
+     * })
+    **/
+    count<T extends DeliveryRateCountArgs>(
+      args?: Subset<T, DeliveryRateCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], DeliveryRateCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a DeliveryRate.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DeliveryRateAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends DeliveryRateAggregateArgs>(args: Subset<T, DeliveryRateAggregateArgs>): Prisma.PrismaPromise<GetDeliveryRateAggregateType<T>>
+
+    /**
+     * Group by DeliveryRate.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DeliveryRateGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends DeliveryRateGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: DeliveryRateGroupByArgs['orderBy'] }
+        : { orderBy?: DeliveryRateGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, DeliveryRateGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetDeliveryRateGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the DeliveryRate model
+   */
+  readonly fields: DeliveryRateFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for DeliveryRate.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__DeliveryRateClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the DeliveryRate model
+   */
+  interface DeliveryRateFieldRefs {
+    readonly id: FieldRef<"DeliveryRate", 'String'>
+    readonly minKm: FieldRef<"DeliveryRate", 'Float'>
+    readonly maxKm: FieldRef<"DeliveryRate", 'Float'>
+    readonly fee: FieldRef<"DeliveryRate", 'Decimal'>
+    readonly active: FieldRef<"DeliveryRate", 'Boolean'>
+    readonly createdAt: FieldRef<"DeliveryRate", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * DeliveryRate findUnique
+   */
+  export type DeliveryRateFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DeliveryRate
+     */
+    select?: DeliveryRateSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DeliveryRate
+     */
+    omit?: DeliveryRateOmit<ExtArgs> | null
+    /**
+     * Filter, which DeliveryRate to fetch.
+     */
+    where: DeliveryRateWhereUniqueInput
+  }
+
+  /**
+   * DeliveryRate findUniqueOrThrow
+   */
+  export type DeliveryRateFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DeliveryRate
+     */
+    select?: DeliveryRateSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DeliveryRate
+     */
+    omit?: DeliveryRateOmit<ExtArgs> | null
+    /**
+     * Filter, which DeliveryRate to fetch.
+     */
+    where: DeliveryRateWhereUniqueInput
+  }
+
+  /**
+   * DeliveryRate findFirst
+   */
+  export type DeliveryRateFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DeliveryRate
+     */
+    select?: DeliveryRateSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DeliveryRate
+     */
+    omit?: DeliveryRateOmit<ExtArgs> | null
+    /**
+     * Filter, which DeliveryRate to fetch.
+     */
+    where?: DeliveryRateWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of DeliveryRates to fetch.
+     */
+    orderBy?: DeliveryRateOrderByWithRelationInput | DeliveryRateOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for DeliveryRates.
+     */
+    cursor?: DeliveryRateWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` DeliveryRates from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` DeliveryRates.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of DeliveryRates.
+     */
+    distinct?: DeliveryRateScalarFieldEnum | DeliveryRateScalarFieldEnum[]
+  }
+
+  /**
+   * DeliveryRate findFirstOrThrow
+   */
+  export type DeliveryRateFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DeliveryRate
+     */
+    select?: DeliveryRateSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DeliveryRate
+     */
+    omit?: DeliveryRateOmit<ExtArgs> | null
+    /**
+     * Filter, which DeliveryRate to fetch.
+     */
+    where?: DeliveryRateWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of DeliveryRates to fetch.
+     */
+    orderBy?: DeliveryRateOrderByWithRelationInput | DeliveryRateOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for DeliveryRates.
+     */
+    cursor?: DeliveryRateWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` DeliveryRates from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` DeliveryRates.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of DeliveryRates.
+     */
+    distinct?: DeliveryRateScalarFieldEnum | DeliveryRateScalarFieldEnum[]
+  }
+
+  /**
+   * DeliveryRate findMany
+   */
+  export type DeliveryRateFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DeliveryRate
+     */
+    select?: DeliveryRateSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DeliveryRate
+     */
+    omit?: DeliveryRateOmit<ExtArgs> | null
+    /**
+     * Filter, which DeliveryRates to fetch.
+     */
+    where?: DeliveryRateWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of DeliveryRates to fetch.
+     */
+    orderBy?: DeliveryRateOrderByWithRelationInput | DeliveryRateOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing DeliveryRates.
+     */
+    cursor?: DeliveryRateWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` DeliveryRates from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` DeliveryRates.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of DeliveryRates.
+     */
+    distinct?: DeliveryRateScalarFieldEnum | DeliveryRateScalarFieldEnum[]
+  }
+
+  /**
+   * DeliveryRate create
+   */
+  export type DeliveryRateCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DeliveryRate
+     */
+    select?: DeliveryRateSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DeliveryRate
+     */
+    omit?: DeliveryRateOmit<ExtArgs> | null
+    /**
+     * The data needed to create a DeliveryRate.
+     */
+    data: XOR<DeliveryRateCreateInput, DeliveryRateUncheckedCreateInput>
+  }
+
+  /**
+   * DeliveryRate createMany
+   */
+  export type DeliveryRateCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many DeliveryRates.
+     */
+    data: DeliveryRateCreateManyInput | DeliveryRateCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * DeliveryRate createManyAndReturn
+   */
+  export type DeliveryRateCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DeliveryRate
+     */
+    select?: DeliveryRateSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the DeliveryRate
+     */
+    omit?: DeliveryRateOmit<ExtArgs> | null
+    /**
+     * The data used to create many DeliveryRates.
+     */
+    data: DeliveryRateCreateManyInput | DeliveryRateCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * DeliveryRate update
+   */
+  export type DeliveryRateUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DeliveryRate
+     */
+    select?: DeliveryRateSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DeliveryRate
+     */
+    omit?: DeliveryRateOmit<ExtArgs> | null
+    /**
+     * The data needed to update a DeliveryRate.
+     */
+    data: XOR<DeliveryRateUpdateInput, DeliveryRateUncheckedUpdateInput>
+    /**
+     * Choose, which DeliveryRate to update.
+     */
+    where: DeliveryRateWhereUniqueInput
+  }
+
+  /**
+   * DeliveryRate updateMany
+   */
+  export type DeliveryRateUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update DeliveryRates.
+     */
+    data: XOR<DeliveryRateUpdateManyMutationInput, DeliveryRateUncheckedUpdateManyInput>
+    /**
+     * Filter which DeliveryRates to update
+     */
+    where?: DeliveryRateWhereInput
+    /**
+     * Limit how many DeliveryRates to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * DeliveryRate updateManyAndReturn
+   */
+  export type DeliveryRateUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DeliveryRate
+     */
+    select?: DeliveryRateSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the DeliveryRate
+     */
+    omit?: DeliveryRateOmit<ExtArgs> | null
+    /**
+     * The data used to update DeliveryRates.
+     */
+    data: XOR<DeliveryRateUpdateManyMutationInput, DeliveryRateUncheckedUpdateManyInput>
+    /**
+     * Filter which DeliveryRates to update
+     */
+    where?: DeliveryRateWhereInput
+    /**
+     * Limit how many DeliveryRates to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * DeliveryRate upsert
+   */
+  export type DeliveryRateUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DeliveryRate
+     */
+    select?: DeliveryRateSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DeliveryRate
+     */
+    omit?: DeliveryRateOmit<ExtArgs> | null
+    /**
+     * The filter to search for the DeliveryRate to update in case it exists.
+     */
+    where: DeliveryRateWhereUniqueInput
+    /**
+     * In case the DeliveryRate found by the `where` argument doesn't exist, create a new DeliveryRate with this data.
+     */
+    create: XOR<DeliveryRateCreateInput, DeliveryRateUncheckedCreateInput>
+    /**
+     * In case the DeliveryRate was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<DeliveryRateUpdateInput, DeliveryRateUncheckedUpdateInput>
+  }
+
+  /**
+   * DeliveryRate delete
+   */
+  export type DeliveryRateDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DeliveryRate
+     */
+    select?: DeliveryRateSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DeliveryRate
+     */
+    omit?: DeliveryRateOmit<ExtArgs> | null
+    /**
+     * Filter which DeliveryRate to delete.
+     */
+    where: DeliveryRateWhereUniqueInput
+  }
+
+  /**
+   * DeliveryRate deleteMany
+   */
+  export type DeliveryRateDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which DeliveryRates to delete
+     */
+    where?: DeliveryRateWhereInput
+    /**
+     * Limit how many DeliveryRates to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * DeliveryRate without action
+   */
+  export type DeliveryRateDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DeliveryRate
+     */
+    select?: DeliveryRateSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DeliveryRate
+     */
+    omit?: DeliveryRateOmit<ExtArgs> | null
+  }
+
+
+  /**
+   * Model Coupon
+   */
+
+  export type AggregateCoupon = {
+    _count: CouponCountAggregateOutputType | null
+    _avg: CouponAvgAggregateOutputType | null
+    _sum: CouponSumAggregateOutputType | null
+    _min: CouponMinAggregateOutputType | null
+    _max: CouponMaxAggregateOutputType | null
+  }
+
+  export type CouponAvgAggregateOutputType = {
+    discountPercent: Decimal | null
+  }
+
+  export type CouponSumAggregateOutputType = {
+    discountPercent: Decimal | null
+  }
+
+  export type CouponMinAggregateOutputType = {
+    id: string | null
+    code: string | null
+    discountPercent: Decimal | null
+    active: boolean | null
+    createdAt: Date | null
+  }
+
+  export type CouponMaxAggregateOutputType = {
+    id: string | null
+    code: string | null
+    discountPercent: Decimal | null
+    active: boolean | null
+    createdAt: Date | null
+  }
+
+  export type CouponCountAggregateOutputType = {
+    id: number
+    code: number
+    discountPercent: number
+    active: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type CouponAvgAggregateInputType = {
+    discountPercent?: true
+  }
+
+  export type CouponSumAggregateInputType = {
+    discountPercent?: true
+  }
+
+  export type CouponMinAggregateInputType = {
+    id?: true
+    code?: true
+    discountPercent?: true
+    active?: true
+    createdAt?: true
+  }
+
+  export type CouponMaxAggregateInputType = {
+    id?: true
+    code?: true
+    discountPercent?: true
+    active?: true
+    createdAt?: true
+  }
+
+  export type CouponCountAggregateInputType = {
+    id?: true
+    code?: true
+    discountPercent?: true
+    active?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type CouponAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Coupon to aggregate.
+     */
+    where?: CouponWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Coupons to fetch.
+     */
+    orderBy?: CouponOrderByWithRelationInput | CouponOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: CouponWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Coupons from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Coupons.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned Coupons
+    **/
+    _count?: true | CouponCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: CouponAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: CouponSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: CouponMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: CouponMaxAggregateInputType
+  }
+
+  export type GetCouponAggregateType<T extends CouponAggregateArgs> = {
+        [P in keyof T & keyof AggregateCoupon]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateCoupon[P]>
+      : GetScalarType<T[P], AggregateCoupon[P]>
+  }
+
+
+
+
+  export type CouponGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: CouponWhereInput
+    orderBy?: CouponOrderByWithAggregationInput | CouponOrderByWithAggregationInput[]
+    by: CouponScalarFieldEnum[] | CouponScalarFieldEnum
+    having?: CouponScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: CouponCountAggregateInputType | true
+    _avg?: CouponAvgAggregateInputType
+    _sum?: CouponSumAggregateInputType
+    _min?: CouponMinAggregateInputType
+    _max?: CouponMaxAggregateInputType
+  }
+
+  export type CouponGroupByOutputType = {
+    id: string
+    code: string
+    discountPercent: Decimal
+    active: boolean
+    createdAt: Date
+    _count: CouponCountAggregateOutputType | null
+    _avg: CouponAvgAggregateOutputType | null
+    _sum: CouponSumAggregateOutputType | null
+    _min: CouponMinAggregateOutputType | null
+    _max: CouponMaxAggregateOutputType | null
+  }
+
+  type GetCouponGroupByPayload<T extends CouponGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<CouponGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof CouponGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], CouponGroupByOutputType[P]>
+            : GetScalarType<T[P], CouponGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type CouponSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    code?: boolean
+    discountPercent?: boolean
+    active?: boolean
+    createdAt?: boolean
+  }, ExtArgs["result"]["coupon"]>
+
+  export type CouponSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    code?: boolean
+    discountPercent?: boolean
+    active?: boolean
+    createdAt?: boolean
+  }, ExtArgs["result"]["coupon"]>
+
+  export type CouponSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    code?: boolean
+    discountPercent?: boolean
+    active?: boolean
+    createdAt?: boolean
+  }, ExtArgs["result"]["coupon"]>
+
+  export type CouponSelectScalar = {
+    id?: boolean
+    code?: boolean
+    discountPercent?: boolean
+    active?: boolean
+    createdAt?: boolean
+  }
+
+  export type CouponOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "code" | "discountPercent" | "active" | "createdAt", ExtArgs["result"]["coupon"]>
+
+  export type $CouponPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "Coupon"
+    objects: {}
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      code: string
+      discountPercent: Prisma.Decimal
+      active: boolean
+      createdAt: Date
+    }, ExtArgs["result"]["coupon"]>
+    composites: {}
+  }
+
+  type CouponGetPayload<S extends boolean | null | undefined | CouponDefaultArgs> = $Result.GetResult<Prisma.$CouponPayload, S>
+
+  type CouponCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<CouponFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: CouponCountAggregateInputType | true
+    }
+
+  export interface CouponDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Coupon'], meta: { name: 'Coupon' } }
+    /**
+     * Find zero or one Coupon that matches the filter.
+     * @param {CouponFindUniqueArgs} args - Arguments to find a Coupon
+     * @example
+     * // Get one Coupon
+     * const coupon = await prisma.coupon.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends CouponFindUniqueArgs>(args: SelectSubset<T, CouponFindUniqueArgs<ExtArgs>>): Prisma__CouponClient<$Result.GetResult<Prisma.$CouponPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one Coupon that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {CouponFindUniqueOrThrowArgs} args - Arguments to find a Coupon
+     * @example
+     * // Get one Coupon
+     * const coupon = await prisma.coupon.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends CouponFindUniqueOrThrowArgs>(args: SelectSubset<T, CouponFindUniqueOrThrowArgs<ExtArgs>>): Prisma__CouponClient<$Result.GetResult<Prisma.$CouponPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Coupon that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CouponFindFirstArgs} args - Arguments to find a Coupon
+     * @example
+     * // Get one Coupon
+     * const coupon = await prisma.coupon.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends CouponFindFirstArgs>(args?: SelectSubset<T, CouponFindFirstArgs<ExtArgs>>): Prisma__CouponClient<$Result.GetResult<Prisma.$CouponPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Coupon that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CouponFindFirstOrThrowArgs} args - Arguments to find a Coupon
+     * @example
+     * // Get one Coupon
+     * const coupon = await prisma.coupon.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends CouponFindFirstOrThrowArgs>(args?: SelectSubset<T, CouponFindFirstOrThrowArgs<ExtArgs>>): Prisma__CouponClient<$Result.GetResult<Prisma.$CouponPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more Coupons that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CouponFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all Coupons
+     * const coupons = await prisma.coupon.findMany()
+     * 
+     * // Get first 10 Coupons
+     * const coupons = await prisma.coupon.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const couponWithIdOnly = await prisma.coupon.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends CouponFindManyArgs>(args?: SelectSubset<T, CouponFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CouponPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a Coupon.
+     * @param {CouponCreateArgs} args - Arguments to create a Coupon.
+     * @example
+     * // Create one Coupon
+     * const Coupon = await prisma.coupon.create({
+     *   data: {
+     *     // ... data to create a Coupon
+     *   }
+     * })
+     * 
+     */
+    create<T extends CouponCreateArgs>(args: SelectSubset<T, CouponCreateArgs<ExtArgs>>): Prisma__CouponClient<$Result.GetResult<Prisma.$CouponPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many Coupons.
+     * @param {CouponCreateManyArgs} args - Arguments to create many Coupons.
+     * @example
+     * // Create many Coupons
+     * const coupon = await prisma.coupon.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends CouponCreateManyArgs>(args?: SelectSubset<T, CouponCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many Coupons and returns the data saved in the database.
+     * @param {CouponCreateManyAndReturnArgs} args - Arguments to create many Coupons.
+     * @example
+     * // Create many Coupons
+     * const coupon = await prisma.coupon.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many Coupons and only return the `id`
+     * const couponWithIdOnly = await prisma.coupon.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends CouponCreateManyAndReturnArgs>(args?: SelectSubset<T, CouponCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CouponPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a Coupon.
+     * @param {CouponDeleteArgs} args - Arguments to delete one Coupon.
+     * @example
+     * // Delete one Coupon
+     * const Coupon = await prisma.coupon.delete({
+     *   where: {
+     *     // ... filter to delete one Coupon
+     *   }
+     * })
+     * 
+     */
+    delete<T extends CouponDeleteArgs>(args: SelectSubset<T, CouponDeleteArgs<ExtArgs>>): Prisma__CouponClient<$Result.GetResult<Prisma.$CouponPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one Coupon.
+     * @param {CouponUpdateArgs} args - Arguments to update one Coupon.
+     * @example
+     * // Update one Coupon
+     * const coupon = await prisma.coupon.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends CouponUpdateArgs>(args: SelectSubset<T, CouponUpdateArgs<ExtArgs>>): Prisma__CouponClient<$Result.GetResult<Prisma.$CouponPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more Coupons.
+     * @param {CouponDeleteManyArgs} args - Arguments to filter Coupons to delete.
+     * @example
+     * // Delete a few Coupons
+     * const { count } = await prisma.coupon.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends CouponDeleteManyArgs>(args?: SelectSubset<T, CouponDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Coupons.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CouponUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many Coupons
+     * const coupon = await prisma.coupon.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends CouponUpdateManyArgs>(args: SelectSubset<T, CouponUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Coupons and returns the data updated in the database.
+     * @param {CouponUpdateManyAndReturnArgs} args - Arguments to update many Coupons.
+     * @example
+     * // Update many Coupons
+     * const coupon = await prisma.coupon.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more Coupons and only return the `id`
+     * const couponWithIdOnly = await prisma.coupon.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends CouponUpdateManyAndReturnArgs>(args: SelectSubset<T, CouponUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CouponPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one Coupon.
+     * @param {CouponUpsertArgs} args - Arguments to update or create a Coupon.
+     * @example
+     * // Update or create a Coupon
+     * const coupon = await prisma.coupon.upsert({
+     *   create: {
+     *     // ... data to create a Coupon
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the Coupon we want to update
+     *   }
+     * })
+     */
+    upsert<T extends CouponUpsertArgs>(args: SelectSubset<T, CouponUpsertArgs<ExtArgs>>): Prisma__CouponClient<$Result.GetResult<Prisma.$CouponPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of Coupons.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CouponCountArgs} args - Arguments to filter Coupons to count.
+     * @example
+     * // Count the number of Coupons
+     * const count = await prisma.coupon.count({
+     *   where: {
+     *     // ... the filter for the Coupons we want to count
+     *   }
+     * })
+    **/
+    count<T extends CouponCountArgs>(
+      args?: Subset<T, CouponCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], CouponCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a Coupon.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CouponAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends CouponAggregateArgs>(args: Subset<T, CouponAggregateArgs>): Prisma.PrismaPromise<GetCouponAggregateType<T>>
+
+    /**
+     * Group by Coupon.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CouponGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends CouponGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: CouponGroupByArgs['orderBy'] }
+        : { orderBy?: CouponGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, CouponGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetCouponGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the Coupon model
+   */
+  readonly fields: CouponFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for Coupon.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__CouponClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the Coupon model
+   */
+  interface CouponFieldRefs {
+    readonly id: FieldRef<"Coupon", 'String'>
+    readonly code: FieldRef<"Coupon", 'String'>
+    readonly discountPercent: FieldRef<"Coupon", 'Decimal'>
+    readonly active: FieldRef<"Coupon", 'Boolean'>
+    readonly createdAt: FieldRef<"Coupon", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * Coupon findUnique
+   */
+  export type CouponFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Coupon
+     */
+    select?: CouponSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Coupon
+     */
+    omit?: CouponOmit<ExtArgs> | null
+    /**
+     * Filter, which Coupon to fetch.
+     */
+    where: CouponWhereUniqueInput
+  }
+
+  /**
+   * Coupon findUniqueOrThrow
+   */
+  export type CouponFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Coupon
+     */
+    select?: CouponSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Coupon
+     */
+    omit?: CouponOmit<ExtArgs> | null
+    /**
+     * Filter, which Coupon to fetch.
+     */
+    where: CouponWhereUniqueInput
+  }
+
+  /**
+   * Coupon findFirst
+   */
+  export type CouponFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Coupon
+     */
+    select?: CouponSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Coupon
+     */
+    omit?: CouponOmit<ExtArgs> | null
+    /**
+     * Filter, which Coupon to fetch.
+     */
+    where?: CouponWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Coupons to fetch.
+     */
+    orderBy?: CouponOrderByWithRelationInput | CouponOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Coupons.
+     */
+    cursor?: CouponWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Coupons from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Coupons.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Coupons.
+     */
+    distinct?: CouponScalarFieldEnum | CouponScalarFieldEnum[]
+  }
+
+  /**
+   * Coupon findFirstOrThrow
+   */
+  export type CouponFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Coupon
+     */
+    select?: CouponSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Coupon
+     */
+    omit?: CouponOmit<ExtArgs> | null
+    /**
+     * Filter, which Coupon to fetch.
+     */
+    where?: CouponWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Coupons to fetch.
+     */
+    orderBy?: CouponOrderByWithRelationInput | CouponOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Coupons.
+     */
+    cursor?: CouponWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Coupons from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Coupons.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Coupons.
+     */
+    distinct?: CouponScalarFieldEnum | CouponScalarFieldEnum[]
+  }
+
+  /**
+   * Coupon findMany
+   */
+  export type CouponFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Coupon
+     */
+    select?: CouponSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Coupon
+     */
+    omit?: CouponOmit<ExtArgs> | null
+    /**
+     * Filter, which Coupons to fetch.
+     */
+    where?: CouponWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Coupons to fetch.
+     */
+    orderBy?: CouponOrderByWithRelationInput | CouponOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing Coupons.
+     */
+    cursor?: CouponWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Coupons from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Coupons.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Coupons.
+     */
+    distinct?: CouponScalarFieldEnum | CouponScalarFieldEnum[]
+  }
+
+  /**
+   * Coupon create
+   */
+  export type CouponCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Coupon
+     */
+    select?: CouponSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Coupon
+     */
+    omit?: CouponOmit<ExtArgs> | null
+    /**
+     * The data needed to create a Coupon.
+     */
+    data: XOR<CouponCreateInput, CouponUncheckedCreateInput>
+  }
+
+  /**
+   * Coupon createMany
+   */
+  export type CouponCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many Coupons.
+     */
+    data: CouponCreateManyInput | CouponCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * Coupon createManyAndReturn
+   */
+  export type CouponCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Coupon
+     */
+    select?: CouponSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Coupon
+     */
+    omit?: CouponOmit<ExtArgs> | null
+    /**
+     * The data used to create many Coupons.
+     */
+    data: CouponCreateManyInput | CouponCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * Coupon update
+   */
+  export type CouponUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Coupon
+     */
+    select?: CouponSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Coupon
+     */
+    omit?: CouponOmit<ExtArgs> | null
+    /**
+     * The data needed to update a Coupon.
+     */
+    data: XOR<CouponUpdateInput, CouponUncheckedUpdateInput>
+    /**
+     * Choose, which Coupon to update.
+     */
+    where: CouponWhereUniqueInput
+  }
+
+  /**
+   * Coupon updateMany
+   */
+  export type CouponUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update Coupons.
+     */
+    data: XOR<CouponUpdateManyMutationInput, CouponUncheckedUpdateManyInput>
+    /**
+     * Filter which Coupons to update
+     */
+    where?: CouponWhereInput
+    /**
+     * Limit how many Coupons to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * Coupon updateManyAndReturn
+   */
+  export type CouponUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Coupon
+     */
+    select?: CouponSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Coupon
+     */
+    omit?: CouponOmit<ExtArgs> | null
+    /**
+     * The data used to update Coupons.
+     */
+    data: XOR<CouponUpdateManyMutationInput, CouponUncheckedUpdateManyInput>
+    /**
+     * Filter which Coupons to update
+     */
+    where?: CouponWhereInput
+    /**
+     * Limit how many Coupons to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * Coupon upsert
+   */
+  export type CouponUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Coupon
+     */
+    select?: CouponSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Coupon
+     */
+    omit?: CouponOmit<ExtArgs> | null
+    /**
+     * The filter to search for the Coupon to update in case it exists.
+     */
+    where: CouponWhereUniqueInput
+    /**
+     * In case the Coupon found by the `where` argument doesn't exist, create a new Coupon with this data.
+     */
+    create: XOR<CouponCreateInput, CouponUncheckedCreateInput>
+    /**
+     * In case the Coupon was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<CouponUpdateInput, CouponUncheckedUpdateInput>
+  }
+
+  /**
+   * Coupon delete
+   */
+  export type CouponDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Coupon
+     */
+    select?: CouponSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Coupon
+     */
+    omit?: CouponOmit<ExtArgs> | null
+    /**
+     * Filter which Coupon to delete.
+     */
+    where: CouponWhereUniqueInput
+  }
+
+  /**
+   * Coupon deleteMany
+   */
+  export type CouponDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Coupons to delete
+     */
+    where?: CouponWhereInput
+    /**
+     * Limit how many Coupons to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * Coupon without action
+   */
+  export type CouponDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Coupon
+     */
+    select?: CouponSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Coupon
+     */
+    omit?: CouponOmit<ExtArgs> | null
+  }
+
+
+  /**
    * Enums
    */
 
@@ -10794,13 +14295,51 @@ export namespace Prisma {
   export const StoreSettingsScalarFieldEnum: {
     id: 'id',
     storeName: 'storeName',
+    slogan: 'slogan',
     whatsappNumber: 'whatsappNumber',
     primaryColor: 'primaryColor',
     logoUrl: 'logoUrl',
+    freeShippingThreshold: 'freeShippingThreshold',
     updatedAt: 'updatedAt'
   };
 
   export type StoreSettingsScalarFieldEnum = (typeof StoreSettingsScalarFieldEnum)[keyof typeof StoreSettingsScalarFieldEnum]
+
+
+  export const BuilderOptionScalarFieldEnum: {
+    id: 'id',
+    name: 'name',
+    price: 'price',
+    stepType: 'stepType',
+    active: 'active',
+    sortOrder: 'sortOrder',
+    createdAt: 'createdAt'
+  };
+
+  export type BuilderOptionScalarFieldEnum = (typeof BuilderOptionScalarFieldEnum)[keyof typeof BuilderOptionScalarFieldEnum]
+
+
+  export const DeliveryRateScalarFieldEnum: {
+    id: 'id',
+    minKm: 'minKm',
+    maxKm: 'maxKm',
+    fee: 'fee',
+    active: 'active',
+    createdAt: 'createdAt'
+  };
+
+  export type DeliveryRateScalarFieldEnum = (typeof DeliveryRateScalarFieldEnum)[keyof typeof DeliveryRateScalarFieldEnum]
+
+
+  export const CouponScalarFieldEnum: {
+    id: 'id',
+    code: 'code',
+    discountPercent: 'discountPercent',
+    active: 'active',
+    createdAt: 'createdAt'
+  };
+
+  export type CouponScalarFieldEnum = (typeof CouponScalarFieldEnum)[keyof typeof CouponScalarFieldEnum]
 
 
   export const SortOrder: {
@@ -10962,6 +14501,20 @@ export namespace Prisma {
    * Reference to a field of type 'OrderStatus[]'
    */
   export type ListEnumOrderStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'OrderStatus[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'BuilderStepType'
+   */
+  export type EnumBuilderStepTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'BuilderStepType'>
+    
+
+
+  /**
+   * Reference to a field of type 'BuilderStepType[]'
+   */
+  export type ListEnumBuilderStepTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'BuilderStepType[]'>
     
   /**
    * Deep Input Types
@@ -11474,18 +15027,22 @@ export namespace Prisma {
     NOT?: StoreSettingsWhereInput | StoreSettingsWhereInput[]
     id?: StringFilter<"StoreSettings"> | string
     storeName?: StringFilter<"StoreSettings"> | string
+    slogan?: StringNullableFilter<"StoreSettings"> | string | null
     whatsappNumber?: StringFilter<"StoreSettings"> | string
     primaryColor?: StringFilter<"StoreSettings"> | string
     logoUrl?: StringNullableFilter<"StoreSettings"> | string | null
+    freeShippingThreshold?: DecimalFilter<"StoreSettings"> | Decimal | DecimalJsLike | number | string
     updatedAt?: DateTimeFilter<"StoreSettings"> | Date | string
   }
 
   export type StoreSettingsOrderByWithRelationInput = {
     id?: SortOrder
     storeName?: SortOrder
+    slogan?: SortOrderInput | SortOrder
     whatsappNumber?: SortOrder
     primaryColor?: SortOrder
     logoUrl?: SortOrderInput | SortOrder
+    freeShippingThreshold?: SortOrder
     updatedAt?: SortOrder
   }
 
@@ -11495,22 +15052,28 @@ export namespace Prisma {
     OR?: StoreSettingsWhereInput[]
     NOT?: StoreSettingsWhereInput | StoreSettingsWhereInput[]
     storeName?: StringFilter<"StoreSettings"> | string
+    slogan?: StringNullableFilter<"StoreSettings"> | string | null
     whatsappNumber?: StringFilter<"StoreSettings"> | string
     primaryColor?: StringFilter<"StoreSettings"> | string
     logoUrl?: StringNullableFilter<"StoreSettings"> | string | null
+    freeShippingThreshold?: DecimalFilter<"StoreSettings"> | Decimal | DecimalJsLike | number | string
     updatedAt?: DateTimeFilter<"StoreSettings"> | Date | string
   }, "id">
 
   export type StoreSettingsOrderByWithAggregationInput = {
     id?: SortOrder
     storeName?: SortOrder
+    slogan?: SortOrderInput | SortOrder
     whatsappNumber?: SortOrder
     primaryColor?: SortOrder
     logoUrl?: SortOrderInput | SortOrder
+    freeShippingThreshold?: SortOrder
     updatedAt?: SortOrder
     _count?: StoreSettingsCountOrderByAggregateInput
+    _avg?: StoreSettingsAvgOrderByAggregateInput
     _max?: StoreSettingsMaxOrderByAggregateInput
     _min?: StoreSettingsMinOrderByAggregateInput
+    _sum?: StoreSettingsSumOrderByAggregateInput
   }
 
   export type StoreSettingsScalarWhereWithAggregatesInput = {
@@ -11519,10 +15082,189 @@ export namespace Prisma {
     NOT?: StoreSettingsScalarWhereWithAggregatesInput | StoreSettingsScalarWhereWithAggregatesInput[]
     id?: StringWithAggregatesFilter<"StoreSettings"> | string
     storeName?: StringWithAggregatesFilter<"StoreSettings"> | string
+    slogan?: StringNullableWithAggregatesFilter<"StoreSettings"> | string | null
     whatsappNumber?: StringWithAggregatesFilter<"StoreSettings"> | string
     primaryColor?: StringWithAggregatesFilter<"StoreSettings"> | string
     logoUrl?: StringNullableWithAggregatesFilter<"StoreSettings"> | string | null
+    freeShippingThreshold?: DecimalWithAggregatesFilter<"StoreSettings"> | Decimal | DecimalJsLike | number | string
     updatedAt?: DateTimeWithAggregatesFilter<"StoreSettings"> | Date | string
+  }
+
+  export type BuilderOptionWhereInput = {
+    AND?: BuilderOptionWhereInput | BuilderOptionWhereInput[]
+    OR?: BuilderOptionWhereInput[]
+    NOT?: BuilderOptionWhereInput | BuilderOptionWhereInput[]
+    id?: StringFilter<"BuilderOption"> | string
+    name?: StringFilter<"BuilderOption"> | string
+    price?: DecimalFilter<"BuilderOption"> | Decimal | DecimalJsLike | number | string
+    stepType?: EnumBuilderStepTypeFilter<"BuilderOption"> | $Enums.BuilderStepType
+    active?: BoolFilter<"BuilderOption"> | boolean
+    sortOrder?: IntFilter<"BuilderOption"> | number
+    createdAt?: DateTimeFilter<"BuilderOption"> | Date | string
+  }
+
+  export type BuilderOptionOrderByWithRelationInput = {
+    id?: SortOrder
+    name?: SortOrder
+    price?: SortOrder
+    stepType?: SortOrder
+    active?: SortOrder
+    sortOrder?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type BuilderOptionWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: BuilderOptionWhereInput | BuilderOptionWhereInput[]
+    OR?: BuilderOptionWhereInput[]
+    NOT?: BuilderOptionWhereInput | BuilderOptionWhereInput[]
+    name?: StringFilter<"BuilderOption"> | string
+    price?: DecimalFilter<"BuilderOption"> | Decimal | DecimalJsLike | number | string
+    stepType?: EnumBuilderStepTypeFilter<"BuilderOption"> | $Enums.BuilderStepType
+    active?: BoolFilter<"BuilderOption"> | boolean
+    sortOrder?: IntFilter<"BuilderOption"> | number
+    createdAt?: DateTimeFilter<"BuilderOption"> | Date | string
+  }, "id">
+
+  export type BuilderOptionOrderByWithAggregationInput = {
+    id?: SortOrder
+    name?: SortOrder
+    price?: SortOrder
+    stepType?: SortOrder
+    active?: SortOrder
+    sortOrder?: SortOrder
+    createdAt?: SortOrder
+    _count?: BuilderOptionCountOrderByAggregateInput
+    _avg?: BuilderOptionAvgOrderByAggregateInput
+    _max?: BuilderOptionMaxOrderByAggregateInput
+    _min?: BuilderOptionMinOrderByAggregateInput
+    _sum?: BuilderOptionSumOrderByAggregateInput
+  }
+
+  export type BuilderOptionScalarWhereWithAggregatesInput = {
+    AND?: BuilderOptionScalarWhereWithAggregatesInput | BuilderOptionScalarWhereWithAggregatesInput[]
+    OR?: BuilderOptionScalarWhereWithAggregatesInput[]
+    NOT?: BuilderOptionScalarWhereWithAggregatesInput | BuilderOptionScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"BuilderOption"> | string
+    name?: StringWithAggregatesFilter<"BuilderOption"> | string
+    price?: DecimalWithAggregatesFilter<"BuilderOption"> | Decimal | DecimalJsLike | number | string
+    stepType?: EnumBuilderStepTypeWithAggregatesFilter<"BuilderOption"> | $Enums.BuilderStepType
+    active?: BoolWithAggregatesFilter<"BuilderOption"> | boolean
+    sortOrder?: IntWithAggregatesFilter<"BuilderOption"> | number
+    createdAt?: DateTimeWithAggregatesFilter<"BuilderOption"> | Date | string
+  }
+
+  export type DeliveryRateWhereInput = {
+    AND?: DeliveryRateWhereInput | DeliveryRateWhereInput[]
+    OR?: DeliveryRateWhereInput[]
+    NOT?: DeliveryRateWhereInput | DeliveryRateWhereInput[]
+    id?: StringFilter<"DeliveryRate"> | string
+    minKm?: FloatFilter<"DeliveryRate"> | number
+    maxKm?: FloatFilter<"DeliveryRate"> | number
+    fee?: DecimalFilter<"DeliveryRate"> | Decimal | DecimalJsLike | number | string
+    active?: BoolFilter<"DeliveryRate"> | boolean
+    createdAt?: DateTimeFilter<"DeliveryRate"> | Date | string
+  }
+
+  export type DeliveryRateOrderByWithRelationInput = {
+    id?: SortOrder
+    minKm?: SortOrder
+    maxKm?: SortOrder
+    fee?: SortOrder
+    active?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type DeliveryRateWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: DeliveryRateWhereInput | DeliveryRateWhereInput[]
+    OR?: DeliveryRateWhereInput[]
+    NOT?: DeliveryRateWhereInput | DeliveryRateWhereInput[]
+    minKm?: FloatFilter<"DeliveryRate"> | number
+    maxKm?: FloatFilter<"DeliveryRate"> | number
+    fee?: DecimalFilter<"DeliveryRate"> | Decimal | DecimalJsLike | number | string
+    active?: BoolFilter<"DeliveryRate"> | boolean
+    createdAt?: DateTimeFilter<"DeliveryRate"> | Date | string
+  }, "id">
+
+  export type DeliveryRateOrderByWithAggregationInput = {
+    id?: SortOrder
+    minKm?: SortOrder
+    maxKm?: SortOrder
+    fee?: SortOrder
+    active?: SortOrder
+    createdAt?: SortOrder
+    _count?: DeliveryRateCountOrderByAggregateInput
+    _avg?: DeliveryRateAvgOrderByAggregateInput
+    _max?: DeliveryRateMaxOrderByAggregateInput
+    _min?: DeliveryRateMinOrderByAggregateInput
+    _sum?: DeliveryRateSumOrderByAggregateInput
+  }
+
+  export type DeliveryRateScalarWhereWithAggregatesInput = {
+    AND?: DeliveryRateScalarWhereWithAggregatesInput | DeliveryRateScalarWhereWithAggregatesInput[]
+    OR?: DeliveryRateScalarWhereWithAggregatesInput[]
+    NOT?: DeliveryRateScalarWhereWithAggregatesInput | DeliveryRateScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"DeliveryRate"> | string
+    minKm?: FloatWithAggregatesFilter<"DeliveryRate"> | number
+    maxKm?: FloatWithAggregatesFilter<"DeliveryRate"> | number
+    fee?: DecimalWithAggregatesFilter<"DeliveryRate"> | Decimal | DecimalJsLike | number | string
+    active?: BoolWithAggregatesFilter<"DeliveryRate"> | boolean
+    createdAt?: DateTimeWithAggregatesFilter<"DeliveryRate"> | Date | string
+  }
+
+  export type CouponWhereInput = {
+    AND?: CouponWhereInput | CouponWhereInput[]
+    OR?: CouponWhereInput[]
+    NOT?: CouponWhereInput | CouponWhereInput[]
+    id?: StringFilter<"Coupon"> | string
+    code?: StringFilter<"Coupon"> | string
+    discountPercent?: DecimalFilter<"Coupon"> | Decimal | DecimalJsLike | number | string
+    active?: BoolFilter<"Coupon"> | boolean
+    createdAt?: DateTimeFilter<"Coupon"> | Date | string
+  }
+
+  export type CouponOrderByWithRelationInput = {
+    id?: SortOrder
+    code?: SortOrder
+    discountPercent?: SortOrder
+    active?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type CouponWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    code?: string
+    AND?: CouponWhereInput | CouponWhereInput[]
+    OR?: CouponWhereInput[]
+    NOT?: CouponWhereInput | CouponWhereInput[]
+    discountPercent?: DecimalFilter<"Coupon"> | Decimal | DecimalJsLike | number | string
+    active?: BoolFilter<"Coupon"> | boolean
+    createdAt?: DateTimeFilter<"Coupon"> | Date | string
+  }, "id" | "code">
+
+  export type CouponOrderByWithAggregationInput = {
+    id?: SortOrder
+    code?: SortOrder
+    discountPercent?: SortOrder
+    active?: SortOrder
+    createdAt?: SortOrder
+    _count?: CouponCountOrderByAggregateInput
+    _avg?: CouponAvgOrderByAggregateInput
+    _max?: CouponMaxOrderByAggregateInput
+    _min?: CouponMinOrderByAggregateInput
+    _sum?: CouponSumOrderByAggregateInput
+  }
+
+  export type CouponScalarWhereWithAggregatesInput = {
+    AND?: CouponScalarWhereWithAggregatesInput | CouponScalarWhereWithAggregatesInput[]
+    OR?: CouponScalarWhereWithAggregatesInput[]
+    NOT?: CouponScalarWhereWithAggregatesInput | CouponScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"Coupon"> | string
+    code?: StringWithAggregatesFilter<"Coupon"> | string
+    discountPercent?: DecimalWithAggregatesFilter<"Coupon"> | Decimal | DecimalJsLike | number | string
+    active?: BoolWithAggregatesFilter<"Coupon"> | boolean
+    createdAt?: DateTimeWithAggregatesFilter<"Coupon"> | Date | string
   }
 
   export type UserCreateInput = {
@@ -12072,64 +15814,267 @@ export namespace Prisma {
   export type StoreSettingsCreateInput = {
     id?: string
     storeName: string
+    slogan?: string | null
     whatsappNumber: string
     primaryColor?: string
     logoUrl?: string | null
+    freeShippingThreshold?: Decimal | DecimalJsLike | number | string
     updatedAt?: Date | string
   }
 
   export type StoreSettingsUncheckedCreateInput = {
     id?: string
     storeName: string
+    slogan?: string | null
     whatsappNumber: string
     primaryColor?: string
     logoUrl?: string | null
+    freeShippingThreshold?: Decimal | DecimalJsLike | number | string
     updatedAt?: Date | string
   }
 
   export type StoreSettingsUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
     storeName?: StringFieldUpdateOperationsInput | string
+    slogan?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappNumber?: StringFieldUpdateOperationsInput | string
     primaryColor?: StringFieldUpdateOperationsInput | string
     logoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    freeShippingThreshold?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type StoreSettingsUncheckedUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
     storeName?: StringFieldUpdateOperationsInput | string
+    slogan?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappNumber?: StringFieldUpdateOperationsInput | string
     primaryColor?: StringFieldUpdateOperationsInput | string
     logoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    freeShippingThreshold?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type StoreSettingsCreateManyInput = {
     id?: string
     storeName: string
+    slogan?: string | null
     whatsappNumber: string
     primaryColor?: string
     logoUrl?: string | null
+    freeShippingThreshold?: Decimal | DecimalJsLike | number | string
     updatedAt?: Date | string
   }
 
   export type StoreSettingsUpdateManyMutationInput = {
     id?: StringFieldUpdateOperationsInput | string
     storeName?: StringFieldUpdateOperationsInput | string
+    slogan?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappNumber?: StringFieldUpdateOperationsInput | string
     primaryColor?: StringFieldUpdateOperationsInput | string
     logoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    freeShippingThreshold?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type StoreSettingsUncheckedUpdateManyInput = {
     id?: StringFieldUpdateOperationsInput | string
     storeName?: StringFieldUpdateOperationsInput | string
+    slogan?: NullableStringFieldUpdateOperationsInput | string | null
     whatsappNumber?: StringFieldUpdateOperationsInput | string
     primaryColor?: StringFieldUpdateOperationsInput | string
     logoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    freeShippingThreshold?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type BuilderOptionCreateInput = {
+    id?: string
+    name: string
+    price?: Decimal | DecimalJsLike | number | string
+    stepType: $Enums.BuilderStepType
+    active?: boolean
+    sortOrder?: number
+    createdAt?: Date | string
+  }
+
+  export type BuilderOptionUncheckedCreateInput = {
+    id?: string
+    name: string
+    price?: Decimal | DecimalJsLike | number | string
+    stepType: $Enums.BuilderStepType
+    active?: boolean
+    sortOrder?: number
+    createdAt?: Date | string
+  }
+
+  export type BuilderOptionUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    price?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    stepType?: EnumBuilderStepTypeFieldUpdateOperationsInput | $Enums.BuilderStepType
+    active?: BoolFieldUpdateOperationsInput | boolean
+    sortOrder?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type BuilderOptionUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    price?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    stepType?: EnumBuilderStepTypeFieldUpdateOperationsInput | $Enums.BuilderStepType
+    active?: BoolFieldUpdateOperationsInput | boolean
+    sortOrder?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type BuilderOptionCreateManyInput = {
+    id?: string
+    name: string
+    price?: Decimal | DecimalJsLike | number | string
+    stepType: $Enums.BuilderStepType
+    active?: boolean
+    sortOrder?: number
+    createdAt?: Date | string
+  }
+
+  export type BuilderOptionUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    price?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    stepType?: EnumBuilderStepTypeFieldUpdateOperationsInput | $Enums.BuilderStepType
+    active?: BoolFieldUpdateOperationsInput | boolean
+    sortOrder?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type BuilderOptionUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    price?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    stepType?: EnumBuilderStepTypeFieldUpdateOperationsInput | $Enums.BuilderStepType
+    active?: BoolFieldUpdateOperationsInput | boolean
+    sortOrder?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type DeliveryRateCreateInput = {
+    id?: string
+    minKm: number
+    maxKm: number
+    fee: Decimal | DecimalJsLike | number | string
+    active?: boolean
+    createdAt?: Date | string
+  }
+
+  export type DeliveryRateUncheckedCreateInput = {
+    id?: string
+    minKm: number
+    maxKm: number
+    fee: Decimal | DecimalJsLike | number | string
+    active?: boolean
+    createdAt?: Date | string
+  }
+
+  export type DeliveryRateUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    minKm?: FloatFieldUpdateOperationsInput | number
+    maxKm?: FloatFieldUpdateOperationsInput | number
+    fee?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    active?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type DeliveryRateUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    minKm?: FloatFieldUpdateOperationsInput | number
+    maxKm?: FloatFieldUpdateOperationsInput | number
+    fee?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    active?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type DeliveryRateCreateManyInput = {
+    id?: string
+    minKm: number
+    maxKm: number
+    fee: Decimal | DecimalJsLike | number | string
+    active?: boolean
+    createdAt?: Date | string
+  }
+
+  export type DeliveryRateUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    minKm?: FloatFieldUpdateOperationsInput | number
+    maxKm?: FloatFieldUpdateOperationsInput | number
+    fee?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    active?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type DeliveryRateUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    minKm?: FloatFieldUpdateOperationsInput | number
+    maxKm?: FloatFieldUpdateOperationsInput | number
+    fee?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    active?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CouponCreateInput = {
+    id?: string
+    code: string
+    discountPercent: Decimal | DecimalJsLike | number | string
+    active?: boolean
+    createdAt?: Date | string
+  }
+
+  export type CouponUncheckedCreateInput = {
+    id?: string
+    code: string
+    discountPercent: Decimal | DecimalJsLike | number | string
+    active?: boolean
+    createdAt?: Date | string
+  }
+
+  export type CouponUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    discountPercent?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    active?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CouponUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    discountPercent?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    active?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CouponCreateManyInput = {
+    id?: string
+    code: string
+    discountPercent: Decimal | DecimalJsLike | number | string
+    active?: boolean
+    createdAt?: Date | string
+  }
+
+  export type CouponUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    discountPercent?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    active?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CouponUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    discountPercent?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    active?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type StringFilter<$PrismaModel = never> = {
@@ -12743,28 +16688,197 @@ export namespace Prisma {
   export type StoreSettingsCountOrderByAggregateInput = {
     id?: SortOrder
     storeName?: SortOrder
+    slogan?: SortOrder
     whatsappNumber?: SortOrder
     primaryColor?: SortOrder
     logoUrl?: SortOrder
+    freeShippingThreshold?: SortOrder
     updatedAt?: SortOrder
+  }
+
+  export type StoreSettingsAvgOrderByAggregateInput = {
+    freeShippingThreshold?: SortOrder
   }
 
   export type StoreSettingsMaxOrderByAggregateInput = {
     id?: SortOrder
     storeName?: SortOrder
+    slogan?: SortOrder
     whatsappNumber?: SortOrder
     primaryColor?: SortOrder
     logoUrl?: SortOrder
+    freeShippingThreshold?: SortOrder
     updatedAt?: SortOrder
   }
 
   export type StoreSettingsMinOrderByAggregateInput = {
     id?: SortOrder
     storeName?: SortOrder
+    slogan?: SortOrder
     whatsappNumber?: SortOrder
     primaryColor?: SortOrder
     logoUrl?: SortOrder
+    freeShippingThreshold?: SortOrder
     updatedAt?: SortOrder
+  }
+
+  export type StoreSettingsSumOrderByAggregateInput = {
+    freeShippingThreshold?: SortOrder
+  }
+
+  export type EnumBuilderStepTypeFilter<$PrismaModel = never> = {
+    equals?: $Enums.BuilderStepType | EnumBuilderStepTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.BuilderStepType[] | ListEnumBuilderStepTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.BuilderStepType[] | ListEnumBuilderStepTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumBuilderStepTypeFilter<$PrismaModel> | $Enums.BuilderStepType
+  }
+
+  export type BuilderOptionCountOrderByAggregateInput = {
+    id?: SortOrder
+    name?: SortOrder
+    price?: SortOrder
+    stepType?: SortOrder
+    active?: SortOrder
+    sortOrder?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type BuilderOptionAvgOrderByAggregateInput = {
+    price?: SortOrder
+    sortOrder?: SortOrder
+  }
+
+  export type BuilderOptionMaxOrderByAggregateInput = {
+    id?: SortOrder
+    name?: SortOrder
+    price?: SortOrder
+    stepType?: SortOrder
+    active?: SortOrder
+    sortOrder?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type BuilderOptionMinOrderByAggregateInput = {
+    id?: SortOrder
+    name?: SortOrder
+    price?: SortOrder
+    stepType?: SortOrder
+    active?: SortOrder
+    sortOrder?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type BuilderOptionSumOrderByAggregateInput = {
+    price?: SortOrder
+    sortOrder?: SortOrder
+  }
+
+  export type EnumBuilderStepTypeWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.BuilderStepType | EnumBuilderStepTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.BuilderStepType[] | ListEnumBuilderStepTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.BuilderStepType[] | ListEnumBuilderStepTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumBuilderStepTypeWithAggregatesFilter<$PrismaModel> | $Enums.BuilderStepType
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumBuilderStepTypeFilter<$PrismaModel>
+    _max?: NestedEnumBuilderStepTypeFilter<$PrismaModel>
+  }
+
+  export type FloatFilter<$PrismaModel = never> = {
+    equals?: number | FloatFieldRefInput<$PrismaModel>
+    in?: number[] | ListFloatFieldRefInput<$PrismaModel>
+    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel>
+    lt?: number | FloatFieldRefInput<$PrismaModel>
+    lte?: number | FloatFieldRefInput<$PrismaModel>
+    gt?: number | FloatFieldRefInput<$PrismaModel>
+    gte?: number | FloatFieldRefInput<$PrismaModel>
+    not?: NestedFloatFilter<$PrismaModel> | number
+  }
+
+  export type DeliveryRateCountOrderByAggregateInput = {
+    id?: SortOrder
+    minKm?: SortOrder
+    maxKm?: SortOrder
+    fee?: SortOrder
+    active?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type DeliveryRateAvgOrderByAggregateInput = {
+    minKm?: SortOrder
+    maxKm?: SortOrder
+    fee?: SortOrder
+  }
+
+  export type DeliveryRateMaxOrderByAggregateInput = {
+    id?: SortOrder
+    minKm?: SortOrder
+    maxKm?: SortOrder
+    fee?: SortOrder
+    active?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type DeliveryRateMinOrderByAggregateInput = {
+    id?: SortOrder
+    minKm?: SortOrder
+    maxKm?: SortOrder
+    fee?: SortOrder
+    active?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type DeliveryRateSumOrderByAggregateInput = {
+    minKm?: SortOrder
+    maxKm?: SortOrder
+    fee?: SortOrder
+  }
+
+  export type FloatWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: number | FloatFieldRefInput<$PrismaModel>
+    in?: number[] | ListFloatFieldRefInput<$PrismaModel>
+    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel>
+    lt?: number | FloatFieldRefInput<$PrismaModel>
+    lte?: number | FloatFieldRefInput<$PrismaModel>
+    gt?: number | FloatFieldRefInput<$PrismaModel>
+    gte?: number | FloatFieldRefInput<$PrismaModel>
+    not?: NestedFloatWithAggregatesFilter<$PrismaModel> | number
+    _count?: NestedIntFilter<$PrismaModel>
+    _avg?: NestedFloatFilter<$PrismaModel>
+    _sum?: NestedFloatFilter<$PrismaModel>
+    _min?: NestedFloatFilter<$PrismaModel>
+    _max?: NestedFloatFilter<$PrismaModel>
+  }
+
+  export type CouponCountOrderByAggregateInput = {
+    id?: SortOrder
+    code?: SortOrder
+    discountPercent?: SortOrder
+    active?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type CouponAvgOrderByAggregateInput = {
+    discountPercent?: SortOrder
+  }
+
+  export type CouponMaxOrderByAggregateInput = {
+    id?: SortOrder
+    code?: SortOrder
+    discountPercent?: SortOrder
+    active?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type CouponMinOrderByAggregateInput = {
+    id?: SortOrder
+    code?: SortOrder
+    discountPercent?: SortOrder
+    active?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type CouponSumOrderByAggregateInput = {
+    discountPercent?: SortOrder
   }
 
   export type StringFieldUpdateOperationsInput = {
@@ -13047,6 +17161,18 @@ export namespace Prisma {
     update?: XOR<XOR<OrderUpdateToOneWithWhereWithoutItemsInput, OrderUpdateWithoutItemsInput>, OrderUncheckedUpdateWithoutItemsInput>
   }
 
+  export type EnumBuilderStepTypeFieldUpdateOperationsInput = {
+    set?: $Enums.BuilderStepType
+  }
+
+  export type FloatFieldUpdateOperationsInput = {
+    set?: number
+    increment?: number
+    decrement?: number
+    multiply?: number
+    divide?: number
+  }
+
   export type NestedStringFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
     in?: string[] | ListStringFieldRefInput<$PrismaModel>
@@ -13316,6 +17442,39 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumOrderStatusFilter<$PrismaModel>
     _max?: NestedEnumOrderStatusFilter<$PrismaModel>
+  }
+
+  export type NestedEnumBuilderStepTypeFilter<$PrismaModel = never> = {
+    equals?: $Enums.BuilderStepType | EnumBuilderStepTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.BuilderStepType[] | ListEnumBuilderStepTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.BuilderStepType[] | ListEnumBuilderStepTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumBuilderStepTypeFilter<$PrismaModel> | $Enums.BuilderStepType
+  }
+
+  export type NestedEnumBuilderStepTypeWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.BuilderStepType | EnumBuilderStepTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.BuilderStepType[] | ListEnumBuilderStepTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.BuilderStepType[] | ListEnumBuilderStepTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumBuilderStepTypeWithAggregatesFilter<$PrismaModel> | $Enums.BuilderStepType
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumBuilderStepTypeFilter<$PrismaModel>
+    _max?: NestedEnumBuilderStepTypeFilter<$PrismaModel>
+  }
+
+  export type NestedFloatWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: number | FloatFieldRefInput<$PrismaModel>
+    in?: number[] | ListFloatFieldRefInput<$PrismaModel>
+    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel>
+    lt?: number | FloatFieldRefInput<$PrismaModel>
+    lte?: number | FloatFieldRefInput<$PrismaModel>
+    gt?: number | FloatFieldRefInput<$PrismaModel>
+    gte?: number | FloatFieldRefInput<$PrismaModel>
+    not?: NestedFloatWithAggregatesFilter<$PrismaModel> | number
+    _count?: NestedIntFilter<$PrismaModel>
+    _avg?: NestedFloatFilter<$PrismaModel>
+    _sum?: NestedFloatFilter<$PrismaModel>
+    _min?: NestedFloatFilter<$PrismaModel>
+    _max?: NestedFloatFilter<$PrismaModel>
   }
 
   export type ProductCreateWithoutCategoryInput = {
