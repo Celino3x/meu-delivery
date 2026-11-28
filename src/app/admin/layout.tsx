@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { Package, Palette, Clock, LogOut, Tag, UtensilsCrossed, Ticket, Truck } from 'lucide-react'
+import { Package, Palette, Clock, LogOut, Tag, UtensilsCrossed, Ticket, Truck, Image as ImageIcon } from 'lucide-react'
 import { getServerSession } from 'next-auth'
 import { authOptions } from '@/lib/auth'
 import { redirect } from 'next/navigation'
@@ -38,7 +38,9 @@ export default async function AdminLayout({ children }: { children: React.ReactN
           <Link href="/admin/aparencia" className="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-[#F6F6F8] text-[#5A5A66] font-medium text-sm transition-colors">
             <Palette size={18} /> Aparência
           </Link>
-          
+          <Link href="/admin/banners" className="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-[#F6F6F8] text-[#5A5A66] font-medium text-sm transition-colors">
+            <ImageIcon size={18} /> Banners
+          </Link>
           <Link href="/admin/entregas" className="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-[#F6F6F8] text-[#5A5A66] font-medium text-sm transition-colors">
             <Truck size={18} /> Taxas de Entrega
           </Link>

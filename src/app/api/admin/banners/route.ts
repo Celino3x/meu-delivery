@@ -3,14 +3,26 @@ import prisma from '@/lib/prisma'
 import { getServerSession } from 'next-auth'
 import { authOptions } from '@/lib/auth'
 
-export async function POST(request: Request) {
+export async function GET() {
   const session = await getServerSession(authOptions)
   if (!session) return NextResponse.json({ error: 'Não autorizado' }, { status: 401 })
 
-  const { imageUrl, title, subtitle, link } = await request.json()
-  
+  const banners = await prisma.banner.findMany({ orderBy: { sortOrder: 'asc' } })
+  return NextResponse.json(banners)
+}
+
+export async function POST(req: Request) {
+  const session = await getServerSession(authOptions)
+  if (!session) return NextResponse.json({ error: 'Não autorizado' }, { status: 401 })
+
+  const body = await req.json()
   const banner = await prisma.banner.create({
-    data: { imageUrl, title, subtitle, link }
+    data: {
+      imageUrl: body.imageUrl,
+      title: body.title,
+      subtitle: body.subtitle,
+      link: body.link,
+    }
   })
   return NextResponse.json(banner)
 }

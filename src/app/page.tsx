@@ -35,10 +35,15 @@ export default async function Home() {
     orderBy: { sortOrder: 'asc' }
   })
 
-  // NOVO: Busca as taxas de entrega por distância cadastradas pelo admin
   const deliveryRates = await prisma.deliveryRate.findMany({
     where: { active: true },
     orderBy: { minKm: 'asc' }
+  })
+
+  // NOVO: Busca os banners ativos
+  const banners = await prisma.banner.findMany({
+    where: { active: true },
+    orderBy: { sortOrder: 'asc' }
   })
 
   return (
@@ -46,7 +51,8 @@ export default async function Home() {
       categories={serialize(categories)} 
       settings={serialize(settings)} 
       builderOptions={serialize(builderOptions)} 
-      deliveryRates={serialize(deliveryRates)} // <--- Passando as taxas para o cliente
+      deliveryRates={serialize(deliveryRates)}
+      banners={serialize(banners)} // <--- Passando os banners para o cliente
     />
   )
 }
