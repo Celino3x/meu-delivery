@@ -9,8 +9,6 @@ export async function PUT(req: Request) {
 
   try {
     const body = await req.json()
-    
-    // Converte para número caso venha como string
     const freeShippingThreshold = Number(body.freeShippingThreshold) || 80
 
     const settings = await prisma.storeSettings.upsert({
@@ -22,8 +20,10 @@ export async function PUT(req: Request) {
         logoUrl: body.logoUrl,
         whatsappNumber: body.whatsappNumber,
         freeShippingThreshold: freeShippingThreshold,
-        isOpen: body.isOpen ?? true,            // <--- SALVANDO O STATUS AQUI
-        statusMessage: body.statusMessage || '', // <--- SALVANDO A MENSAGEM AQUI
+        storeAddress: body.storeAddress, // <--- NOVO
+        storeCity: body.storeCity,       // <--- NOVO
+        isOpen: body.isOpen ?? true,
+        statusMessage: body.statusMessage || '',
       },
       create: {
         id: "singleton",
@@ -33,8 +33,10 @@ export async function PUT(req: Request) {
         logoUrl: body.logoUrl,
         whatsappNumber: body.whatsappNumber,
         freeShippingThreshold: freeShippingThreshold,
-        isOpen: body.isOpen ?? true,            // <--- SALVANDO O STATUS AQUI
-        statusMessage: body.statusMessage || '', // <--- SALVANDO A MENSAGEM AQUI
+        storeAddress: body.storeAddress, // <--- NOVO
+        storeCity: body.storeCity,       // <--- NOVO
+        isOpen: body.isOpen ?? true,
+        statusMessage: body.statusMessage || '',
       },
     })
 

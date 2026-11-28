@@ -9985,6 +9985,8 @@ export namespace Prisma {
     freeShippingThreshold: Decimal | null
     updatedAt: Date | null
     isOpen: boolean | null
+    storeAddress: string | null
+    storeCity: string | null
     statusMessage: string | null
   }
 
@@ -9998,6 +10000,8 @@ export namespace Prisma {
     freeShippingThreshold: Decimal | null
     updatedAt: Date | null
     isOpen: boolean | null
+    storeAddress: string | null
+    storeCity: string | null
     statusMessage: string | null
   }
 
@@ -10011,6 +10015,8 @@ export namespace Prisma {
     freeShippingThreshold: number
     updatedAt: number
     isOpen: number
+    storeAddress: number
+    storeCity: number
     statusMessage: number
     _all: number
   }
@@ -10034,6 +10040,8 @@ export namespace Prisma {
     freeShippingThreshold?: true
     updatedAt?: true
     isOpen?: true
+    storeAddress?: true
+    storeCity?: true
     statusMessage?: true
   }
 
@@ -10047,6 +10055,8 @@ export namespace Prisma {
     freeShippingThreshold?: true
     updatedAt?: true
     isOpen?: true
+    storeAddress?: true
+    storeCity?: true
     statusMessage?: true
   }
 
@@ -10060,6 +10070,8 @@ export namespace Prisma {
     freeShippingThreshold?: true
     updatedAt?: true
     isOpen?: true
+    storeAddress?: true
+    storeCity?: true
     statusMessage?: true
     _all?: true
   }
@@ -10160,6 +10172,8 @@ export namespace Prisma {
     freeShippingThreshold: Decimal
     updatedAt: Date
     isOpen: boolean
+    storeAddress: string | null
+    storeCity: string | null
     statusMessage: string | null
     _count: StoreSettingsCountAggregateOutputType | null
     _avg: StoreSettingsAvgAggregateOutputType | null
@@ -10192,6 +10206,8 @@ export namespace Prisma {
     freeShippingThreshold?: boolean
     updatedAt?: boolean
     isOpen?: boolean
+    storeAddress?: boolean
+    storeCity?: boolean
     statusMessage?: boolean
   }, ExtArgs["result"]["storeSettings"]>
 
@@ -10205,6 +10221,8 @@ export namespace Prisma {
     freeShippingThreshold?: boolean
     updatedAt?: boolean
     isOpen?: boolean
+    storeAddress?: boolean
+    storeCity?: boolean
     statusMessage?: boolean
   }, ExtArgs["result"]["storeSettings"]>
 
@@ -10218,6 +10236,8 @@ export namespace Prisma {
     freeShippingThreshold?: boolean
     updatedAt?: boolean
     isOpen?: boolean
+    storeAddress?: boolean
+    storeCity?: boolean
     statusMessage?: boolean
   }, ExtArgs["result"]["storeSettings"]>
 
@@ -10231,10 +10251,12 @@ export namespace Prisma {
     freeShippingThreshold?: boolean
     updatedAt?: boolean
     isOpen?: boolean
+    storeAddress?: boolean
+    storeCity?: boolean
     statusMessage?: boolean
   }
 
-  export type StoreSettingsOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "storeName" | "slogan" | "whatsappNumber" | "primaryColor" | "logoUrl" | "freeShippingThreshold" | "updatedAt" | "isOpen" | "statusMessage", ExtArgs["result"]["storeSettings"]>
+  export type StoreSettingsOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "storeName" | "slogan" | "whatsappNumber" | "primaryColor" | "logoUrl" | "freeShippingThreshold" | "updatedAt" | "isOpen" | "storeAddress" | "storeCity" | "statusMessage", ExtArgs["result"]["storeSettings"]>
 
   export type $StoreSettingsPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "StoreSettings"
@@ -10249,6 +10271,8 @@ export namespace Prisma {
       freeShippingThreshold: Prisma.Decimal
       updatedAt: Date
       isOpen: boolean
+      storeAddress: string | null
+      storeCity: string | null
       statusMessage: string | null
     }, ExtArgs["result"]["storeSettings"]>
     composites: {}
@@ -10682,6 +10706,8 @@ export namespace Prisma {
     readonly freeShippingThreshold: FieldRef<"StoreSettings", 'Decimal'>
     readonly updatedAt: FieldRef<"StoreSettings", 'DateTime'>
     readonly isOpen: FieldRef<"StoreSettings", 'Boolean'>
+    readonly storeAddress: FieldRef<"StoreSettings", 'String'>
+    readonly storeCity: FieldRef<"StoreSettings", 'String'>
     readonly statusMessage: FieldRef<"StoreSettings", 'String'>
   }
     
@@ -14328,6 +14354,8 @@ export namespace Prisma {
     freeShippingThreshold: 'freeShippingThreshold',
     updatedAt: 'updatedAt',
     isOpen: 'isOpen',
+    storeAddress: 'storeAddress',
+    storeCity: 'storeCity',
     statusMessage: 'statusMessage'
   };
 
@@ -15062,6 +15090,8 @@ export namespace Prisma {
     freeShippingThreshold?: DecimalFilter<"StoreSettings"> | Decimal | DecimalJsLike | number | string
     updatedAt?: DateTimeFilter<"StoreSettings"> | Date | string
     isOpen?: BoolFilter<"StoreSettings"> | boolean
+    storeAddress?: StringNullableFilter<"StoreSettings"> | string | null
+    storeCity?: StringNullableFilter<"StoreSettings"> | string | null
     statusMessage?: StringNullableFilter<"StoreSettings"> | string | null
   }
 
@@ -15075,6 +15105,8 @@ export namespace Prisma {
     freeShippingThreshold?: SortOrder
     updatedAt?: SortOrder
     isOpen?: SortOrder
+    storeAddress?: SortOrderInput | SortOrder
+    storeCity?: SortOrderInput | SortOrder
     statusMessage?: SortOrderInput | SortOrder
   }
 
@@ -15091,6 +15123,8 @@ export namespace Prisma {
     freeShippingThreshold?: DecimalFilter<"StoreSettings"> | Decimal | DecimalJsLike | number | string
     updatedAt?: DateTimeFilter<"StoreSettings"> | Date | string
     isOpen?: BoolFilter<"StoreSettings"> | boolean
+    storeAddress?: StringNullableFilter<"StoreSettings"> | string | null
+    storeCity?: StringNullableFilter<"StoreSettings"> | string | null
     statusMessage?: StringNullableFilter<"StoreSettings"> | string | null
   }, "id">
 
@@ -15104,6 +15138,8 @@ export namespace Prisma {
     freeShippingThreshold?: SortOrder
     updatedAt?: SortOrder
     isOpen?: SortOrder
+    storeAddress?: SortOrderInput | SortOrder
+    storeCity?: SortOrderInput | SortOrder
     statusMessage?: SortOrderInput | SortOrder
     _count?: StoreSettingsCountOrderByAggregateInput
     _avg?: StoreSettingsAvgOrderByAggregateInput
@@ -15125,6 +15161,8 @@ export namespace Prisma {
     freeShippingThreshold?: DecimalWithAggregatesFilter<"StoreSettings"> | Decimal | DecimalJsLike | number | string
     updatedAt?: DateTimeWithAggregatesFilter<"StoreSettings"> | Date | string
     isOpen?: BoolWithAggregatesFilter<"StoreSettings"> | boolean
+    storeAddress?: StringNullableWithAggregatesFilter<"StoreSettings"> | string | null
+    storeCity?: StringNullableWithAggregatesFilter<"StoreSettings"> | string | null
     statusMessage?: StringNullableWithAggregatesFilter<"StoreSettings"> | string | null
   }
 
@@ -15859,6 +15897,8 @@ export namespace Prisma {
     freeShippingThreshold?: Decimal | DecimalJsLike | number | string
     updatedAt?: Date | string
     isOpen?: boolean
+    storeAddress?: string | null
+    storeCity?: string | null
     statusMessage?: string | null
   }
 
@@ -15872,6 +15912,8 @@ export namespace Prisma {
     freeShippingThreshold?: Decimal | DecimalJsLike | number | string
     updatedAt?: Date | string
     isOpen?: boolean
+    storeAddress?: string | null
+    storeCity?: string | null
     statusMessage?: string | null
   }
 
@@ -15885,6 +15927,8 @@ export namespace Prisma {
     freeShippingThreshold?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     isOpen?: BoolFieldUpdateOperationsInput | boolean
+    storeAddress?: NullableStringFieldUpdateOperationsInput | string | null
+    storeCity?: NullableStringFieldUpdateOperationsInput | string | null
     statusMessage?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
@@ -15898,6 +15942,8 @@ export namespace Prisma {
     freeShippingThreshold?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     isOpen?: BoolFieldUpdateOperationsInput | boolean
+    storeAddress?: NullableStringFieldUpdateOperationsInput | string | null
+    storeCity?: NullableStringFieldUpdateOperationsInput | string | null
     statusMessage?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
@@ -15911,6 +15957,8 @@ export namespace Prisma {
     freeShippingThreshold?: Decimal | DecimalJsLike | number | string
     updatedAt?: Date | string
     isOpen?: boolean
+    storeAddress?: string | null
+    storeCity?: string | null
     statusMessage?: string | null
   }
 
@@ -15924,6 +15972,8 @@ export namespace Prisma {
     freeShippingThreshold?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     isOpen?: BoolFieldUpdateOperationsInput | boolean
+    storeAddress?: NullableStringFieldUpdateOperationsInput | string | null
+    storeCity?: NullableStringFieldUpdateOperationsInput | string | null
     statusMessage?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
@@ -15937,6 +15987,8 @@ export namespace Prisma {
     freeShippingThreshold?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     isOpen?: BoolFieldUpdateOperationsInput | boolean
+    storeAddress?: NullableStringFieldUpdateOperationsInput | string | null
+    storeCity?: NullableStringFieldUpdateOperationsInput | string | null
     statusMessage?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
@@ -16747,6 +16799,8 @@ export namespace Prisma {
     freeShippingThreshold?: SortOrder
     updatedAt?: SortOrder
     isOpen?: SortOrder
+    storeAddress?: SortOrder
+    storeCity?: SortOrder
     statusMessage?: SortOrder
   }
 
@@ -16764,6 +16818,8 @@ export namespace Prisma {
     freeShippingThreshold?: SortOrder
     updatedAt?: SortOrder
     isOpen?: SortOrder
+    storeAddress?: SortOrder
+    storeCity?: SortOrder
     statusMessage?: SortOrder
   }
 
@@ -16777,6 +16833,8 @@ export namespace Prisma {
     freeShippingThreshold?: SortOrder
     updatedAt?: SortOrder
     isOpen?: SortOrder
+    storeAddress?: SortOrder
+    storeCity?: SortOrder
     statusMessage?: SortOrder
   }
 

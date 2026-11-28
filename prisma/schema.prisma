@@ -127,6 +127,8 @@ model StoreSettings {
   freeShippingThreshold Decimal @default(80.00) @db.Decimal(10, 2) // <-- Adicionado (Meta de Frete Grátis)
   updatedAt       DateTime @updatedAt
   isOpen        Boolean  @default(true)
+  storeAddress    String?  // <--- Endereço da loja (Ex: Av. Paulista, 1000)
+  storeCity       String?  // <--- Cidade da loja (Ex: São Paulo, SP)
   statusMessage String? 
 }
 

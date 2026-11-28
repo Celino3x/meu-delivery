@@ -1,6 +1,6 @@
 'use client'
 import { useState, useRef } from 'react'
-import { Save, Upload, Loader2, Store, PowerOff } from 'lucide-react'
+import { Save, Upload, Loader2, Store, PowerOff, MapPin } from 'lucide-react'
 import { useRouter } from 'next/navigation'
 
 export default function AparenciaClient({ initialData }: { initialData: any }) {
@@ -11,7 +11,11 @@ export default function AparenciaClient({ initialData }: { initialData: any }) {
   const [whatsappNumber, setWhatsappNumber] = useState(initialData?.whatsappNumber || '')
   const [freeShippingThreshold, setFreeShippingThreshold] = useState(initialData?.freeShippingThreshold || 80)
   
-  // NOVOS ESTADOS DE STATUS
+  // Endereço da loja para cálculo de frete
+  const [storeAddress, setStoreAddress] = useState(initialData?.storeAddress || '')
+  const [storeCity, setStoreCity] = useState(initialData?.storeCity || '')
+
+  // Status da Loja
   const [isOpen, setIsOpen] = useState(initialData?.isOpen ?? true)
   const [statusMessage, setStatusMessage] = useState(initialData?.statusMessage || 'Estamos preparando tudo com carinho. Voltamos em instantes!')
   
@@ -40,6 +44,8 @@ export default function AparenciaClient({ initialData }: { initialData: any }) {
         logoUrl, 
         whatsappNumber, 
         freeShippingThreshold,
+        storeAddress,
+        storeCity,
         isOpen,
         statusMessage
       })
@@ -69,7 +75,7 @@ export default function AparenciaClient({ initialData }: { initialData: any }) {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
         <div className="space-y-6">
           
-          {/* NOVO: Controle de Status */}
+          {/* Controle de Status */}
           <div className={`p-6 rounded-2xl border-2 transition-colors ${isOpen ? 'border-green-500 bg-green-50' : 'border-red-500 bg-red-50'}`}>
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-3">
@@ -142,6 +148,38 @@ export default function AparenciaClient({ initialData }: { initialData: any }) {
               </div>
             </div>
           </div>
+
+          {/* NOVO: Endereço de Origem do Frete */}
+          <div className="bg-white p-6 rounded-2xl border border-[#EFEFF3] shadow-sm">
+            <h2 className="font-bold text-sm mb-4 flex items-center gap-2">
+              <MapPin size={18} className="text-gray-500" />
+              Localização da Loja (Origem)
+            </h2>
+            <p className="text-xs text-gray-500 mb-4">O sistema usará este endereço para calcular a distância até o cliente.</p>
+            <div className="space-y-4">
+              <div>
+                <label className="text-xs font-bold text-[#5A5A66] uppercase mb-2 block">Endereço Completo</label>
+                <input 
+                  type="text" 
+                  value={storeAddress} 
+                  onChange={e => setStoreAddress(e.target.value)}
+                  placeholder="Ex: Av. Paulista, 1000"
+                  className="w-full px-4 py-3 rounded-xl border border-[#EFEFF3] text-sm" 
+                />
+              </div>
+              <div>
+                <label className="text-xs font-bold text-[#5A5A66] uppercase mb-2 block">Cidade / Estado</label>
+                <input 
+                  type="text" 
+                  value={storeCity} 
+                  onChange={e => setStoreCity(e.target.value)}
+                  placeholder="Ex: São Paulo, SP"
+                  className="w-full px-4 py-3 rounded-xl border border-[#EFEFF3] text-sm" 
+                />
+              </div>
+            </div>
+          </div>
+
         </div>
 
         {/* Preview e Cores */}

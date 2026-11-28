@@ -206,6 +206,8 @@ exports.Prisma.StoreSettingsScalarFieldEnum = {
   freeShippingThreshold: 'freeShippingThreshold',
   updatedAt: 'updatedAt',
   isOpen: 'isOpen',
+  storeAddress: 'storeAddress',
+  storeCity: 'storeCity',
   statusMessage: 'statusMessage'
 };
 
