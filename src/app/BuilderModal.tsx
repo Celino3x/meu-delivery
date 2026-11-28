@@ -1,15 +1,14 @@
 'use client'
 import { useState } from 'react'
-import { X, Check, Plus, Minus, ChefHat } from 'lucide-react'
+import { X, Check, Plus, Minus, ChefHat, Wheat } from 'lucide-react'
 import { useCartStore } from '@/store/useCartStore'
 
 export default function BuilderModal({ options, onClose, primaryColor }: any) {
   const [step, setStep] = useState(1)
   
-  // AJUSTE: MOLHO agora é um array (múltipla escolha)
   const [selection, setSelection] = useState<any>({
     FORMATO: null, 
-    MOLHO: [], // <--- MUDOU AQUI
+    MOLHO: [], 
     BASE: null, 
     EXTRAS: [], 
     FINALIZACAO: []
@@ -17,7 +16,6 @@ export default function BuilderModal({ options, onClose, primaryColor }: any) {
   const [quantity, setQuantity] = useState(1)
   const addItem = useCartStore(state => state.addItem)
 
-  // Agrupa opções
   const formatos = options.filter((o: any) => o.stepType === 'FORMATO')
   const molhos = options.filter((o: any) => o.stepType === 'MOLHO')
   const bases = options.filter((o: any) => o.stepType === 'BASE')
@@ -26,7 +24,6 @@ export default function BuilderModal({ options, onClose, primaryColor }: any) {
 
   const handleSelectSingle = (type: string, option: any) => {
     setSelection({ ...selection, [type]: option })
-    // Avança para o próximo passo automaticamente
     if (step < 5) setStep(step + 1)
   }
 
@@ -43,37 +40,27 @@ export default function BuilderModal({ options, onClose, primaryColor }: any) {
   const calculateTotal = () => {
     let total = 0
     if (selection.FORMATO) total += Number(selection.FORMATO.price)
-    
-    // AJUSTE: Soma todos os molhos selecionados
     selection.MOLHO.forEach((m: any) => total += Number(m.price))
-    
     if (selection.BASE) total += Number(selection.BASE.price)
     selection.EXTRAS.forEach((e: any) => total += Number(e.price))
     selection.FINALIZACAO.forEach((f: any) => total += Number(f.price))
-    
     return total * quantity
   }
 
   const handleAdd = () => {
-    // AJUSTE: Valida se escolheu formato, base e PELO MENOS UM molho
     if (!selection.FORMATO || !selection.BASE || selection.MOLHO.length === 0) {
       return alert('Por favor, escolha o formato, a base e pelo menos um molho.')
     }
     
-    // AJUSTE: Monta o nome do prato juntando os molhos (ex: "Penne ao Bolonhesa, Branco")
     const saucesNames = selection.MOLHO.map((m: any) => m.name).join(', ')
     const name = `${selection.FORMATO.name} ao ${saucesNames}`
     
     const opts = []
     if (selection.BASE) opts.push(selection.BASE)
-    
-    // Adiciona os molhos ao array de opções
     selection.MOLHO.forEach((m: any) => opts.push(m))
-    
     selection.EXTRAS.forEach((e: any) => opts.push(e))
     selection.FINALIZACAO.forEach((f: any) => opts.push(f))
 
-    // AJUSTE: Preço base do prato é Formato + Base. Os molhos vão detalhados nas opções.
     const basePrice = Number(selection.FORMATO.price) + Number(selection.BASE.price)
 
     addItem({
@@ -98,7 +85,6 @@ export default function BuilderModal({ options, onClose, primaryColor }: any) {
     <div className="fixed inset-0 z-[9999] w-screen h-screen flex items-end sm:items-center justify-center sm:p-4 bg-black/70 backdrop-blur-sm">
       <div className="bg-[#FAF7F2] w-full max-w-4xl h-[90vh] sm:h-auto sm:max-h-[90vh] rounded-t-3xl sm:rounded-[32px] overflow-hidden flex flex-col shadow-2xl">
         
-        {/* Header */}
         <div className="p-5 bg-white border-b border-[#1C1917]/10 flex justify-between items-center">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl flex items-center justify-center text-white" style={{ backgroundColor: primaryColor }}>
@@ -114,7 +100,6 @@ export default function BuilderModal({ options, onClose, primaryColor }: any) {
           </button>
         </div>
 
-        {/* Steps Progress */}
         <div className="flex gap-2 p-4 overflow-x-auto hide-scrollbar bg-white border-b border-[#1C1917]/5 touch-pan-x">
           {STEPS.map(s => (
             <button 
@@ -129,7 +114,6 @@ export default function BuilderModal({ options, onClose, primaryColor }: any) {
           ))}
         </div>
 
-        {/* Body */}
         <div className="flex-1 overflow-y-auto p-5">
           
           {/* STEP 1: FORMATO (Única escolha) */}
@@ -141,11 +125,13 @@ export default function BuilderModal({ options, onClose, primaryColor }: any) {
                   key={f.id} 
                   type="button"
                   onClick={() => handleSelectSingle('FORMATO', f)} 
-                  className={`p-4 rounded-2xl border text-left flex flex-col gap-2 touch-manipulation ${selection.FORMATO?.id === f.id ? 'border-2' : 'border-[#1C1917]/10'}`} 
+                  className={`p-4 rounded-2xl border text-left flex flex-col items-center justify-center gap-2 touch-manipulation ${selection.FORMATO?.id === f.id ? 'border-2' : 'border-[#1C1917]/10'}`} 
                   style={selection.FORMATO?.id === f.id ? { borderColor: primaryColor, backgroundColor: `${primaryColor}10` } : {}}
                 >
-                  <span className="text-2xl">🍝</span>
-                  <span className="font-bold text-sm">{f.name}</span>
+                  {/* TROCA DO EMOJI PELO ÍCONE DE TRIGO */}
+                  <Wheat size={32} style={{ color: primaryColor }} />
+                  
+                  <span className="font-bold text-sm text-center">{f.name}</span>
                   {Number(f.price) > 0 && <span className="text-xs font-bold" style={{ color: primaryColor }}>+ R$ {Number(f.price).toFixed(2)}</span>}
                 </button>
               ))}
@@ -158,7 +144,6 @@ export default function BuilderModal({ options, onClose, primaryColor }: any) {
               <p className="text-sm font-semibold text-[#6B655E] mb-2">Você pode escolher mais de um molho.</p>
               {molhos.length === 0 && <p className="text-center text-sm text-[#6B655E]">Nenhum molho cadastrado.</p>}
               {molhos.map((m: any) => {
-                // Verifica se este molho já está no array de selecionados
                 const isSelected = selection.MOLHO.some((sel: any) => sel.id === m.id)
                 return (
                   <button 
@@ -256,7 +241,6 @@ export default function BuilderModal({ options, onClose, primaryColor }: any) {
 
         </div>
 
-        {/* Footer */}
         <div className="p-5 border-t border-[#1C1917]/10 bg-white">
           <div className="flex items-center justify-between mb-4">
              <div>
