@@ -11,20 +11,16 @@ async function main() {
   const adapter = new PrismaPg({ connectionString: process.env.DATABASE_URL })
   const prisma = new PrismaClient({ adapter })
 
-  console.log("🔍 O modelo User existe?", !!prisma.user)
-
-  if (!prisma.user) {
-    console.error("❌ O modelo User NÃO existe no Prisma Client gerado. Verifique o schema.prisma.")
-    process.exit(1)
-  }
-
   const email = 'admin@loja.com'
   const password = 'admin123'
   const passwordHash = await hash(password, 10)
 
   const user = await prisma.user.upsert({
     where: { email },
-    update: {},
+    // A MUDANÇA ESTÁ AQUI: Agora ele atualiza a senha se o usuário já existir
+    update: {
+      passwordHash: passwordHash,
+    },
     create: {
       email,
       name: 'Administrador',
@@ -33,7 +29,7 @@ async function main() {
     },
   })
 
-  console.log('✅ Usuário criado/atualizado com sucesso:', user.email)
+  console.log('✅ Usuário e senha atualizados com sucesso:', user.email)
   await prisma.$disconnect()
 }
 

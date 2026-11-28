@@ -189,7 +189,11 @@ export default function CartDrawer({ onClose, primaryColor, settings, suggestedP
       })
       
       const orderData = await res.json()
-      setOrderCreated(orderData)
+      
+      // Prevenção caso a API falhe em retornar o código
+      if (!orderData.code) {
+        orderData.code = 'ERRO'
+      }
 
       let message = `*NOVO PEDIDO #${orderData.code}*\n\n*Cliente:* ${name}\n*Telefone:* ${phone}\n`
       if (!isFreeShipping) {
@@ -204,7 +208,6 @@ export default function CartDrawer({ onClose, primaryColor, settings, suggestedP
       cart.items.forEach(item => {
         message += `*${item.quantity}x ${item.name}*\n`
         
-        // CORREÇÃO DO TYPESCRIPT AQUI:
         if (item.selectedOptions && item.selectedOptions.length > 0) {
           item.selectedOptions.forEach((opt: any) => {
             message += `   + ${opt.name}\n`
@@ -220,12 +223,17 @@ export default function CartDrawer({ onClose, primaryColor, settings, suggestedP
       message += `*Entrega:* ${isFreeShipping ? 'GRÁTIS' : `R$ ${deliveryFee.toFixed(2)}`}\n`
       message += `*TOTAL: R$ ${total.toFixed(2)}*`
 
+      // SALVA A MENSAGEM COMPLETA PARA O CASO DO REDIRECIONAMENTO AUTOMÁTICO FALHAR
+      sessionStorage.setItem('whatsapp_message', message)
+      setOrderCreated(orderData)
+
       const rawPhone = settings?.whatsappNumber || '5511999999999'
       const cleanPhone = rawPhone.replace(/\D/g, '') 
       const url = `https://wa.me/${cleanPhone}?text=${encodeURIComponent(message)}`
       
       cart.clearCart()
       
+      // Tenta abrir o WhatsApp após 1.5 segundos
       setTimeout(() => { window.location.assign(url) }, 1500)
 
     } catch (error) {
@@ -264,7 +272,11 @@ export default function CartDrawer({ onClose, primaryColor, settings, suggestedP
               onClick={() => {
                 const rawPhone = settings?.whatsappNumber || '5511999999999'
                 const cleanPhone = rawPhone.replace(/\D/g, '') 
-                window.location.assign(`https://wa.me/${cleanPhone}?text=Olá, acabei de fazer o pedido #${orderCreated.code}`)
+                
+                // Pega a mensagem completa salva. Se não achar, faz uma de fallback
+                const savedMessage = sessionStorage.getItem('whatsapp_message') || `Olá, acabei de fazer o pedido #${orderCreated.code}`
+                
+                window.location.assign(`https://wa.me/${cleanPhone}?text=${encodeURIComponent(savedMessage)}`)
               }} 
               className="w-full text-white font-bold py-4 rounded-2xl shadow-lg touch-manipulation" 
               style={{ backgroundColor: primaryColor }}
