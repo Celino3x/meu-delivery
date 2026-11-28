@@ -1,6 +1,6 @@
 'use client'
 import { useState, useRef } from 'react'
-import { Save, Upload, Loader2 } from 'lucide-react'
+import { Save, Upload, Loader2, Store, PowerOff } from 'lucide-react'
 import { useRouter } from 'next/navigation'
 
 export default function AparenciaClient({ initialData }: { initialData: any }) {
@@ -10,8 +10,12 @@ export default function AparenciaClient({ initialData }: { initialData: any }) {
   const [logoUrl, setLogoUrl] = useState(initialData?.logoUrl || '')
   const [whatsappNumber, setWhatsappNumber] = useState(initialData?.whatsappNumber || '')
   const [freeShippingThreshold, setFreeShippingThreshold] = useState(initialData?.freeShippingThreshold || 80)
-  const [loading, setLoading] = useState(false)
   
+  // NOVOS ESTADOS DE STATUS
+  const [isOpen, setIsOpen] = useState(initialData?.isOpen ?? true)
+  const [statusMessage, setStatusMessage] = useState(initialData?.statusMessage || 'Estamos preparando tudo com carinho. Voltamos em instantes!')
+  
+  const [loading, setLoading] = useState(false)
   const fileInputRef = useRef<HTMLInputElement>(null)
   const router = useRouter()
 
@@ -35,20 +39,22 @@ export default function AparenciaClient({ initialData }: { initialData: any }) {
         primaryColor, 
         logoUrl, 
         whatsappNumber, 
-        freeShippingThreshold 
+        freeShippingThreshold,
+        isOpen,
+        statusMessage
       })
     })
     setLoading(false)
     router.refresh()
-    alert('Aparência e configurações salvas com sucesso!')
+    alert('Configurações salvas com sucesso!')
   }
 
   return (
     <div>
       <header className="flex justify-between items-center mb-8">
         <div>
-          <h1 className="text-2xl font-extrabold tracking-tight">Aparência</h1>
-          <p className="text-sm text-[#5A5A66] mt-1">Personalize a identidade visual da sua loja</p>
+          <h1 className="text-2xl font-extrabold tracking-tight">Aparência & Status</h1>
+          <p className="text-sm text-[#5A5A66] mt-1">Personalize a loja e controle o funcionamento</p>
         </div>
         <button 
           onClick={handleSave} 
@@ -56,132 +62,95 @@ export default function AparenciaClient({ initialData }: { initialData: any }) {
           className="bg-[#0F0F12] hover:bg-black text-white px-4 py-2.5 rounded-xl font-semibold text-sm flex items-center gap-2 transition-colors disabled:opacity-50"
         >
           {loading ? <Loader2 className="animate-spin" size={18} /> : <Save size={18} />} 
-          Salvar Alterações
+          Salvar Tudo
         </button>
       </header>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
         <div className="space-y-6">
+          
+          {/* NOVO: Controle de Status */}
+          <div className={`p-6 rounded-2xl border-2 transition-colors ${isOpen ? 'border-green-500 bg-green-50' : 'border-red-500 bg-red-50'}`}>
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                {isOpen ? <Store className="text-green-600" size={28} /> : <PowerOff className="text-red-600" size={28} />}
+                <div>
+                  <h2 className={`font-bold text-lg ${isOpen ? 'text-green-700' : 'text-red-700'}`}>
+                    {isOpen ? 'Loja Aberta' : 'Loja Fechada'}
+                  </h2>
+                  <p className="text-xs text-gray-600">Recebendo pedidos normalmente</p>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => setIsOpen(!isOpen)}
+                className={`relative inline-flex h-8 w-14 items-center rounded-full transition-colors ${isOpen ? 'bg-green-500' : 'bg-gray-300'}`}
+              >
+                <span className={`inline-block h-6 w-6 transform rounded-full bg-white transition-transform ${isOpen ? 'translate-x-7' : 'translate-x-1'}`} />
+              </button>
+            </div>
+
+            {!isOpen && (
+              <div className="mt-4">
+                <label className="text-xs font-bold text-red-700 uppercase mb-1 block">Mensagem para o cliente</label>
+                <input 
+                  type="text" 
+                  value={statusMessage} 
+                  onChange={e => setStatusMessage(e.target.value)}
+                  placeholder="Ex: Voltamos às 18h"
+                  className="w-full px-4 py-3 rounded-xl border border-red-200 focus:border-red-500 text-sm" 
+                />
+              </div>
+            )}
+          </div>
+
           <div className="bg-white p-6 rounded-2xl border border-[#EFEFF3] shadow-sm">
             <h2 className="font-bold text-sm mb-4">Identidade da Loja</h2>
-            
             <div className="space-y-4">
               <div>
-                <label className="text-xs font-bold text-[#5A5A66] uppercase tracking-wider mb-2 block">Logo da Loja</label>
+                <label className="text-xs font-bold text-[#5A5A66] uppercase mb-2 block">Logo da Loja</label>
                 <div 
                   onClick={() => fileInputRef.current?.click()}
-                  className="border-2 border-dashed border-[#EFEFF3] rounded-xl p-4 flex flex-col items-center justify-center cursor-pointer hover:bg-[#F6F6F8] transition-colors relative overflow-hidden h-32"
+                  className="border-2 border-dashed border-[#EFEFF3] rounded-xl p-4 flex flex-col items-center justify-center cursor-pointer hover:bg-[#F6F6F8] h-32"
                 >
                   {logoUrl ? (
                     <img src={logoUrl} alt="Logo" className="max-h-full max-w-full object-contain" />
                   ) : (
                     <>
                       <Upload size={24} className="text-[#9A9AA8] mb-2" />
-                      <span className="text-sm font-medium text-[#5A5A66]">Clique para fazer upload</span>
+                      <span className="text-sm font-medium text-[#5A5A66]">Upload</span>
                     </>
                   )}
                 </div>
                 <input type="file" accept="image/*" ref={fileInputRef} onChange={handleImageUpload} className="hidden" />
               </div>
-
               <div>
-                <label className="text-xs font-bold text-[#5A5A66] uppercase tracking-wider mb-2 block">Nome da Loja</label>
-                <input 
-                  type="text" 
-                  value={storeName} 
-                  onChange={e => setStoreName(e.target.value)}
-                  className="w-full px-4 py-3 rounded-xl border border-[#EFEFF3] focus:border-[#FF5A1F] focus:outline-none text-sm" 
-                />
+                <label className="text-xs font-bold text-[#5A5A66] uppercase mb-2 block">Nome da Loja</label>
+                <input type="text" value={storeName} onChange={e => setStoreName(e.target.value)} className="w-full px-4 py-3 rounded-xl border border-[#EFEFF3] text-sm" />
               </div>
-
               <div>
-                <label className="text-xs font-bold text-[#5A5A66] uppercase tracking-wider mb-2 block">Slogan / Subtítulo</label>
-                <input 
-                  type="text" 
-                  value={slogan} 
-                  onChange={e => setSlogan(e.target.value)}
-                  placeholder="Ex: Pastificio Urbano"
-                  className="w-full px-4 py-3 rounded-xl border border-[#EFEFF3] focus:border-[#FF5A1F] focus:outline-none text-sm" 
-                />
+                <label className="text-xs font-bold text-[#5A5A66] uppercase mb-2 block">Slogan</label>
+                <input type="text" value={slogan} onChange={e => setSlogan(e.target.value)} className="w-full px-4 py-3 rounded-xl border border-[#EFEFF3] text-sm" />
               </div>
-
               <div>
-                <label className="text-xs font-bold text-[#5A5A66] uppercase tracking-wider mb-2 block">WhatsApp para Receber Pedidos</label>
-                <input 
-                  type="text" 
-                  value={whatsappNumber} 
-                  onChange={e => setWhatsappNumber(e.target.value)}
-                  placeholder="Ex: 5511999999999"
-                  className="w-full px-4 py-3 rounded-xl border border-[#EFEFF3] focus:border-[#FF5A1F] focus:outline-none text-sm" 
-                />
+                <label className="text-xs font-bold text-[#5A5A66] uppercase mb-2 block">WhatsApp (Pedidos)</label>
+                <input type="text" value={whatsappNumber} onChange={e => setWhatsappNumber(e.target.value)} className="w-full px-4 py-3 rounded-xl border border-[#EFEFF3] text-sm" />
               </div>
-
               <div>
-                <label className="text-xs font-bold text-[#5A5A66] uppercase tracking-wider mb-2 block">Meta de Frete Grátis (R$)</label>
-                <input 
-                  type="number" 
-                  value={freeShippingThreshold} 
-                  onChange={e => setFreeShippingThreshold(Number(e.target.value))}
-                  placeholder="80.00"
-                  className="w-full px-4 py-3 rounded-xl border border-[#EFEFF3] focus:border-[#FF5A1F] focus:outline-none text-sm" 
-                />
-              </div>
-            </div>
-          </div>
-
-          <div className="bg-white p-6 rounded-2xl border border-[#EFEFF3] shadow-sm">
-            <h2 className="font-bold text-sm mb-4">Cores do Tema</h2>
-            <div className="space-y-4">
-              <div>
-                <label className="text-xs font-bold text-[#5A5A66] uppercase tracking-wider mb-2 block">Cor Principal</label>
-                <div className="flex gap-2">
-                  <input 
-                    type="color" 
-                    value={primaryColor} 
-                    onChange={e => setPrimaryColor(e.target.value)}
-                    className="w-12 h-12 rounded-lg cursor-pointer border-0 p-0" 
-                  />
-                  <input 
-                    type="text" 
-                    value={primaryColor} 
-                    onChange={e => setPrimaryColor(e.target.value)}
-                    className="flex-1 px-4 rounded-xl border border-[#EFEFF3] font-mono text-sm uppercase" 
-                  />
-                </div>
+                <label className="text-xs font-bold text-[#5A5A66] uppercase mb-2 block">Frete Grátis (R$)</label>
+                <input type="number" value={freeShippingThreshold} onChange={e => setFreeShippingThreshold(Number(e.target.value))} className="w-full px-4 py-3 rounded-xl border border-[#EFEFF3] text-sm" />
               </div>
             </div>
           </div>
         </div>
 
-        {/* Preview em Tempo Real */}
-        <div className="bg-white p-6 rounded-2xl border border-[#EFEFF3] shadow-sm sticky top-8 h-fit">
-          <h2 className="font-bold text-sm mb-4">Preview em Tempo Real</h2>
-          <div className="border border-[#EFEFF3] rounded-xl overflow-hidden">
-            <div className="bg-white p-4 flex items-center gap-3 border-b border-[#EFEFF3]">
-              {logoUrl ? (
-                <img src={logoUrl} alt="Logo" className="w-8 h-8 rounded-lg object-cover" />
-              ) : (
-                <div className="w-8 h-8 rounded-lg" style={{ backgroundColor: primaryColor }}></div>
-              )}
-              <div>
-                <div className="font-bold text-sm leading-tight">{storeName || 'Nome da Loja'}</div>
-                <div className="text-[10px] text-[#9A9AA8] uppercase tracking-wider">{slogan || 'Subtítulo'}</div>
-              </div>
-            </div>
-            <div className="p-4 bg-[#FAFAFB]">
-              <div className="bg-white p-3 rounded-xl border border-[#EFEFF3] flex gap-3">
-                <div className="w-12 h-12 rounded-lg bg-[#F6F6F8]"></div>
-                <div>
-                  <div className="text-xs font-bold">Pizza Calabresa</div>
-                  <div className="text-xs font-bold mt-1" style={{ color: primaryColor }}>R$ 45,00</div>
-                </div>
-              </div>
-              <button 
-                className="w-full mt-4 text-white text-xs font-bold py-2 rounded-lg transition-colors" 
-                style={{ backgroundColor: primaryColor }}
-              >
-                Finalizar Pedido
-              </button>
+        {/* Preview e Cores */}
+        <div className="space-y-6">
+           <div className="bg-white p-6 rounded-2xl border border-[#EFEFF3] shadow-sm">
+            <h2 className="font-bold text-sm mb-4">Cor Principal</h2>
+            <div className="flex gap-2">
+              <input type="color" value={primaryColor} onChange={e => setPrimaryColor(e.target.value)} className="w-12 h-12 rounded-lg cursor-pointer border-0 p-0" />
+              <input type="text" value={primaryColor} onChange={e => setPrimaryColor(e.target.value)} className="flex-1 px-4 rounded-xl border border-[#EFEFF3] font-mono text-sm uppercase" />
             </div>
           </div>
         </div>

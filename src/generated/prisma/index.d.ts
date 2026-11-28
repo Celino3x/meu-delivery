@@ -9984,6 +9984,8 @@ export namespace Prisma {
     logoUrl: string | null
     freeShippingThreshold: Decimal | null
     updatedAt: Date | null
+    isOpen: boolean | null
+    statusMessage: string | null
   }
 
   export type StoreSettingsMaxAggregateOutputType = {
@@ -9995,6 +9997,8 @@ export namespace Prisma {
     logoUrl: string | null
     freeShippingThreshold: Decimal | null
     updatedAt: Date | null
+    isOpen: boolean | null
+    statusMessage: string | null
   }
 
   export type StoreSettingsCountAggregateOutputType = {
@@ -10006,6 +10010,8 @@ export namespace Prisma {
     logoUrl: number
     freeShippingThreshold: number
     updatedAt: number
+    isOpen: number
+    statusMessage: number
     _all: number
   }
 
@@ -10027,6 +10033,8 @@ export namespace Prisma {
     logoUrl?: true
     freeShippingThreshold?: true
     updatedAt?: true
+    isOpen?: true
+    statusMessage?: true
   }
 
   export type StoreSettingsMaxAggregateInputType = {
@@ -10038,6 +10046,8 @@ export namespace Prisma {
     logoUrl?: true
     freeShippingThreshold?: true
     updatedAt?: true
+    isOpen?: true
+    statusMessage?: true
   }
 
   export type StoreSettingsCountAggregateInputType = {
@@ -10049,6 +10059,8 @@ export namespace Prisma {
     logoUrl?: true
     freeShippingThreshold?: true
     updatedAt?: true
+    isOpen?: true
+    statusMessage?: true
     _all?: true
   }
 
@@ -10147,6 +10159,8 @@ export namespace Prisma {
     logoUrl: string | null
     freeShippingThreshold: Decimal
     updatedAt: Date
+    isOpen: boolean
+    statusMessage: string | null
     _count: StoreSettingsCountAggregateOutputType | null
     _avg: StoreSettingsAvgAggregateOutputType | null
     _sum: StoreSettingsSumAggregateOutputType | null
@@ -10177,6 +10191,8 @@ export namespace Prisma {
     logoUrl?: boolean
     freeShippingThreshold?: boolean
     updatedAt?: boolean
+    isOpen?: boolean
+    statusMessage?: boolean
   }, ExtArgs["result"]["storeSettings"]>
 
   export type StoreSettingsSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -10188,6 +10204,8 @@ export namespace Prisma {
     logoUrl?: boolean
     freeShippingThreshold?: boolean
     updatedAt?: boolean
+    isOpen?: boolean
+    statusMessage?: boolean
   }, ExtArgs["result"]["storeSettings"]>
 
   export type StoreSettingsSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -10199,6 +10217,8 @@ export namespace Prisma {
     logoUrl?: boolean
     freeShippingThreshold?: boolean
     updatedAt?: boolean
+    isOpen?: boolean
+    statusMessage?: boolean
   }, ExtArgs["result"]["storeSettings"]>
 
   export type StoreSettingsSelectScalar = {
@@ -10210,9 +10230,11 @@ export namespace Prisma {
     logoUrl?: boolean
     freeShippingThreshold?: boolean
     updatedAt?: boolean
+    isOpen?: boolean
+    statusMessage?: boolean
   }
 
-  export type StoreSettingsOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "storeName" | "slogan" | "whatsappNumber" | "primaryColor" | "logoUrl" | "freeShippingThreshold" | "updatedAt", ExtArgs["result"]["storeSettings"]>
+  export type StoreSettingsOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "storeName" | "slogan" | "whatsappNumber" | "primaryColor" | "logoUrl" | "freeShippingThreshold" | "updatedAt" | "isOpen" | "statusMessage", ExtArgs["result"]["storeSettings"]>
 
   export type $StoreSettingsPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "StoreSettings"
@@ -10226,6 +10248,8 @@ export namespace Prisma {
       logoUrl: string | null
       freeShippingThreshold: Prisma.Decimal
       updatedAt: Date
+      isOpen: boolean
+      statusMessage: string | null
     }, ExtArgs["result"]["storeSettings"]>
     composites: {}
   }
@@ -10657,6 +10681,8 @@ export namespace Prisma {
     readonly logoUrl: FieldRef<"StoreSettings", 'String'>
     readonly freeShippingThreshold: FieldRef<"StoreSettings", 'Decimal'>
     readonly updatedAt: FieldRef<"StoreSettings", 'DateTime'>
+    readonly isOpen: FieldRef<"StoreSettings", 'Boolean'>
+    readonly statusMessage: FieldRef<"StoreSettings", 'String'>
   }
     
 
@@ -14300,7 +14326,9 @@ export namespace Prisma {
     primaryColor: 'primaryColor',
     logoUrl: 'logoUrl',
     freeShippingThreshold: 'freeShippingThreshold',
-    updatedAt: 'updatedAt'
+    updatedAt: 'updatedAt',
+    isOpen: 'isOpen',
+    statusMessage: 'statusMessage'
   };
 
   export type StoreSettingsScalarFieldEnum = (typeof StoreSettingsScalarFieldEnum)[keyof typeof StoreSettingsScalarFieldEnum]
@@ -15033,6 +15061,8 @@ export namespace Prisma {
     logoUrl?: StringNullableFilter<"StoreSettings"> | string | null
     freeShippingThreshold?: DecimalFilter<"StoreSettings"> | Decimal | DecimalJsLike | number | string
     updatedAt?: DateTimeFilter<"StoreSettings"> | Date | string
+    isOpen?: BoolFilter<"StoreSettings"> | boolean
+    statusMessage?: StringNullableFilter<"StoreSettings"> | string | null
   }
 
   export type StoreSettingsOrderByWithRelationInput = {
@@ -15044,6 +15074,8 @@ export namespace Prisma {
     logoUrl?: SortOrderInput | SortOrder
     freeShippingThreshold?: SortOrder
     updatedAt?: SortOrder
+    isOpen?: SortOrder
+    statusMessage?: SortOrderInput | SortOrder
   }
 
   export type StoreSettingsWhereUniqueInput = Prisma.AtLeast<{
@@ -15058,6 +15090,8 @@ export namespace Prisma {
     logoUrl?: StringNullableFilter<"StoreSettings"> | string | null
     freeShippingThreshold?: DecimalFilter<"StoreSettings"> | Decimal | DecimalJsLike | number | string
     updatedAt?: DateTimeFilter<"StoreSettings"> | Date | string
+    isOpen?: BoolFilter<"StoreSettings"> | boolean
+    statusMessage?: StringNullableFilter<"StoreSettings"> | string | null
   }, "id">
 
   export type StoreSettingsOrderByWithAggregationInput = {
@@ -15069,6 +15103,8 @@ export namespace Prisma {
     logoUrl?: SortOrderInput | SortOrder
     freeShippingThreshold?: SortOrder
     updatedAt?: SortOrder
+    isOpen?: SortOrder
+    statusMessage?: SortOrderInput | SortOrder
     _count?: StoreSettingsCountOrderByAggregateInput
     _avg?: StoreSettingsAvgOrderByAggregateInput
     _max?: StoreSettingsMaxOrderByAggregateInput
@@ -15088,6 +15124,8 @@ export namespace Prisma {
     logoUrl?: StringNullableWithAggregatesFilter<"StoreSettings"> | string | null
     freeShippingThreshold?: DecimalWithAggregatesFilter<"StoreSettings"> | Decimal | DecimalJsLike | number | string
     updatedAt?: DateTimeWithAggregatesFilter<"StoreSettings"> | Date | string
+    isOpen?: BoolWithAggregatesFilter<"StoreSettings"> | boolean
+    statusMessage?: StringNullableWithAggregatesFilter<"StoreSettings"> | string | null
   }
 
   export type BuilderOptionWhereInput = {
@@ -15820,6 +15858,8 @@ export namespace Prisma {
     logoUrl?: string | null
     freeShippingThreshold?: Decimal | DecimalJsLike | number | string
     updatedAt?: Date | string
+    isOpen?: boolean
+    statusMessage?: string | null
   }
 
   export type StoreSettingsUncheckedCreateInput = {
@@ -15831,6 +15871,8 @@ export namespace Prisma {
     logoUrl?: string | null
     freeShippingThreshold?: Decimal | DecimalJsLike | number | string
     updatedAt?: Date | string
+    isOpen?: boolean
+    statusMessage?: string | null
   }
 
   export type StoreSettingsUpdateInput = {
@@ -15842,6 +15884,8 @@ export namespace Prisma {
     logoUrl?: NullableStringFieldUpdateOperationsInput | string | null
     freeShippingThreshold?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isOpen?: BoolFieldUpdateOperationsInput | boolean
+    statusMessage?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type StoreSettingsUncheckedUpdateInput = {
@@ -15853,6 +15897,8 @@ export namespace Prisma {
     logoUrl?: NullableStringFieldUpdateOperationsInput | string | null
     freeShippingThreshold?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isOpen?: BoolFieldUpdateOperationsInput | boolean
+    statusMessage?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type StoreSettingsCreateManyInput = {
@@ -15864,6 +15910,8 @@ export namespace Prisma {
     logoUrl?: string | null
     freeShippingThreshold?: Decimal | DecimalJsLike | number | string
     updatedAt?: Date | string
+    isOpen?: boolean
+    statusMessage?: string | null
   }
 
   export type StoreSettingsUpdateManyMutationInput = {
@@ -15875,6 +15923,8 @@ export namespace Prisma {
     logoUrl?: NullableStringFieldUpdateOperationsInput | string | null
     freeShippingThreshold?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isOpen?: BoolFieldUpdateOperationsInput | boolean
+    statusMessage?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type StoreSettingsUncheckedUpdateManyInput = {
@@ -15886,6 +15936,8 @@ export namespace Prisma {
     logoUrl?: NullableStringFieldUpdateOperationsInput | string | null
     freeShippingThreshold?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isOpen?: BoolFieldUpdateOperationsInput | boolean
+    statusMessage?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type BuilderOptionCreateInput = {
@@ -16694,6 +16746,8 @@ export namespace Prisma {
     logoUrl?: SortOrder
     freeShippingThreshold?: SortOrder
     updatedAt?: SortOrder
+    isOpen?: SortOrder
+    statusMessage?: SortOrder
   }
 
   export type StoreSettingsAvgOrderByAggregateInput = {
@@ -16709,6 +16763,8 @@ export namespace Prisma {
     logoUrl?: SortOrder
     freeShippingThreshold?: SortOrder
     updatedAt?: SortOrder
+    isOpen?: SortOrder
+    statusMessage?: SortOrder
   }
 
   export type StoreSettingsMinOrderByAggregateInput = {
@@ -16720,6 +16776,8 @@ export namespace Prisma {
     logoUrl?: SortOrder
     freeShippingThreshold?: SortOrder
     updatedAt?: SortOrder
+    isOpen?: SortOrder
+    statusMessage?: SortOrder
   }
 
   export type StoreSettingsSumOrderByAggregateInput = {

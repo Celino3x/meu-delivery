@@ -204,7 +204,9 @@ exports.Prisma.StoreSettingsScalarFieldEnum = {
   primaryColor: 'primaryColor',
   logoUrl: 'logoUrl',
   freeShippingThreshold: 'freeShippingThreshold',
-  updatedAt: 'updatedAt'
+  updatedAt: 'updatedAt',
+  isOpen: 'isOpen',
+  statusMessage: 'statusMessage'
 };
 
 exports.Prisma.BuilderOptionScalarFieldEnum = {

@@ -126,6 +126,8 @@ model StoreSettings {
   logoUrl               String?
   freeShippingThreshold Decimal  @default(80.00) @db.Decimal(10, 2) // <-- Adicionado (Meta de Frete Grátis)
   updatedAt             DateTime @updatedAt
+  isOpen                Boolean  @default(true)
+  statusMessage         String?
 }
 
 // --- MODELOS DO CONSTRUTOR DE MASSAS ---
