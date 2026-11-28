@@ -130,6 +130,22 @@ model StoreSettings {
   storeAddress    String?  // <--- Endereço da loja (Ex: Av. Paulista, 1000)
   storeCity       String?  // <--- Cidade da loja (Ex: São Paulo, SP)
   statusMessage String? 
+  footerText      String?  @default("Embalagem 100% Térmica & Reciclável")
+  footerAddress   String?  @default("Jardins • Pinheiros • Itaim • Vila Madalena")
+  footerEmail     String?
+  footerGoogleUrl String?  // Link para o Google Meu Negócio
+}
+
+// NOVO MODELO DE BANNER
+model Banner {
+  id        String   @id @default(cuid())
+  imageUrl  String
+  title     String?
+  subtitle  String?
+  link      String?  // URL de destino (opcional)
+  active    Boolean  @default(true)
+  sortOrder Int      @default(0)
+  createdAt DateTime @default(now())
 }
 
 // --- MODELOS DO CONSTRUTOR DE MASSAS ---

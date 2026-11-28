@@ -6,17 +6,20 @@ import { useCartStore } from '@/store/useCartStore'
 import ProductModal from './ProductModal'
 import CartDrawer from './CartDrawer'
 import BuilderModal from './BuilderModal'
+import Carousel from './Carousel'
 
 export default function ClientHome({ 
   categories, 
   settings, 
   builderOptions,
-  deliveryRates = [] 
+  deliveryRates = [],
+  banners = []
 }: { 
   categories: any[], 
   settings: any, 
   builderOptions: any[],
-  deliveryRates?: any[] 
+  deliveryRates?: any[],
+  banners?: any[]
 }) {
   const [activeCategory, setActiveCategory] = useState(categories[0]?.id)
   const [search, setSearch] = useState('')
@@ -58,7 +61,7 @@ export default function ClientHome({
   }
 
   return (
-    <div className="min-h-screen pb-24 w-full flex flex-col items-center bg-[#FAF7F2] font-sans text-[#1C1917]">
+    <div className="min-h-screen w-full flex flex-col items-center bg-[#FAF7F2] font-sans text-[#1C1917]">
 
       {/* BANNER DE LOJA FECHADA */}
       {!isStoreOpen && (
@@ -102,7 +105,7 @@ export default function ClientHome({
           </button>
         </header>
 
-        {/* 2. Hero Section (Restaurado) */}
+        {/* 2. Hero Section */}
         <section className="w-full px-4 md:px-6 py-8 md:py-16">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
 
@@ -140,29 +143,34 @@ export default function ClientHome({
             </div>
 
             <div className="lg:col-span-6 relative">
-              <div className="relative rounded-[32px] overflow-hidden shadow-xl aspect-[4/3] bg-[#F2ECE1] border border-[#1C1917]/10">
-                {heroProduct?.imageUrl ? (
-                  <img src={heroProduct.imageUrl} alt="Destaque" className="w-full h-full object-cover" />
-                ) : (
-                  <div className="w-full h-full flex items-center justify-center text-6xl opacity-30">🍝</div>
-                )}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
-                {heroProduct && (
-                  <div className="absolute bottom-6 left-6 right-6 text-white flex justify-between items-end">
-                    <div>
-                      <span className="text-[10px] uppercase tracking-wider text-amber-300 font-bold block mb-1">Destaque do Chef</span>
-                      <p className="font-serif text-xl font-semibold">{heroProduct.name}</p>
+              {/* O CARROSSEL ENTRA AQUI */}
+              {banners.length > 0 ? (
+                <Carousel banners={banners} />
+              ) : (
+                <div className="relative rounded-[32px] overflow-hidden shadow-xl aspect-[4/3] bg-[#F2ECE1] border border-[#1C1917]/10">
+                  {heroProduct?.imageUrl ? (
+                    <img src={heroProduct.imageUrl} alt="Destaque" className="w-full h-full object-cover" />
+                  ) : (
+                    <div className="w-full h-full flex items-center justify-center text-6xl opacity-30">🍝</div>
+                  )}
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                  {heroProduct && (
+                    <div className="absolute bottom-6 left-6 right-6 text-white flex justify-between items-end">
+                      <div>
+                        <span className="text-[10px] uppercase tracking-wider text-amber-300 font-bold block mb-1">Destaque do Chef</span>
+                        <p className="font-serif text-xl font-semibold">{heroProduct.name}</p>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => handleTryAction(() => setSelectedProduct(heroProduct))}
+                        className="bg-white text-black px-4 py-2 rounded-xl text-sm font-bold shadow-lg touch-manipulation"
+                      >
+                        Ver
+                      </button>
                     </div>
-                    <button
-                      type="button"
-                      onClick={() => handleTryAction(() => setSelectedProduct(heroProduct))}
-                      className="bg-white text-black px-4 py-2 rounded-xl text-sm font-bold shadow-lg touch-manipulation"
-                    >
-                      Ver
-                    </button>
-                  </div>
-                )}
-              </div>
+                  )}
+                </div>
+              )}
             </div>
           </div>
         </section>
@@ -230,6 +238,39 @@ export default function ClientHome({
         </section>
 
       </div>
+
+      {/* 4. FOOTER */}
+      <footer className="w-full bg-[#1A1A1A] text-white mt-16 py-12 px-6 pb-24 md:pb-12">
+        <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8">
+          
+          <div className="text-center md:text-left">
+            <h3 className="font-serif text-2xl font-bold mb-1">{settings?.storeName || 'Nonna & Co.'}</h3>
+            <p className="text-sm text-gray-400">{settings?.slogan || 'Pastifício Urbano'} • Massa fresca artesanal todos os dias</p>
+          </div>
+
+          <div className="flex flex-col md:flex-row items-center gap-4 text-xs text-gray-400">
+            <span>{settings?.footerText || 'Embalagem 100% Térmica & Reciclável'}</span>
+            <span className="hidden md:inline">•</span>
+            <span>{settings?.footerAddress || 'Jardins • Pinheiros • Itaim'}</span>
+            {settings?.footerEmail && (
+              <>
+                <span className="hidden md:inline">•</span>
+                <a href={`mailto:${settings.footerEmail}`} className="hover:text-white transition-colors">{settings.footerEmail}</a>
+              </>
+            )}
+          </div>
+          
+          <div className="flex flex-col items-center md:items-end gap-2 text-xs text-gray-500">
+             {settings?.footerGoogleUrl && (
+               <a href={settings.footerGoogleUrl} target="_blank" className="flex items-center gap-1 hover:text-white transition-colors">
+                 <Star size={12} className="fill-yellow-500 text-yellow-500" /> Avalie no Google
+               </a>
+             )}
+             <p>© {new Date().getFullYear()} {settings?.storeName}. Todos os direitos reservados.</p>
+          </div>
+
+        </div>
+      </footer>
 
       {/* MODAIS COM PORTAL */}
       {mounted && selectedProduct && createPortal(

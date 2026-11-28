@@ -1,6 +1,6 @@
 'use client'
 import { useState, useRef } from 'react'
-import { Save, Upload, Loader2, Store, PowerOff, MapPin } from 'lucide-react'
+import { Save, Upload, Loader2, Store, PowerOff, MapPin, Mail, Link as LinkIcon } from 'lucide-react'
 import { useRouter } from 'next/navigation'
 
 export default function AparenciaClient({ initialData }: { initialData: any }) {
@@ -14,6 +14,12 @@ export default function AparenciaClient({ initialData }: { initialData: any }) {
   // Endereço da loja para cálculo de frete
   const [storeAddress, setStoreAddress] = useState(initialData?.storeAddress || '')
   const [storeCity, setStoreCity] = useState(initialData?.storeCity || '')
+
+  // Novos campos do Footer
+  const [footerText, setFooterText] = useState(initialData?.footerText || '')
+  const [footerAddress, setFooterAddress] = useState(initialData?.footerAddress || '')
+  const [footerEmail, setFooterEmail] = useState(initialData?.footerEmail || '')
+  const [footerGoogleUrl, setFooterGoogleUrl] = useState(initialData?.footerGoogleUrl || '')
 
   // Status da Loja
   const [isOpen, setIsOpen] = useState(initialData?.isOpen ?? true)
@@ -38,16 +44,10 @@ export default function AparenciaClient({ initialData }: { initialData: any }) {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ 
-        storeName, 
-        slogan, 
-        primaryColor, 
-        logoUrl, 
-        whatsappNumber, 
-        freeShippingThreshold,
-        storeAddress,
-        storeCity,
-        isOpen,
-        statusMessage
+        storeName, slogan, primaryColor, logoUrl, whatsappNumber, freeShippingThreshold,
+        storeAddress, storeCity,
+        isOpen, statusMessage,
+        footerText, footerAddress, footerEmail, footerGoogleUrl
       })
     })
     setLoading(false)
@@ -149,33 +149,46 @@ export default function AparenciaClient({ initialData }: { initialData: any }) {
             </div>
           </div>
 
-          {/* NOVO: Endereço de Origem do Frete */}
+          {/* Endereço de Origem do Frete */}
           <div className="bg-white p-6 rounded-2xl border border-[#EFEFF3] shadow-sm">
             <h2 className="font-bold text-sm mb-4 flex items-center gap-2">
               <MapPin size={18} className="text-gray-500" />
               Localização da Loja (Origem)
             </h2>
-            <p className="text-xs text-gray-500 mb-4">O sistema usará este endereço para calcular a distância até o cliente.</p>
             <div className="space-y-4">
               <div>
                 <label className="text-xs font-bold text-[#5A5A66] uppercase mb-2 block">Endereço Completo</label>
-                <input 
-                  type="text" 
-                  value={storeAddress} 
-                  onChange={e => setStoreAddress(e.target.value)}
-                  placeholder="Ex: Av. Paulista, 1000"
-                  className="w-full px-4 py-3 rounded-xl border border-[#EFEFF3] text-sm" 
-                />
+                <input type="text" value={storeAddress} onChange={e => setStoreAddress(e.target.value)} placeholder="Ex: Av. Paulista, 1000" className="w-full px-4 py-3 rounded-xl border border-[#EFEFF3] text-sm" />
               </div>
               <div>
                 <label className="text-xs font-bold text-[#5A5A66] uppercase mb-2 block">Cidade / Estado</label>
-                <input 
-                  type="text" 
-                  value={storeCity} 
-                  onChange={e => setStoreCity(e.target.value)}
-                  placeholder="Ex: São Paulo, SP"
-                  className="w-full px-4 py-3 rounded-xl border border-[#EFEFF3] text-sm" 
-                />
+                <input type="text" value={storeCity} onChange={e => setStoreCity(e.target.value)} placeholder="Ex: São Paulo, SP" className="w-full px-4 py-3 rounded-xl border border-[#EFEFF3] text-sm" />
+              </div>
+            </div>
+          </div>
+
+          {/* NOVO: Footer */}
+          <div className="bg-white p-6 rounded-2xl border border-[#EFEFF3] shadow-sm">
+            <h2 className="font-bold text-sm mb-4 flex items-center gap-2">
+              <LinkIcon size={18} className="text-gray-500" />
+              Informações do Rodapé
+            </h2>
+            <div className="space-y-4">
+              <div>
+                <label className="text-xs font-bold text-[#5A5A66] uppercase mb-2 block">Texto Extra (Ex: Embalagem)</label>
+                <input type="text" value={footerText} onChange={e => setFooterText(e.target.value)} placeholder="Embalagem 100% Térmica..." className="w-full px-4 py-3 rounded-xl border border-[#EFEFF3] text-sm" />
+              </div>
+              <div>
+                <label className="text-xs font-bold text-[#5A5A66] uppercase mb-2 block">Bairros / Regiões</label>
+                <input type="text" value={footerAddress} onChange={e => setFooterAddress(e.target.value)} placeholder="Jardins • Pinheiros..." className="w-full px-4 py-3 rounded-xl border border-[#EFEFF3] text-sm" />
+              </div>
+              <div>
+                <label className="text-xs font-bold text-[#5A5A66] uppercase mb-2 block">E-mail de Contato</label>
+                <input type="email" value={footerEmail} onChange={e => setFooterEmail(e.target.value)} placeholder="contato@loja.com" className="w-full px-4 py-3 rounded-xl border border-[#EFEFF3] text-sm" />
+              </div>
+              <div>
+                <label className="text-xs font-bold text-[#5A5A66] uppercase mb-2 block">Link de Avaliação no Google</label>
+                <input type="url" value={footerGoogleUrl} onChange={e => setFooterGoogleUrl(e.target.value)} placeholder="https://g.page/r/..." className="w-full px-4 py-3 rounded-xl border border-[#EFEFF3] text-sm" />
               </div>
             </div>
           </div>

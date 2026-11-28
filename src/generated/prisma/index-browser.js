@@ -208,7 +208,22 @@ exports.Prisma.StoreSettingsScalarFieldEnum = {
   isOpen: 'isOpen',
   storeAddress: 'storeAddress',
   storeCity: 'storeCity',
-  statusMessage: 'statusMessage'
+  statusMessage: 'statusMessage',
+  footerText: 'footerText',
+  footerAddress: 'footerAddress',
+  footerEmail: 'footerEmail',
+  footerGoogleUrl: 'footerGoogleUrl'
+};
+
+exports.Prisma.BannerScalarFieldEnum = {
+  id: 'id',
+  imageUrl: 'imageUrl',
+  title: 'title',
+  subtitle: 'subtitle',
+  link: 'link',
+  active: 'active',
+  sortOrder: 'sortOrder',
+  createdAt: 'createdAt'
 };
 
 exports.Prisma.BuilderOptionScalarFieldEnum = {
@@ -295,6 +310,7 @@ exports.Prisma.ModelName = {
   Order: 'Order',
   OrderItem: 'OrderItem',
   StoreSettings: 'StoreSettings',
+  Banner: 'Banner',
   BuilderOption: 'BuilderOption',
   DeliveryRate: 'DeliveryRate',
   Coupon: 'Coupon'
