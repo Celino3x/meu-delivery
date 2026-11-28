@@ -187,13 +187,14 @@ export default function CartDrawer({ onClose, primaryColor, settings, suggestedP
           items: cart.items
         })
       })
+
+      // CORREÇÃO AQUI: Verifica se a API deu erro antes de mostrar a tela de sucesso
+      if (!res.ok) {
+        const errorData = await res.json()
+        throw new Error(errorData.error || 'Erro ao criar o pedido.')
+      }
       
       const orderData = await res.json()
-      
-      // Prevenção caso a API falhe em retornar o código
-      if (!orderData.code) {
-        orderData.code = 'ERRO'
-      }
 
       let message = `*NOVO PEDIDO #${orderData.code}*\n\n*Cliente:* ${name}\n*Telefone:* ${phone}\n`
       if (!isFreeShipping) {
@@ -236,8 +237,9 @@ export default function CartDrawer({ onClose, primaryColor, settings, suggestedP
       // Tenta abrir o WhatsApp após 1.5 segundos
       setTimeout(() => { window.location.assign(url) }, 1500)
 
-    } catch (error) {
-      alert('Erro ao processar pedido.')
+    } catch (error: any) {
+      // CORREÇÃO AQUI: Mostra o erro real caso o banco recuse o pedido
+      alert(error.message || 'Erro ao processar pedido.')
       setIsRedirecting(false)
     }
   }
@@ -273,7 +275,7 @@ export default function CartDrawer({ onClose, primaryColor, settings, suggestedP
                 const rawPhone = settings?.whatsappNumber || '5511999999999'
                 const cleanPhone = rawPhone.replace(/\D/g, '') 
                 
-                // Pega a mensagem completa salva. Se não achar, faz uma de fallback
+                // Pega a mensagem completa salva
                 const savedMessage = sessionStorage.getItem('whatsapp_message') || `Olá, acabei de fazer o pedido #${orderCreated.code}`
                 
                 window.location.assign(`https://wa.me/${cleanPhone}?text=${encodeURIComponent(savedMessage)}`)

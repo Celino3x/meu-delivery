@@ -111,7 +111,7 @@ model OrderItem {
   id        String  @id @default(cuid())
   orderId   String
   order     Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
-  productId String
+  productId String?
   name      String
   unitPrice Decimal @db.Decimal(10, 2)
   quantity  Int
