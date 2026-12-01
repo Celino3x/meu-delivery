@@ -20,10 +20,14 @@ export async function PUT(req: Request) {
         logoUrl: body.logoUrl,
         whatsappNumber: body.whatsappNumber,
         freeShippingThreshold: freeShippingThreshold,
-        storeAddress: body.storeAddress, // <--- NOVO
-        storeCity: body.storeCity,       // <--- NOVO
         isOpen: body.isOpen ?? true,
         statusMessage: body.statusMessage || '',
+        storeAddress: body.storeAddress,
+        storeCity: body.storeCity,
+        footerText: body.footerText,
+        footerAddress: body.footerAddress,
+        footerEmail: body.footerEmail,
+        footerGoogleUrl: body.footerGoogleUrl,
       },
       create: {
         id: "singleton",
@@ -33,10 +37,14 @@ export async function PUT(req: Request) {
         logoUrl: body.logoUrl,
         whatsappNumber: body.whatsappNumber,
         freeShippingThreshold: freeShippingThreshold,
-        storeAddress: body.storeAddress, // <--- NOVO
-        storeCity: body.storeCity,       // <--- NOVO
         isOpen: body.isOpen ?? true,
         statusMessage: body.statusMessage || '',
+        storeAddress: body.storeAddress,
+        storeCity: body.storeCity,
+        footerText: body.footerText,
+        footerAddress: body.footerAddress,
+        footerEmail: body.footerEmail,
+        footerGoogleUrl: body.footerGoogleUrl,
       },
     })
 

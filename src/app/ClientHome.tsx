@@ -1,7 +1,7 @@
 'use client'
 import { useState, useEffect } from 'react'
 import { createPortal } from 'react-dom'
-import { ShoppingBag, MapPin, Clock, Star, AlertCircle } from 'lucide-react'
+import { ShoppingBag, MapPin, Clock, Star, AlertCircle, UtensilsCrossed } from 'lucide-react'
 import { useCartStore } from '@/store/useCartStore'
 import ProductModal from './ProductModal'
 import CartDrawer from './CartDrawer'
@@ -34,8 +34,6 @@ export default function ClientHome({
   const brandPrimary = settings?.primaryColor || '#C84B31'
   const isStoreOpen = settings?.isOpen ?? true
   const statusMessage = settings?.statusMessage || 'Estamos fechados no momento.'
-
-  const heroProduct = categories.flatMap((c: any) => c.products)[0]
 
   const suggestedProducts = categories
     .filter(cat => 
@@ -107,18 +105,34 @@ export default function ClientHome({
 
         {/* 2. Hero Section */}
         <section className="w-full px-4 md:px-6 py-8 md:py-12">
-          {banners.length > 0 ? (
-            <div className="w-full relative">
+          <div className="relative w-full">
+            {banners.length > 0 ? (
               <Carousel banners={banners} />
-            </div>
-          ) : (
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
-              <div className="space-y-6">
-                <h1 className="font-serif text-5xl font-bold">Sua loja pronta para vender.</h1>
-                <p className="text-[#6B655E]">Cadastre um banner no painel Admin para substituir este texto.</p>
+            ) : (
+              <div className="w-full h-[400px] md:h-[600px] bg-[#F2ECE1] rounded-[32px] flex items-center justify-center">
+                <p className="text-[#6B655E]">Nenhum banner cadastrado.</p>
               </div>
+            )}
+
+            {/* BOTÕES SOBREPOSTOS NO CARROSSEL */}
+            <div className="absolute bottom-8 left-6 md:left-12 flex flex-col sm:flex-row gap-3 z-30">
+              <a
+                href="#cardapio"
+                className="inline-flex items-center justify-center gap-2.5 text-white font-semibold px-7 py-4 rounded-2xl shadow-xl transition-transform hover:-translate-y-0.5 touch-manipulation"
+                style={{ backgroundColor: isStoreOpen ? brandPrimary : '#9CA3AF' }}
+              >
+                <span>Pedir Pratos Prontos</span>
+              </a>
+              <button
+                type="button"
+                onClick={() => handleTryAction(() => setIsBuilderOpen(true))}
+                className={`inline-flex items-center justify-center gap-2.5 bg-white border border-[#1C1917]/15 font-semibold px-7 py-4 rounded-2xl shadow-xl transition-all touch-manipulation ${isStoreOpen ? 'hover:bg-[#F2ECE1]' : 'opacity-50 cursor-not-allowed'}`}
+              >
+                <UtensilsCrossed size={20} style={{ color: isStoreOpen ? brandPrimary : '#9CA3AF' }} />
+                <span>Monte sua Massa</span>
+              </button>
             </div>
-          )}
+          </div>
         </section>
 
         {/* 3. Cardápio */}
@@ -191,7 +205,7 @@ export default function ClientHome({
           
           <div className="text-center md:text-left">
             <h3 className="font-serif text-2xl font-bold mb-1">{settings?.storeName || 'Nonna & Co.'}</h3>
-            <p className="text-sm text-gray-400">{settings?.slogan || 'Pastifício Urbano'} • Massa fresca artesanal todos os dias</p>
+            <p className="text-sm text-gray-400">{settings?.slogan || 'Pastifício Urbano'}</p>
           </div>
 
           <div className="flex flex-col md:flex-row items-center gap-4 text-xs text-gray-400">
@@ -220,34 +234,17 @@ export default function ClientHome({
 
       {/* MODAIS COM PORTAL */}
       {mounted && selectedProduct && createPortal(
-        <ProductModal
-          product={selectedProduct}
-          onClose={() => setSelectedProduct(null)}
-          primaryColor={brandPrimary}
-          isStoreOpen={isStoreOpen}
-        />,
+        <ProductModal product={selectedProduct} onClose={() => setSelectedProduct(null)} primaryColor={brandPrimary} isStoreOpen={isStoreOpen} />,
         document.body
       )}
 
       {mounted && isCartOpen && createPortal(
-        <CartDrawer
-          onClose={() => setIsCartOpen(false)}
-          primaryColor={brandPrimary}
-          settings={settings}
-          suggestedProducts={suggestedProducts}
-          deliveryRates={deliveryRates}
-          isStoreOpen={isStoreOpen}
-        />,
+        <CartDrawer onClose={() => setIsCartOpen(false)} primaryColor={brandPrimary} settings={settings} suggestedProducts={suggestedProducts} deliveryRates={deliveryRates} isStoreOpen={isStoreOpen} />,
         document.body
       )}
 
       {mounted && isBuilderOpen && createPortal(
-        <BuilderModal
-          options={builderOptions}
-          onClose={() => setIsBuilderOpen(false)}
-          primaryColor={brandPrimary}
-          isStoreOpen={isStoreOpen}
-        />,
+        <BuilderModal options={builderOptions} onClose={() => setIsBuilderOpen(false)} primaryColor={brandPrimary} isStoreOpen={isStoreOpen} />,
         document.body
       )}
     </div>
