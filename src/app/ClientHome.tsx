@@ -1,7 +1,7 @@
 'use client'
 import { useState, useEffect } from 'react'
 import { createPortal } from 'react-dom'
-import { ShoppingBag, MapPin, Clock, Star, AlertCircle, UtensilsCrossed, Search } from 'lucide-react'
+import { ShoppingBag, MapPin, Clock, Star, AlertCircle, UtensilsCrossed } from 'lucide-react'
 import { useCartStore } from '@/store/useCartStore'
 import ProductModal from './ProductModal'
 import CartDrawer from './CartDrawer'
@@ -59,7 +59,6 @@ export default function ClientHome({
     action()
   }
 
-  // Verifica se há algum produto para ser renderizado
   const hasProducts = filteredCategories.some(c => c.products.length > 0)
   const hasAnyCategory = categories.length > 0
 
@@ -166,7 +165,6 @@ export default function ClientHome({
               )}
             </div>
 
-            {/* Exibição do Grid ou Aviso de "Em breve" */}
             {!hasProducts ? (
               <div className="w-full bg-white rounded-3xl border border-[#1C1917]/10 p-16 text-center flex flex-col items-center justify-center shadow-sm">
                 <div className="w-20 h-20 bg-[#F2ECE1] rounded-full flex items-center justify-center mb-4 text-4xl">
@@ -178,39 +176,55 @@ export default function ClientHome({
             ) : (
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                 {filteredCategories.map(category => (
-                  category.products.map((product: any) => (
-                    <article
-                      key={product.id}
-                      role="button"
-                      tabIndex={0}
-                      onClick={() => handleTryAction(() => setSelectedProduct(product))}
-                      className={`w-full text-left bg-white rounded-3xl border border-[#1C1917]/10 overflow-hidden flex flex-col transition-shadow group touch-manipulation ${isStoreOpen ? 'hover:shadow-xl cursor-pointer' : 'opacity-70 cursor-not-allowed'}`}
-                    >
-                      <div className="w-full aspect-[16/10] bg-[#F2ECE1] relative overflow-hidden">
-                        {product.imageUrl ? (
-                          <img src={product.imageUrl} alt={product.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-                        ) : (
-                          <div className="w-full h-full flex items-center justify-center text-4xl opacity-30">🍝</div>
-                        )}
-                        <div className="absolute top-3 right-3 bg-white/90 backdrop-blur-sm px-2.5 py-1 rounded-full text-[10px] font-bold flex items-center gap-1 shadow-sm">
-                          <Clock size={12} style={{ color: brandPrimary }} />
-                          <span>25 min</span>
+                  category.products.map((product: any) => {
+                    const isUnavailable = product.available === false
+
+                    return (
+                      <article
+                        key={product.id}
+                        role="button"
+                        tabIndex={0}
+                        onClick={() => {
+                          if (isUnavailable) return alert('Este produto está esgotado no momento.')
+                          handleTryAction(() => setSelectedProduct(product))
+                        }}
+                        className={`w-full text-left bg-white rounded-3xl border border-[#1C1917]/10 overflow-hidden flex flex-col transition-shadow group touch-manipulation ${isUnavailable ? 'opacity-60 cursor-not-allowed' : (isStoreOpen ? 'hover:shadow-xl cursor-pointer' : 'opacity-70 cursor-not-allowed')}`}
+                      >
+                        <div className="w-full aspect-[16/10] bg-[#F2ECE1] relative overflow-hidden">
+                          {product.imageUrl ? (
+                            <img src={product.imageUrl} alt={product.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                          ) : (
+                            <div className="w-full h-full flex items-center justify-center text-4xl opacity-30">🍝</div>
+                          )}
+                          
+                          {isUnavailable && (
+                            <div className="absolute inset-0 bg-black/50 flex items-center justify-center">
+                              <span className="bg-red-600 text-white px-4 py-2 rounded-lg font-bold uppercase tracking-widest text-sm">Esgotado</span>
+                            </div>
+                          )}
+
+                          {!isUnavailable && (
+                            <div className="absolute top-3 right-3 bg-white/90 backdrop-blur-sm px-2.5 py-1 rounded-full text-[10px] font-bold flex items-center gap-1 shadow-sm">
+                              <Clock size={12} style={{ color: brandPrimary }} />
+                              <span>25 min</span>
+                            </div>
+                          )}
                         </div>
-                      </div>
 
-                      <div className="p-5 flex flex-col flex-1">
-                        <h3 className="font-serif text-xl font-bold leading-snug">{product.name}</h3>
-                        <p className="text-xs text-[#6B655E] mt-1 line-clamp-2 flex-1">{product.description}</p>
+                        <div className="p-5 flex flex-col flex-1">
+                          <h3 className="font-serif text-xl font-bold leading-snug">{product.name}</h3>
+                          <p className="text-xs text-[#6B655E] mt-1 line-clamp-2 flex-1">{product.description}</p>
 
-                        <div className="flex items-center justify-between mt-4 pt-4 border-t border-[#1C1917]/5">
-                          <p className="font-serif text-xl font-bold">R$ {Number(product.price).toFixed(2)}</p>
-                          <div className="w-10 h-10 rounded-xl bg-[#F2ECE1] flex items-center justify-center font-bold" style={{ color: brandPrimary }}>
-                            +
+                          <div className="flex items-center justify-between mt-4 pt-4 border-t border-[#1C1917]/5">
+                            <p className="font-serif text-xl font-bold">R$ {Number(product.price).toFixed(2)}</p>
+                            <div className="w-10 h-10 rounded-xl bg-[#F2ECE1] flex items-center justify-center font-bold" style={{ color: isUnavailable ? '#9CA3AF' : brandPrimary }}>
+                              +
+                            </div>
                           </div>
                         </div>
-                      </div>
-                    </article>
-                  ))
+                      </article>
+                    )
+                  })
                 ))}
               </div>
             )}

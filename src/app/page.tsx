@@ -20,12 +20,11 @@ export default async function Home() {
 
   const settings = await prisma.storeSettings.findUnique({ where: { id: 'singleton' } })
   
-  // Busca APENAS categorias ativas e produtos ativos e disponíveis
   const categories = await prisma.category.findMany({ 
     where: { active: true },
     include: { 
       products: { 
-        where: { active: true, available: true },
+        where: { active: true }, // <--- Mudança: removemos o available daqui para o cliente poder ver
         include: { optionGroups: { include: { options: true } } }
       } 
     },
