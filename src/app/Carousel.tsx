@@ -1,6 +1,6 @@
 'use client'
 import { useState, useEffect } from 'react'
-import { Instagram, Facebook, ExternalLink } from 'lucide-react'
+import { ExternalLink, Link as LinkIcon, Share2 } from 'lucide-react'
 
 export default function Carousel({ banners }: { banners: any[] }) {
   const [current, setCurrent] = useState(0)
@@ -40,14 +40,14 @@ export default function Carousel({ banners }: { banners: any[] }) {
               )}
               
               {b.instagram && (
-                <a href={b.instagram} target="_blank" className="w-12 h-12 bg-white/20 backdrop-blur-md rounded-full flex items-center justify-center hover:bg-white/40 transition-colors">
-                  <Instagram size={24} />
+                <a href={b.instagram} target="_blank" className="w-12 h-12 bg-white/20 backdrop-blur-md rounded-full flex items-center justify-center hover:bg-white/40 transition-colors" title="Instagram">
+                  <LinkIcon size={24} />
                 </a>
               )}
               
               {b.facebook && (
-                <a href={b.facebook} target="_blank" className="w-12 h-12 bg-white/20 backdrop-blur-md rounded-full flex items-center justify-center hover:bg-white/40 transition-colors">
-                  <Facebook size={24} />
+                <a href={b.facebook} target="_blank" className="w-12 h-12 bg-white/20 backdrop-blur-md rounded-full flex items-center justify-center hover:bg-white/40 transition-colors" title="Facebook">
+                  <Share2 size={24} />
                 </a>
               )}
             </div>

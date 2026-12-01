@@ -16,13 +16,17 @@ export async function POST(req: Request) {
   if (!session) return NextResponse.json({ error: 'Não autorizado' }, { status: 401 })
 
   const body = await req.json()
+  
   const banner = await prisma.banner.create({
     data: {
       imageUrl: body.imageUrl,
       title: body.title,
       subtitle: body.subtitle,
-      link: body.link,
+      offerLink: body.offerLink || null, // <--- Mudou aqui
+      instagram: body.instagram || null, // <--- Mudou aqui
+      facebook: body.facebook || null,   // <--- Mudou aqui
     }
   })
+  
   return NextResponse.json(banner)
 }
