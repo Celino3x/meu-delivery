@@ -17,7 +17,6 @@ export default function BuilderModal({ options, onClose, primaryColor }: any) {
   const extras = options.filter((o: any) => o.stepType === 'EXTRAS')
   const finalizacoes = options.filter((o: any) => o.stepType === 'FINALIZACAO')
 
-  // Nova função para lidar com o clique no botão "Próximo"
   const handleNextStep = () => {
     if (step === 1 && !selection.FORMATO) return alert('Escolha um formato.')
     if (step === 2 && selection.MOLHO.length === 0) return alert('Escolha pelo menos um molho.')
@@ -87,9 +86,10 @@ export default function BuilderModal({ options, onClose, primaryColor }: any) {
 
   return (
     <div className="fixed inset-0 z-[9999] w-screen h-screen flex items-end sm:items-center justify-center sm:p-4 bg-black/70 backdrop-blur-sm">
-      <div className="bg-[#FAF7F2] w-full max-w-4xl h-[90vh] sm:h-auto sm:max-h-[90vh] rounded-t-3xl sm:rounded-[32px] overflow-hidden flex flex-col shadow-2xl">
+      <div className="bg-[#FAF7F2] w-full max-w-4xl h-[90vh] sm:h-auto sm:max-h-[90vh] rounded-t-3xl sm:rounded-[32px] flex flex-col shadow-2xl overflow-hidden">
         
-        <div className="p-5 bg-white border-b border-[#1C1917]/10 flex justify-between items-center">
+        {/* Cabeçalho Fixo */}
+        <div className="p-5 bg-white border-b border-[#1C1917]/10 flex justify-between items-center flex-shrink-0">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl flex items-center justify-center text-white" style={{ backgroundColor: primaryColor }}>
               <ChefHat size={20} />
@@ -104,7 +104,8 @@ export default function BuilderModal({ options, onClose, primaryColor }: any) {
           </button>
         </div>
 
-        <div className="flex gap-2 p-4 overflow-x-auto hide-scrollbar bg-white border-b border-[#1C1917]/5 touch-pan-x">
+        {/* Abas */}
+        <div className="flex gap-2 p-4 overflow-x-auto hide-scrollbar bg-white border-b border-[#1C1917]/5 touch-pan-x flex-shrink-0">
           {STEPS.map(s => (
             <button 
               key={s.id} 
@@ -118,8 +119,8 @@ export default function BuilderModal({ options, onClose, primaryColor }: any) {
           ))}
         </div>
 
-        <div className="flex-1 overflow-y-auto p-5 pb-24">
-          {/* STEP 1: FORMATO */}
+        {/* Conteúdo Rolável */}
+        <div className="flex-1 overflow-y-auto p-5">
           {step === 1 && (
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
               {formatos.map((f: any) => (
@@ -138,7 +139,6 @@ export default function BuilderModal({ options, onClose, primaryColor }: any) {
             </div>
           )}
 
-          {/* STEP 2: MOLHO */}
           {step === 2 && (
             <div className="space-y-3">
               <p className="text-sm font-semibold text-[#6B655E] mb-2">Você pode escolher mais de um molho.</p>
@@ -164,7 +164,6 @@ export default function BuilderModal({ options, onClose, primaryColor }: any) {
             </div>
           )}
 
-          {/* STEP 3: BASE */}
           {step === 3 && (
             <div className="space-y-3">
               {bases.map((b: any) => (
@@ -181,7 +180,6 @@ export default function BuilderModal({ options, onClose, primaryColor }: any) {
             </div>
           )}
 
-          {/* STEP 4: EXTRAS */}
           {step === 4 && (
             <div className="grid grid-cols-2 gap-3">
               {extras.map((e: any) => {
@@ -204,7 +202,6 @@ export default function BuilderModal({ options, onClose, primaryColor }: any) {
             </div>
           )}
 
-          {/* STEP 5: FINALIZACAO */}
           {step === 5 && (
             <div className="grid grid-cols-2 gap-3">
               {finalizacoes.map((f: any) => {
@@ -228,8 +225,8 @@ export default function BuilderModal({ options, onClose, primaryColor }: any) {
           )}
         </div>
 
-        {/* RODAPÉ FIXO COM BOTÃO PRÓXIMO */}
-        <div className="p-5 border-t border-[#1C1917]/10 bg-white absolute bottom-0 w-full">
+        {/* Rodapé Fixo */}
+        <div className="p-5 border-t border-[#1C1917]/10 bg-white flex-shrink-0">
           <div className="flex items-center justify-between mb-4">
              <div>
                <p className="text-xs text-[#6B655E]">Total do prato</p>

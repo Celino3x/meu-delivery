@@ -34,7 +34,7 @@ export default function ClientHome({
   const brandPrimary = settings?.primaryColor || '#C84B31'
   const isStoreOpen = settings?.isOpen ?? true
   const statusMessage = settings?.statusMessage || 'Estamos fechados no momento.'
-  const showMenu = settings?.showMenu ?? true // NOVO: Controla se o cardápio aparece
+  const showMenu = settings?.showMenu ?? true // <--- AQUI
 
   const suggestedProducts = categories
     .filter(cat => 
@@ -70,7 +70,8 @@ export default function ClientHome({
         </div>
       )}
 
-      <div className="w-full max-w-7xl flex flex-col items-center">
+      {/* CONTAINER PRINCIPAL COM FLEX-GROW PARA EMPURRAR O FOOTER */}
+      <div className="w-full max-w-7xl flex flex-col items-center flex-grow">
 
         {/* 1. Header */}
         <header className={`sticky ${!isStoreOpen ? 'top-[44px]' : 'top-0'} z-30 w-full h-[72px] bg-[#FAF7F2]/90 backdrop-blur-md border-b border-[#1C1917]/10 px-4 md:px-6 flex items-center justify-between gap-4`}>
@@ -104,7 +105,7 @@ export default function ClientHome({
           </button>
         </header>
 
-        {/* 2. Hero Section (Banner + Botões Abaixo) */}
+        {/* 2. Hero Section */}
         <section className="w-full px-4 md:px-6 py-6 md:py-10">
           <div className="w-full relative">
             {banners.length > 0 ? (
@@ -116,10 +117,10 @@ export default function ClientHome({
             )}
           </div>
           
-          {/* Botões movidos para baixo do banner, evitando sobreposição no celular */}
           <div className="flex flex-col sm:flex-row justify-center items-center gap-4 mt-8">
             <a
-              href="#cardapio"
+              href={showMenu ? "#cardapio" : "#"}
+              onClick={(e) => { if (!showMenu) e.preventDefault() }}
               className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 text-white font-semibold px-8 py-4 rounded-2xl shadow-lg transition-transform hover:-translate-y-0.5 touch-manipulation"
               style={{ backgroundColor: isStoreOpen ? brandPrimary : '#9CA3AF' }}
             >
@@ -136,9 +137,9 @@ export default function ClientHome({
           </div>
         </section>
 
-        {/* 3. Cardápio (Controlado pelo showMenu) */}
+        {/* 3. Cardápio - Oculto se showMenu for false */}
         {showMenu && (
-          <section id="cardapio" className="w-full px-4 md:px-6 py-12">
+          <section id="cardapio" className="w-full px-4 md:px-6 py-12 flex-grow">
             <div className="flex flex-col md:flex-row justify-between items-end gap-4 mb-8">
               <div>
                 <span className="text-xs font-bold uppercase tracking-widest" style={{ color: brandPrimary }}>Receitas da Casa</span>
@@ -235,7 +236,7 @@ export default function ClientHome({
         </div>
       </footer>
 
-      {/* MODAIS */}
+      {/* MODAIS COM PORTAL */}
       {mounted && selectedProduct && createPortal(
         <ProductModal product={selectedProduct} onClose={() => setSelectedProduct(null)} primaryColor={brandPrimary} isStoreOpen={isStoreOpen} />,
         document.body
