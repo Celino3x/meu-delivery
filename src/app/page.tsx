@@ -20,6 +20,7 @@ export default async function Home() {
 
   const settings = await prisma.storeSettings.findUnique({ where: { id: 'singleton' } })
   
+  // Busca APENAS categorias ativas e produtos ativos e disponíveis
   const categories = await prisma.category.findMany({ 
     where: { active: true },
     include: { 
@@ -27,7 +28,8 @@ export default async function Home() {
         where: { active: true, available: true },
         include: { optionGroups: { include: { options: true } } }
       } 
-    } 
+    },
+    orderBy: { sortOrder: 'asc' }
   })
 
   const builderOptions = await prisma.builderOption.findMany({
@@ -40,7 +42,6 @@ export default async function Home() {
     orderBy: { minKm: 'asc' }
   })
 
-  // NOVO: Busca os banners ativos
   const banners = await prisma.banner.findMany({
     where: { active: true },
     orderBy: { sortOrder: 'asc' }
@@ -52,7 +53,7 @@ export default async function Home() {
       settings={serialize(settings)} 
       builderOptions={serialize(builderOptions)} 
       deliveryRates={serialize(deliveryRates)}
-      banners={serialize(banners)} // <--- Passando os banners para o cliente
+      banners={serialize(banners)}
     />
   )
 }
