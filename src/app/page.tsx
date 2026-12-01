@@ -24,7 +24,7 @@ export default async function Home() {
     where: { active: true },
     include: { 
       products: { 
-        where: { active: true }, // <--- Mudança: removemos o available daqui para o cliente poder ver
+        where: { active: true }, // <--- MUDANÇA: Trazemos todos os ativos, mesmo os esgotados
         include: { optionGroups: { include: { options: true } } }
       } 
     },
