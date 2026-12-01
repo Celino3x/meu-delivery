@@ -1,6 +1,6 @@
 'use client'
 import { useState, useRef } from 'react'
-import { Save, Upload, Loader2, Store, PowerOff, MapPin, Mail, Link as LinkIcon } from 'lucide-react'
+import { Save, Upload, Loader2, Store, PowerOff, MapPin, Mail, Link as LinkIcon, Eye, EyeOff } from 'lucide-react'
 import { useRouter } from 'next/navigation'
 
 export default function AparenciaClient({ initialData }: { initialData: any }) {
@@ -25,6 +25,9 @@ export default function AparenciaClient({ initialData }: { initialData: any }) {
   const [isOpen, setIsOpen] = useState(initialData?.isOpen ?? true)
   const [statusMessage, setStatusMessage] = useState(initialData?.statusMessage || 'Estamos preparando tudo com carinho. Voltamos em instantes!')
   
+  // NOVO: Controle do Cardápio
+  const [showMenu, setShowMenu] = useState(initialData?.showMenu ?? true)
+  
   const [loading, setLoading] = useState(false)
   const fileInputRef = useRef<HTMLInputElement>(null)
   const router = useRouter()
@@ -47,7 +50,8 @@ export default function AparenciaClient({ initialData }: { initialData: any }) {
         storeName, slogan, primaryColor, logoUrl, whatsappNumber, freeShippingThreshold,
         storeAddress, storeCity,
         isOpen, statusMessage,
-        footerText, footerAddress, footerEmail, footerGoogleUrl
+        footerText, footerAddress, footerEmail, footerGoogleUrl,
+        showMenu // <--- ENVIANDO PARA A API
       })
     })
     setLoading(false)
@@ -110,6 +114,28 @@ export default function AparenciaClient({ initialData }: { initialData: any }) {
             )}
           </div>
 
+          {/* Controle de Exibição do Cardápio (NOVO) */}
+          <div className="bg-white p-6 rounded-2xl border border-[#EFEFF3] shadow-sm">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                {showMenu ? <Eye className="text-blue-600" size={28} /> : <EyeOff className="text-gray-400" size={28} />}
+                <div>
+                  <h2 className="font-bold text-lg text-gray-800">
+                    Exibir Cardápio na Home
+                  </h2>
+                  <p className="text-xs text-gray-600">Mostra a seção de produtos no site.</p>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => setShowMenu(!showMenu)}
+                className={`relative inline-flex h-8 w-14 items-center rounded-full transition-colors ${showMenu ? 'bg-blue-500' : 'bg-gray-300'}`}
+              >
+                <span className={`inline-block h-6 w-6 transform rounded-full bg-white transition-transform ${showMenu ? 'translate-x-7' : 'translate-x-1'}`} />
+              </button>
+            </div>
+          </div>
+
           <div className="bg-white p-6 rounded-2xl border border-[#EFEFF3] shadow-sm">
             <h2 className="font-bold text-sm mb-4">Identidade da Loja</h2>
             <div className="space-y-4">
@@ -167,7 +193,7 @@ export default function AparenciaClient({ initialData }: { initialData: any }) {
             </div>
           </div>
 
-          {/* NOVO: Footer */}
+          {/* Footer */}
           <div className="bg-white p-6 rounded-2xl border border-[#EFEFF3] shadow-sm">
             <h2 className="font-bold text-sm mb-4 flex items-center gap-2">
               <LinkIcon size={18} className="text-gray-500" />

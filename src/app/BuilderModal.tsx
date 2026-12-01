@@ -1,17 +1,12 @@
 'use client'
 import { useState } from 'react'
-import { X, Check, Plus, Minus, ChefHat, Wheat } from 'lucide-react'
+import { X, Check, Plus, Minus, ChefHat, Wheat, ArrowRight } from 'lucide-react'
 import { useCartStore } from '@/store/useCartStore'
 
 export default function BuilderModal({ options, onClose, primaryColor }: any) {
   const [step, setStep] = useState(1)
-  
   const [selection, setSelection] = useState<any>({
-    FORMATO: null, 
-    MOLHO: [], 
-    BASE: null, 
-    EXTRAS: [], 
-    FINALIZACAO: []
+    FORMATO: null, MOLHO: [], BASE: null, EXTRAS: [], FINALIZACAO: []
   })
   const [quantity, setQuantity] = useState(1)
   const addItem = useCartStore(state => state.addItem)
@@ -22,9 +17,18 @@ export default function BuilderModal({ options, onClose, primaryColor }: any) {
   const extras = options.filter((o: any) => o.stepType === 'EXTRAS')
   const finalizacoes = options.filter((o: any) => o.stepType === 'FINALIZACAO')
 
+  // Nova função para lidar com o clique no botão "Próximo"
+  const handleNextStep = () => {
+    if (step === 1 && !selection.FORMATO) return alert('Escolha um formato.')
+    if (step === 2 && selection.MOLHO.length === 0) return alert('Escolha pelo menos um molho.')
+    if (step === 3 && !selection.BASE) return alert('Escolha uma base.')
+    
+    if (step < 5) setStep(step + 1)
+    else handleAdd()
+  }
+
   const handleSelectSingle = (type: string, option: any) => {
     setSelection({ ...selection, [type]: option })
-    if (step < 5) setStep(step + 1)
   }
 
   const handleToggleMulti = (type: string, option: any) => {
@@ -92,7 +96,7 @@ export default function BuilderModal({ options, onClose, primaryColor }: any) {
             </div>
             <div>
               <h2 className="font-serif text-xl font-bold">Monte sua Massa</h2>
-              <p className="text-xs text-[#6B655E]">Personalize cada detalhe.</p>
+              <p className="text-xs text-[#6B655E]">Passo {step} de 5</p>
             </div>
           </div>
           <button type="button" onClick={onClose} className="p-2 bg-[#F2ECE1] rounded-full hover:bg-[#1C1917] hover:text-white transition-colors touch-manipulation">
@@ -114,12 +118,10 @@ export default function BuilderModal({ options, onClose, primaryColor }: any) {
           ))}
         </div>
 
-        <div className="flex-1 overflow-y-auto p-5">
-          
-          {/* STEP 1: FORMATO (Única escolha) */}
+        <div className="flex-1 overflow-y-auto p-5 pb-24">
+          {/* STEP 1: FORMATO */}
           {step === 1 && (
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-              {formatos.length === 0 && <p className="col-span-full text-center text-sm text-[#6B655E]">Nenhum formato cadastrado no admin.</p>}
               {formatos.map((f: any) => (
                 <button 
                   key={f.id} 
@@ -128,9 +130,7 @@ export default function BuilderModal({ options, onClose, primaryColor }: any) {
                   className={`p-4 rounded-2xl border text-left flex flex-col items-center justify-center gap-2 touch-manipulation ${selection.FORMATO?.id === f.id ? 'border-2' : 'border-[#1C1917]/10'}`} 
                   style={selection.FORMATO?.id === f.id ? { borderColor: primaryColor, backgroundColor: `${primaryColor}10` } : {}}
                 >
-                  {/* TROCA DO EMOJI PELO ÍCONE DE TRIGO */}
                   <Wheat size={32} style={{ color: primaryColor }} />
-                  
                   <span className="font-bold text-sm text-center">{f.name}</span>
                   {Number(f.price) > 0 && <span className="text-xs font-bold" style={{ color: primaryColor }}>+ R$ {Number(f.price).toFixed(2)}</span>}
                 </button>
@@ -138,11 +138,10 @@ export default function BuilderModal({ options, onClose, primaryColor }: any) {
             </div>
           )}
 
-          {/* STEP 2: MOLHO (Múltipla escolha) */}
+          {/* STEP 2: MOLHO */}
           {step === 2 && (
             <div className="space-y-3">
               <p className="text-sm font-semibold text-[#6B655E] mb-2">Você pode escolher mais de um molho.</p>
-              {molhos.length === 0 && <p className="text-center text-sm text-[#6B655E]">Nenhum molho cadastrado.</p>}
               {molhos.map((m: any) => {
                 const isSelected = selection.MOLHO.some((sel: any) => sel.id === m.id)
                 return (
@@ -159,17 +158,15 @@ export default function BuilderModal({ options, onClose, primaryColor }: any) {
                       </div>
                       <span className="font-bold text-sm">{m.name}</span>
                     </div>
-                    {Number(m.price) > 0 ? <span className="font-bold text-sm">+ R$ {Number(m.price).toFixed(2)}</span> : <span className="text-xs text-[#6B655E]">Incluso</span>}
                   </button>
                 )
               })}
             </div>
           )}
 
-          {/* STEP 3: BASE (Única escolha) */}
+          {/* STEP 3: BASE */}
           {step === 3 && (
             <div className="space-y-3">
-              {bases.length === 0 && <p className="text-center text-sm text-[#6B655E]">Nenhuma base cadastrada.</p>}
               {bases.map((b: any) => (
                 <button 
                   key={b.id} 
@@ -179,16 +176,14 @@ export default function BuilderModal({ options, onClose, primaryColor }: any) {
                   style={selection.BASE?.id === b.id ? { borderColor: primaryColor, backgroundColor: `${primaryColor}10` } : {}}
                 >
                   <span className="font-bold text-sm">{b.name}</span>
-                  {Number(b.price) > 0 ? <span className="font-bold text-sm">+ R$ {Number(b.price).toFixed(2)}</span> : <span className="text-xs text-[#6B655E]">Incluso</span>}
                 </button>
               ))}
             </div>
           )}
 
-          {/* STEP 4: EXTRAS (Múltipla escolha) */}
+          {/* STEP 4: EXTRAS */}
           {step === 4 && (
             <div className="grid grid-cols-2 gap-3">
-              {extras.length === 0 && <p className="col-span-full text-center text-sm text-[#6B655E]">Nenhum extra cadastrado.</p>}
               {extras.map((e: any) => {
                 const isSelected = selection.EXTRAS.find((x: any) => x.id === e.id)
                 return (
@@ -202,20 +197,16 @@ export default function BuilderModal({ options, onClose, primaryColor }: any) {
                     <div className={`w-5 h-5 rounded border flex items-center justify-center ${isSelected ? 'text-white' : 'border-[#1C1917]/20'}`} style={isSelected ? { backgroundColor: primaryColor, borderColor: primaryColor } : {}}>
                       {isSelected && <Check size={12} />}
                     </div>
-                    <div className="flex-1">
-                      <span className="font-bold text-sm block">{e.name}</span>
-                      {Number(e.price) > 0 && <span className="text-xs font-bold" style={{ color: primaryColor }}>+ R$ {Number(e.price).toFixed(2)}</span>}
-                    </div>
+                    <span className="font-bold text-sm">{e.name}</span>
                   </button>
                 )
               })}
             </div>
           )}
 
-          {/* STEP 5: FINALIZACAO (Múltipla escolha) */}
+          {/* STEP 5: FINALIZACAO */}
           {step === 5 && (
             <div className="grid grid-cols-2 gap-3">
-              {finalizacoes.length === 0 && <p className="col-span-full text-center text-sm text-[#6B655E]">Nenhuma finalização cadastrada.</p>}
               {finalizacoes.map((f: any) => {
                 const isSelected = selection.FINALIZACAO.find((x: any) => x.id === f.id)
                 return (
@@ -229,19 +220,16 @@ export default function BuilderModal({ options, onClose, primaryColor }: any) {
                     <div className={`w-5 h-5 rounded border flex items-center justify-center ${isSelected ? 'text-white' : 'border-[#1C1917]/20'}`} style={isSelected ? { backgroundColor: primaryColor, borderColor: primaryColor } : {}}>
                       {isSelected && <Check size={12} />}
                     </div>
-                    <div className="flex-1">
-                      <span className="font-bold text-sm block">{f.name}</span>
-                      {Number(f.price) > 0 && <span className="text-xs font-bold" style={{ color: primaryColor }}>+ R$ {Number(f.price).toFixed(2)}</span>}
-                    </div>
+                    <span className="font-bold text-sm">{f.name}</span>
                   </button>
                 )
               })}
             </div>
           )}
-
         </div>
 
-        <div className="p-5 border-t border-[#1C1917]/10 bg-white">
+        {/* RODAPÉ FIXO COM BOTÃO PRÓXIMO */}
+        <div className="p-5 border-t border-[#1C1917]/10 bg-white absolute bottom-0 w-full">
           <div className="flex items-center justify-between mb-4">
              <div>
                <p className="text-xs text-[#6B655E]">Total do prato</p>
@@ -254,8 +242,9 @@ export default function BuilderModal({ options, onClose, primaryColor }: any) {
              </div>
           </div>
           
-          <button type="button" onClick={handleAdd} className="w-full text-white font-bold py-4 rounded-2xl flex items-center justify-center gap-2 shadow-lg touch-manipulation" style={{ backgroundColor: primaryColor }}>
-            <Plus size={20} /> Adicionar ao Pedido
+          <button type="button" onClick={handleNextStep} className="w-full text-white font-bold py-4 rounded-2xl flex items-center justify-center gap-2 shadow-lg touch-manipulation" style={{ backgroundColor: primaryColor }}>
+            {step === 5 ? 'Adicionar à Sacola' : 'Avançar'} 
+            {step !== 5 && <ArrowRight size={20} />}
           </button>
         </div>
 

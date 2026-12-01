@@ -212,7 +212,8 @@ exports.Prisma.StoreSettingsScalarFieldEnum = {
   footerText: 'footerText',
   footerAddress: 'footerAddress',
   footerEmail: 'footerEmail',
-  footerGoogleUrl: 'footerGoogleUrl'
+  footerGoogleUrl: 'footerGoogleUrl',
+  showMenu: 'showMenu'
 };
 
 exports.Prisma.BannerScalarFieldEnum = {

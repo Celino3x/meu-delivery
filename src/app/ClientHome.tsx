@@ -34,6 +34,7 @@ export default function ClientHome({
   const brandPrimary = settings?.primaryColor || '#C84B31'
   const isStoreOpen = settings?.isOpen ?? true
   const statusMessage = settings?.statusMessage || 'Estamos fechados no momento.'
+  const showMenu = settings?.showMenu ?? true // NOVO: Controla se o cardápio aparece
 
   const suggestedProducts = categories
     .filter(cat => 
@@ -103,99 +104,101 @@ export default function ClientHome({
           </button>
         </header>
 
-        {/* 2. Hero Section */}
-        <section className="w-full px-4 md:px-6 py-8 md:py-12">
-          <div className="relative w-full">
+        {/* 2. Hero Section (Banner + Botões Abaixo) */}
+        <section className="w-full px-4 md:px-6 py-6 md:py-10">
+          <div className="w-full relative">
             {banners.length > 0 ? (
               <Carousel banners={banners} />
             ) : (
-              <div className="w-full h-[400px] md:h-[600px] bg-[#F2ECE1] rounded-[32px] flex items-center justify-center">
+              <div className="w-full h-[300px] md:h-[500px] bg-[#F2ECE1] rounded-[32px] flex items-center justify-center">
                 <p className="text-[#6B655E]">Nenhum banner cadastrado.</p>
               </div>
             )}
-
-            {/* BOTÕES SOBREPOSTOS NO CARROSSEL */}
-            <div className="absolute bottom-8 left-6 md:left-12 flex flex-col sm:flex-row gap-3 z-30">
-              <a
-                href="#cardapio"
-                className="inline-flex items-center justify-center gap-2.5 text-white font-semibold px-7 py-4 rounded-2xl shadow-xl transition-transform hover:-translate-y-0.5 touch-manipulation"
-                style={{ backgroundColor: isStoreOpen ? brandPrimary : '#9CA3AF' }}
-              >
-                <span>Pedir Pratos Prontos</span>
-              </a>
-              <button
-                type="button"
-                onClick={() => handleTryAction(() => setIsBuilderOpen(true))}
-                className={`inline-flex items-center justify-center gap-2.5 bg-white border border-[#1C1917]/15 font-semibold px-7 py-4 rounded-2xl shadow-xl transition-all touch-manipulation ${isStoreOpen ? 'hover:bg-[#F2ECE1]' : 'opacity-50 cursor-not-allowed'}`}
-              >
-                <UtensilsCrossed size={20} style={{ color: isStoreOpen ? brandPrimary : '#9CA3AF' }} />
-                <span>Monte sua Massa</span>
-              </button>
-            </div>
+          </div>
+          
+          {/* Botões movidos para baixo do banner, evitando sobreposição no celular */}
+          <div className="flex flex-col sm:flex-row justify-center items-center gap-4 mt-8">
+            <a
+              href="#cardapio"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 text-white font-semibold px-8 py-4 rounded-2xl shadow-lg transition-transform hover:-translate-y-0.5 touch-manipulation"
+              style={{ backgroundColor: isStoreOpen ? brandPrimary : '#9CA3AF' }}
+            >
+              <span>Pedir Pratos Prontos</span>
+            </a>
+            <button
+              type="button"
+              onClick={() => handleTryAction(() => setIsBuilderOpen(true))}
+              className={`w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-white border border-[#1C1917]/15 font-semibold px-8 py-4 rounded-2xl shadow-lg transition-all touch-manipulation ${isStoreOpen ? 'hover:bg-[#F2ECE1]' : 'opacity-50 cursor-not-allowed'}`}
+            >
+              <UtensilsCrossed size={20} style={{ color: isStoreOpen ? brandPrimary : '#9CA3AF' }} />
+              <span>Monte sua Massa</span>
+            </button>
           </div>
         </section>
 
-        {/* 3. Cardápio */}
-        <section id="cardapio" className="w-full px-4 md:px-6 py-12">
-          <div className="flex flex-col md:flex-row justify-between items-end gap-4 mb-8">
-            <div>
-              <span className="text-xs font-bold uppercase tracking-widest" style={{ color: brandPrimary }}>Receitas da Casa</span>
-              <h2 className="font-serif text-3xl sm:text-4xl font-bold mt-1">Clássicos do Cardápio</h2>
+        {/* 3. Cardápio (Controlado pelo showMenu) */}
+        {showMenu && (
+          <section id="cardapio" className="w-full px-4 md:px-6 py-12">
+            <div className="flex flex-col md:flex-row justify-between items-end gap-4 mb-8">
+              <div>
+                <span className="text-xs font-bold uppercase tracking-widest" style={{ color: brandPrimary }}>Receitas da Casa</span>
+                <h2 className="font-serif text-3xl sm:text-4xl font-bold mt-1">Clássicos do Cardápio</h2>
+              </div>
+
+              <div className="flex gap-2 overflow-x-auto w-full md:w-auto pb-2 md:pb-0 hide-scrollbar touch-pan-x">
+                {categories.map(cat => (
+                  <button
+                    key={cat.id}
+                    type="button"
+                    onClick={() => setActiveCategory(cat.id)}
+                    className={`px-5 py-2 rounded-full text-xs font-semibold whitespace-nowrap border transition-colors touch-manipulation ${activeCategory === cat.id ? 'text-white border-transparent' : 'bg-white text-[#6B655E] border-[#1C1917]/10'}`}
+                    style={activeCategory === cat.id ? { backgroundColor: brandPrimary } : {}}
+                  >
+                    {cat.name}
+                  </button>
+                ))}
+              </div>
             </div>
 
-            <div className="flex gap-2 overflow-x-auto w-full md:w-auto pb-2 md:pb-0 hide-scrollbar touch-pan-x">
-              {categories.map(cat => (
-                <button
-                  key={cat.id}
-                  type="button"
-                  onClick={() => setActiveCategory(cat.id)}
-                  className={`px-5 py-2 rounded-full text-xs font-semibold whitespace-nowrap border transition-colors touch-manipulation ${activeCategory === cat.id ? 'text-white border-transparent' : 'bg-white text-[#6B655E] border-[#1C1917]/10'}`}
-                  style={activeCategory === cat.id ? { backgroundColor: brandPrimary } : {}}
-                >
-                  {cat.name}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {filteredCategories.map(category => (
-              category.products.map((product: any) => (
-                <article
-                  key={product.id}
-                  role="button"
-                  tabIndex={0}
-                  onClick={() => handleTryAction(() => setSelectedProduct(product))}
-                  className={`w-full text-left bg-white rounded-3xl border border-[#1C1917]/10 overflow-hidden flex flex-col transition-shadow group touch-manipulation ${isStoreOpen ? 'hover:shadow-xl cursor-pointer' : 'opacity-70 cursor-not-allowed'}`}
-                >
-                  <div className="w-full aspect-[16/10] bg-[#F2ECE1] relative overflow-hidden">
-                    {product.imageUrl ? (
-                      <img src={product.imageUrl} alt={product.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-                    ) : (
-                      <div className="w-full h-full flex items-center justify-center text-4xl opacity-30">🍝</div>
-                    )}
-                    <div className="absolute top-3 right-3 bg-white/90 backdrop-blur-sm px-2.5 py-1 rounded-full text-[10px] font-bold flex items-center gap-1 shadow-sm">
-                      <Clock size={12} style={{ color: brandPrimary }} />
-                      <span>25 min</span>
-                    </div>
-                  </div>
-
-                  <div className="p-5 flex flex-col flex-1">
-                    <h3 className="font-serif text-xl font-bold leading-snug">{product.name}</h3>
-                    <p className="text-xs text-[#6B655E] mt-1 line-clamp-2 flex-1">{product.description}</p>
-
-                    <div className="flex items-center justify-between mt-4 pt-4 border-t border-[#1C1917]/5">
-                      <p className="font-serif text-xl font-bold">R$ {Number(product.price).toFixed(2)}</p>
-                      <div className="w-10 h-10 rounded-xl bg-[#F2ECE1] flex items-center justify-center font-bold" style={{ color: brandPrimary }}>
-                        +
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              {filteredCategories.map(category => (
+                category.products.map((product: any) => (
+                  <article
+                    key={product.id}
+                    role="button"
+                    tabIndex={0}
+                    onClick={() => handleTryAction(() => setSelectedProduct(product))}
+                    className={`w-full text-left bg-white rounded-3xl border border-[#1C1917]/10 overflow-hidden flex flex-col transition-shadow group touch-manipulation ${isStoreOpen ? 'hover:shadow-xl cursor-pointer' : 'opacity-70 cursor-not-allowed'}`}
+                  >
+                    <div className="w-full aspect-[16/10] bg-[#F2ECE1] relative overflow-hidden">
+                      {product.imageUrl ? (
+                        <img src={product.imageUrl} alt={product.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                      ) : (
+                        <div className="w-full h-full flex items-center justify-center text-4xl opacity-30">🍝</div>
+                      )}
+                      <div className="absolute top-3 right-3 bg-white/90 backdrop-blur-sm px-2.5 py-1 rounded-full text-[10px] font-bold flex items-center gap-1 shadow-sm">
+                        <Clock size={12} style={{ color: brandPrimary }} />
+                        <span>25 min</span>
                       </div>
                     </div>
-                  </div>
-                </article>
-              ))
-            ))}
-          </div>
-        </section>
+
+                    <div className="p-5 flex flex-col flex-1">
+                      <h3 className="font-serif text-xl font-bold leading-snug">{product.name}</h3>
+                      <p className="text-xs text-[#6B655E] mt-1 line-clamp-2 flex-1">{product.description}</p>
+
+                      <div className="flex items-center justify-between mt-4 pt-4 border-t border-[#1C1917]/5">
+                        <p className="font-serif text-xl font-bold">R$ {Number(product.price).toFixed(2)}</p>
+                        <div className="w-10 h-10 rounded-xl bg-[#F2ECE1] flex items-center justify-center font-bold" style={{ color: brandPrimary }}>
+                          +
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+                ))
+              ))}
+            </div>
+          </section>
+        )}
 
       </div>
 
@@ -232,7 +235,7 @@ export default function ClientHome({
         </div>
       </footer>
 
-      {/* MODAIS COM PORTAL */}
+      {/* MODAIS */}
       {mounted && selectedProduct && createPortal(
         <ProductModal product={selectedProduct} onClose={() => setSelectedProduct(null)} primaryColor={brandPrimary} isStoreOpen={isStoreOpen} />,
         document.body

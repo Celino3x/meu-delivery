@@ -134,6 +134,7 @@ model StoreSettings {
   footerAddress         String?  @default("Jardins • Pinheiros • Itaim • Vila Madalena")
   footerEmail           String?
   footerGoogleUrl       String? // Link para o Google Meu Negócio
+  showMenu              Boolean  @default(true) // NOVO
 }
 
 // NOVO MODELO DE BANNER

@@ -10083,6 +10083,7 @@ export namespace Prisma {
     footerAddress: string | null
     footerEmail: string | null
     footerGoogleUrl: string | null
+    showMenu: boolean | null
   }
 
   export type StoreSettingsMaxAggregateOutputType = {
@@ -10102,6 +10103,7 @@ export namespace Prisma {
     footerAddress: string | null
     footerEmail: string | null
     footerGoogleUrl: string | null
+    showMenu: boolean | null
   }
 
   export type StoreSettingsCountAggregateOutputType = {
@@ -10121,6 +10123,7 @@ export namespace Prisma {
     footerAddress: number
     footerEmail: number
     footerGoogleUrl: number
+    showMenu: number
     _all: number
   }
 
@@ -10150,6 +10153,7 @@ export namespace Prisma {
     footerAddress?: true
     footerEmail?: true
     footerGoogleUrl?: true
+    showMenu?: true
   }
 
   export type StoreSettingsMaxAggregateInputType = {
@@ -10169,6 +10173,7 @@ export namespace Prisma {
     footerAddress?: true
     footerEmail?: true
     footerGoogleUrl?: true
+    showMenu?: true
   }
 
   export type StoreSettingsCountAggregateInputType = {
@@ -10188,6 +10193,7 @@ export namespace Prisma {
     footerAddress?: true
     footerEmail?: true
     footerGoogleUrl?: true
+    showMenu?: true
     _all?: true
   }
 
@@ -10294,6 +10300,7 @@ export namespace Prisma {
     footerAddress: string | null
     footerEmail: string | null
     footerGoogleUrl: string | null
+    showMenu: boolean
     _count: StoreSettingsCountAggregateOutputType | null
     _avg: StoreSettingsAvgAggregateOutputType | null
     _sum: StoreSettingsSumAggregateOutputType | null
@@ -10332,6 +10339,7 @@ export namespace Prisma {
     footerAddress?: boolean
     footerEmail?: boolean
     footerGoogleUrl?: boolean
+    showMenu?: boolean
   }, ExtArgs["result"]["storeSettings"]>
 
   export type StoreSettingsSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -10351,6 +10359,7 @@ export namespace Prisma {
     footerAddress?: boolean
     footerEmail?: boolean
     footerGoogleUrl?: boolean
+    showMenu?: boolean
   }, ExtArgs["result"]["storeSettings"]>
 
   export type StoreSettingsSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -10370,6 +10379,7 @@ export namespace Prisma {
     footerAddress?: boolean
     footerEmail?: boolean
     footerGoogleUrl?: boolean
+    showMenu?: boolean
   }, ExtArgs["result"]["storeSettings"]>
 
   export type StoreSettingsSelectScalar = {
@@ -10389,9 +10399,10 @@ export namespace Prisma {
     footerAddress?: boolean
     footerEmail?: boolean
     footerGoogleUrl?: boolean
+    showMenu?: boolean
   }
 
-  export type StoreSettingsOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "storeName" | "slogan" | "whatsappNumber" | "primaryColor" | "logoUrl" | "freeShippingThreshold" | "updatedAt" | "isOpen" | "storeAddress" | "storeCity" | "statusMessage" | "footerText" | "footerAddress" | "footerEmail" | "footerGoogleUrl", ExtArgs["result"]["storeSettings"]>
+  export type StoreSettingsOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "storeName" | "slogan" | "whatsappNumber" | "primaryColor" | "logoUrl" | "freeShippingThreshold" | "updatedAt" | "isOpen" | "storeAddress" | "storeCity" | "statusMessage" | "footerText" | "footerAddress" | "footerEmail" | "footerGoogleUrl" | "showMenu", ExtArgs["result"]["storeSettings"]>
 
   export type $StoreSettingsPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "StoreSettings"
@@ -10413,6 +10424,7 @@ export namespace Prisma {
       footerAddress: string | null
       footerEmail: string | null
       footerGoogleUrl: string | null
+      showMenu: boolean
     }, ExtArgs["result"]["storeSettings"]>
     composites: {}
   }
@@ -10852,6 +10864,7 @@ export namespace Prisma {
     readonly footerAddress: FieldRef<"StoreSettings", 'String'>
     readonly footerEmail: FieldRef<"StoreSettings", 'String'>
     readonly footerGoogleUrl: FieldRef<"StoreSettings", 'String'>
+    readonly showMenu: FieldRef<"StoreSettings", 'Boolean'>
   }
     
 
@@ -15602,7 +15615,8 @@ export namespace Prisma {
     footerText: 'footerText',
     footerAddress: 'footerAddress',
     footerEmail: 'footerEmail',
-    footerGoogleUrl: 'footerGoogleUrl'
+    footerGoogleUrl: 'footerGoogleUrl',
+    showMenu: 'showMenu'
   };
 
   export type StoreSettingsScalarFieldEnum = (typeof StoreSettingsScalarFieldEnum)[keyof typeof StoreSettingsScalarFieldEnum]
@@ -16359,6 +16373,7 @@ export namespace Prisma {
     footerAddress?: StringNullableFilter<"StoreSettings"> | string | null
     footerEmail?: StringNullableFilter<"StoreSettings"> | string | null
     footerGoogleUrl?: StringNullableFilter<"StoreSettings"> | string | null
+    showMenu?: BoolFilter<"StoreSettings"> | boolean
   }
 
   export type StoreSettingsOrderByWithRelationInput = {
@@ -16378,6 +16393,7 @@ export namespace Prisma {
     footerAddress?: SortOrderInput | SortOrder
     footerEmail?: SortOrderInput | SortOrder
     footerGoogleUrl?: SortOrderInput | SortOrder
+    showMenu?: SortOrder
   }
 
   export type StoreSettingsWhereUniqueInput = Prisma.AtLeast<{
@@ -16400,6 +16416,7 @@ export namespace Prisma {
     footerAddress?: StringNullableFilter<"StoreSettings"> | string | null
     footerEmail?: StringNullableFilter<"StoreSettings"> | string | null
     footerGoogleUrl?: StringNullableFilter<"StoreSettings"> | string | null
+    showMenu?: BoolFilter<"StoreSettings"> | boolean
   }, "id">
 
   export type StoreSettingsOrderByWithAggregationInput = {
@@ -16419,6 +16436,7 @@ export namespace Prisma {
     footerAddress?: SortOrderInput | SortOrder
     footerEmail?: SortOrderInput | SortOrder
     footerGoogleUrl?: SortOrderInput | SortOrder
+    showMenu?: SortOrder
     _count?: StoreSettingsCountOrderByAggregateInput
     _avg?: StoreSettingsAvgOrderByAggregateInput
     _max?: StoreSettingsMaxOrderByAggregateInput
@@ -16446,6 +16464,7 @@ export namespace Prisma {
     footerAddress?: StringNullableWithAggregatesFilter<"StoreSettings"> | string | null
     footerEmail?: StringNullableWithAggregatesFilter<"StoreSettings"> | string | null
     footerGoogleUrl?: StringNullableWithAggregatesFilter<"StoreSettings"> | string | null
+    showMenu?: BoolWithAggregatesFilter<"StoreSettings"> | boolean
   }
 
   export type BannerWhereInput = {
@@ -17265,6 +17284,7 @@ export namespace Prisma {
     footerAddress?: string | null
     footerEmail?: string | null
     footerGoogleUrl?: string | null
+    showMenu?: boolean
   }
 
   export type StoreSettingsUncheckedCreateInput = {
@@ -17284,6 +17304,7 @@ export namespace Prisma {
     footerAddress?: string | null
     footerEmail?: string | null
     footerGoogleUrl?: string | null
+    showMenu?: boolean
   }
 
   export type StoreSettingsUpdateInput = {
@@ -17303,6 +17324,7 @@ export namespace Prisma {
     footerAddress?: NullableStringFieldUpdateOperationsInput | string | null
     footerEmail?: NullableStringFieldUpdateOperationsInput | string | null
     footerGoogleUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    showMenu?: BoolFieldUpdateOperationsInput | boolean
   }
 
   export type StoreSettingsUncheckedUpdateInput = {
@@ -17322,6 +17344,7 @@ export namespace Prisma {
     footerAddress?: NullableStringFieldUpdateOperationsInput | string | null
     footerEmail?: NullableStringFieldUpdateOperationsInput | string | null
     footerGoogleUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    showMenu?: BoolFieldUpdateOperationsInput | boolean
   }
 
   export type StoreSettingsCreateManyInput = {
@@ -17341,6 +17364,7 @@ export namespace Prisma {
     footerAddress?: string | null
     footerEmail?: string | null
     footerGoogleUrl?: string | null
+    showMenu?: boolean
   }
 
   export type StoreSettingsUpdateManyMutationInput = {
@@ -17360,6 +17384,7 @@ export namespace Prisma {
     footerAddress?: NullableStringFieldUpdateOperationsInput | string | null
     footerEmail?: NullableStringFieldUpdateOperationsInput | string | null
     footerGoogleUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    showMenu?: BoolFieldUpdateOperationsInput | boolean
   }
 
   export type StoreSettingsUncheckedUpdateManyInput = {
@@ -17379,6 +17404,7 @@ export namespace Prisma {
     footerAddress?: NullableStringFieldUpdateOperationsInput | string | null
     footerEmail?: NullableStringFieldUpdateOperationsInput | string | null
     footerGoogleUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    showMenu?: BoolFieldUpdateOperationsInput | boolean
   }
 
   export type BannerCreateInput = {
@@ -18286,6 +18312,7 @@ export namespace Prisma {
     footerAddress?: SortOrder
     footerEmail?: SortOrder
     footerGoogleUrl?: SortOrder
+    showMenu?: SortOrder
   }
 
   export type StoreSettingsAvgOrderByAggregateInput = {
@@ -18309,6 +18336,7 @@ export namespace Prisma {
     footerAddress?: SortOrder
     footerEmail?: SortOrder
     footerGoogleUrl?: SortOrder
+    showMenu?: SortOrder
   }
 
   export type StoreSettingsMinOrderByAggregateInput = {
@@ -18328,6 +18356,7 @@ export namespace Prisma {
     footerAddress?: SortOrder
     footerEmail?: SortOrder
     footerGoogleUrl?: SortOrder
+    showMenu?: SortOrder
   }
 
   export type StoreSettingsSumOrderByAggregateInput = {
