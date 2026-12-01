@@ -220,7 +220,9 @@ exports.Prisma.BannerScalarFieldEnum = {
   imageUrl: 'imageUrl',
   title: 'title',
   subtitle: 'subtitle',
-  link: 'link',
+  offerLink: 'offerLink',
+  instagram: 'instagram',
+  facebook: 'facebook',
   active: 'active',
   sortOrder: 'sortOrder',
   createdAt: 'createdAt'

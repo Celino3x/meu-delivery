@@ -11248,7 +11248,9 @@ export namespace Prisma {
     imageUrl: string | null
     title: string | null
     subtitle: string | null
-    link: string | null
+    offerLink: string | null
+    instagram: string | null
+    facebook: string | null
     active: boolean | null
     sortOrder: number | null
     createdAt: Date | null
@@ -11259,7 +11261,9 @@ export namespace Prisma {
     imageUrl: string | null
     title: string | null
     subtitle: string | null
-    link: string | null
+    offerLink: string | null
+    instagram: string | null
+    facebook: string | null
     active: boolean | null
     sortOrder: number | null
     createdAt: Date | null
@@ -11270,7 +11274,9 @@ export namespace Prisma {
     imageUrl: number
     title: number
     subtitle: number
-    link: number
+    offerLink: number
+    instagram: number
+    facebook: number
     active: number
     sortOrder: number
     createdAt: number
@@ -11291,7 +11297,9 @@ export namespace Prisma {
     imageUrl?: true
     title?: true
     subtitle?: true
-    link?: true
+    offerLink?: true
+    instagram?: true
+    facebook?: true
     active?: true
     sortOrder?: true
     createdAt?: true
@@ -11302,7 +11310,9 @@ export namespace Prisma {
     imageUrl?: true
     title?: true
     subtitle?: true
-    link?: true
+    offerLink?: true
+    instagram?: true
+    facebook?: true
     active?: true
     sortOrder?: true
     createdAt?: true
@@ -11313,7 +11323,9 @@ export namespace Prisma {
     imageUrl?: true
     title?: true
     subtitle?: true
-    link?: true
+    offerLink?: true
+    instagram?: true
+    facebook?: true
     active?: true
     sortOrder?: true
     createdAt?: true
@@ -11411,7 +11423,9 @@ export namespace Prisma {
     imageUrl: string
     title: string | null
     subtitle: string | null
-    link: string | null
+    offerLink: string | null
+    instagram: string | null
+    facebook: string | null
     active: boolean
     sortOrder: number
     createdAt: Date
@@ -11441,7 +11455,9 @@ export namespace Prisma {
     imageUrl?: boolean
     title?: boolean
     subtitle?: boolean
-    link?: boolean
+    offerLink?: boolean
+    instagram?: boolean
+    facebook?: boolean
     active?: boolean
     sortOrder?: boolean
     createdAt?: boolean
@@ -11452,7 +11468,9 @@ export namespace Prisma {
     imageUrl?: boolean
     title?: boolean
     subtitle?: boolean
-    link?: boolean
+    offerLink?: boolean
+    instagram?: boolean
+    facebook?: boolean
     active?: boolean
     sortOrder?: boolean
     createdAt?: boolean
@@ -11463,7 +11481,9 @@ export namespace Prisma {
     imageUrl?: boolean
     title?: boolean
     subtitle?: boolean
-    link?: boolean
+    offerLink?: boolean
+    instagram?: boolean
+    facebook?: boolean
     active?: boolean
     sortOrder?: boolean
     createdAt?: boolean
@@ -11474,13 +11494,15 @@ export namespace Prisma {
     imageUrl?: boolean
     title?: boolean
     subtitle?: boolean
-    link?: boolean
+    offerLink?: boolean
+    instagram?: boolean
+    facebook?: boolean
     active?: boolean
     sortOrder?: boolean
     createdAt?: boolean
   }
 
-  export type BannerOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "imageUrl" | "title" | "subtitle" | "link" | "active" | "sortOrder" | "createdAt", ExtArgs["result"]["banner"]>
+  export type BannerOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "imageUrl" | "title" | "subtitle" | "offerLink" | "instagram" | "facebook" | "active" | "sortOrder" | "createdAt", ExtArgs["result"]["banner"]>
 
   export type $BannerPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "Banner"
@@ -11490,7 +11512,9 @@ export namespace Prisma {
       imageUrl: string
       title: string | null
       subtitle: string | null
-      link: string | null
+      offerLink: string | null
+      instagram: string | null
+      facebook: string | null
       active: boolean
       sortOrder: number
       createdAt: Date
@@ -11921,7 +11945,9 @@ export namespace Prisma {
     readonly imageUrl: FieldRef<"Banner", 'String'>
     readonly title: FieldRef<"Banner", 'String'>
     readonly subtitle: FieldRef<"Banner", 'String'>
-    readonly link: FieldRef<"Banner", 'String'>
+    readonly offerLink: FieldRef<"Banner", 'String'>
+    readonly instagram: FieldRef<"Banner", 'String'>
+    readonly facebook: FieldRef<"Banner", 'String'>
     readonly active: FieldRef<"Banner", 'Boolean'>
     readonly sortOrder: FieldRef<"Banner", 'Int'>
     readonly createdAt: FieldRef<"Banner", 'DateTime'>
@@ -15587,7 +15613,9 @@ export namespace Prisma {
     imageUrl: 'imageUrl',
     title: 'title',
     subtitle: 'subtitle',
-    link: 'link',
+    offerLink: 'offerLink',
+    instagram: 'instagram',
+    facebook: 'facebook',
     active: 'active',
     sortOrder: 'sortOrder',
     createdAt: 'createdAt'
@@ -16428,7 +16456,9 @@ export namespace Prisma {
     imageUrl?: StringFilter<"Banner"> | string
     title?: StringNullableFilter<"Banner"> | string | null
     subtitle?: StringNullableFilter<"Banner"> | string | null
-    link?: StringNullableFilter<"Banner"> | string | null
+    offerLink?: StringNullableFilter<"Banner"> | string | null
+    instagram?: StringNullableFilter<"Banner"> | string | null
+    facebook?: StringNullableFilter<"Banner"> | string | null
     active?: BoolFilter<"Banner"> | boolean
     sortOrder?: IntFilter<"Banner"> | number
     createdAt?: DateTimeFilter<"Banner"> | Date | string
@@ -16439,7 +16469,9 @@ export namespace Prisma {
     imageUrl?: SortOrder
     title?: SortOrderInput | SortOrder
     subtitle?: SortOrderInput | SortOrder
-    link?: SortOrderInput | SortOrder
+    offerLink?: SortOrderInput | SortOrder
+    instagram?: SortOrderInput | SortOrder
+    facebook?: SortOrderInput | SortOrder
     active?: SortOrder
     sortOrder?: SortOrder
     createdAt?: SortOrder
@@ -16453,7 +16485,9 @@ export namespace Prisma {
     imageUrl?: StringFilter<"Banner"> | string
     title?: StringNullableFilter<"Banner"> | string | null
     subtitle?: StringNullableFilter<"Banner"> | string | null
-    link?: StringNullableFilter<"Banner"> | string | null
+    offerLink?: StringNullableFilter<"Banner"> | string | null
+    instagram?: StringNullableFilter<"Banner"> | string | null
+    facebook?: StringNullableFilter<"Banner"> | string | null
     active?: BoolFilter<"Banner"> | boolean
     sortOrder?: IntFilter<"Banner"> | number
     createdAt?: DateTimeFilter<"Banner"> | Date | string
@@ -16464,7 +16498,9 @@ export namespace Prisma {
     imageUrl?: SortOrder
     title?: SortOrderInput | SortOrder
     subtitle?: SortOrderInput | SortOrder
-    link?: SortOrderInput | SortOrder
+    offerLink?: SortOrderInput | SortOrder
+    instagram?: SortOrderInput | SortOrder
+    facebook?: SortOrderInput | SortOrder
     active?: SortOrder
     sortOrder?: SortOrder
     createdAt?: SortOrder
@@ -16483,7 +16519,9 @@ export namespace Prisma {
     imageUrl?: StringWithAggregatesFilter<"Banner"> | string
     title?: StringNullableWithAggregatesFilter<"Banner"> | string | null
     subtitle?: StringNullableWithAggregatesFilter<"Banner"> | string | null
-    link?: StringNullableWithAggregatesFilter<"Banner"> | string | null
+    offerLink?: StringNullableWithAggregatesFilter<"Banner"> | string | null
+    instagram?: StringNullableWithAggregatesFilter<"Banner"> | string | null
+    facebook?: StringNullableWithAggregatesFilter<"Banner"> | string | null
     active?: BoolWithAggregatesFilter<"Banner"> | boolean
     sortOrder?: IntWithAggregatesFilter<"Banner"> | number
     createdAt?: DateTimeWithAggregatesFilter<"Banner"> | Date | string
@@ -17348,7 +17386,9 @@ export namespace Prisma {
     imageUrl: string
     title?: string | null
     subtitle?: string | null
-    link?: string | null
+    offerLink?: string | null
+    instagram?: string | null
+    facebook?: string | null
     active?: boolean
     sortOrder?: number
     createdAt?: Date | string
@@ -17359,7 +17399,9 @@ export namespace Prisma {
     imageUrl: string
     title?: string | null
     subtitle?: string | null
-    link?: string | null
+    offerLink?: string | null
+    instagram?: string | null
+    facebook?: string | null
     active?: boolean
     sortOrder?: number
     createdAt?: Date | string
@@ -17370,7 +17412,9 @@ export namespace Prisma {
     imageUrl?: StringFieldUpdateOperationsInput | string
     title?: NullableStringFieldUpdateOperationsInput | string | null
     subtitle?: NullableStringFieldUpdateOperationsInput | string | null
-    link?: NullableStringFieldUpdateOperationsInput | string | null
+    offerLink?: NullableStringFieldUpdateOperationsInput | string | null
+    instagram?: NullableStringFieldUpdateOperationsInput | string | null
+    facebook?: NullableStringFieldUpdateOperationsInput | string | null
     active?: BoolFieldUpdateOperationsInput | boolean
     sortOrder?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -17381,7 +17425,9 @@ export namespace Prisma {
     imageUrl?: StringFieldUpdateOperationsInput | string
     title?: NullableStringFieldUpdateOperationsInput | string | null
     subtitle?: NullableStringFieldUpdateOperationsInput | string | null
-    link?: NullableStringFieldUpdateOperationsInput | string | null
+    offerLink?: NullableStringFieldUpdateOperationsInput | string | null
+    instagram?: NullableStringFieldUpdateOperationsInput | string | null
+    facebook?: NullableStringFieldUpdateOperationsInput | string | null
     active?: BoolFieldUpdateOperationsInput | boolean
     sortOrder?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -17392,7 +17438,9 @@ export namespace Prisma {
     imageUrl: string
     title?: string | null
     subtitle?: string | null
-    link?: string | null
+    offerLink?: string | null
+    instagram?: string | null
+    facebook?: string | null
     active?: boolean
     sortOrder?: number
     createdAt?: Date | string
@@ -17403,7 +17451,9 @@ export namespace Prisma {
     imageUrl?: StringFieldUpdateOperationsInput | string
     title?: NullableStringFieldUpdateOperationsInput | string | null
     subtitle?: NullableStringFieldUpdateOperationsInput | string | null
-    link?: NullableStringFieldUpdateOperationsInput | string | null
+    offerLink?: NullableStringFieldUpdateOperationsInput | string | null
+    instagram?: NullableStringFieldUpdateOperationsInput | string | null
+    facebook?: NullableStringFieldUpdateOperationsInput | string | null
     active?: BoolFieldUpdateOperationsInput | boolean
     sortOrder?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -17414,7 +17464,9 @@ export namespace Prisma {
     imageUrl?: StringFieldUpdateOperationsInput | string
     title?: NullableStringFieldUpdateOperationsInput | string | null
     subtitle?: NullableStringFieldUpdateOperationsInput | string | null
-    link?: NullableStringFieldUpdateOperationsInput | string | null
+    offerLink?: NullableStringFieldUpdateOperationsInput | string | null
+    instagram?: NullableStringFieldUpdateOperationsInput | string | null
+    facebook?: NullableStringFieldUpdateOperationsInput | string | null
     active?: BoolFieldUpdateOperationsInput | boolean
     sortOrder?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -18287,7 +18339,9 @@ export namespace Prisma {
     imageUrl?: SortOrder
     title?: SortOrder
     subtitle?: SortOrder
-    link?: SortOrder
+    offerLink?: SortOrder
+    instagram?: SortOrder
+    facebook?: SortOrder
     active?: SortOrder
     sortOrder?: SortOrder
     createdAt?: SortOrder
@@ -18302,7 +18356,9 @@ export namespace Prisma {
     imageUrl?: SortOrder
     title?: SortOrder
     subtitle?: SortOrder
-    link?: SortOrder
+    offerLink?: SortOrder
+    instagram?: SortOrder
+    facebook?: SortOrder
     active?: SortOrder
     sortOrder?: SortOrder
     createdAt?: SortOrder
@@ -18313,7 +18369,9 @@ export namespace Prisma {
     imageUrl?: SortOrder
     title?: SortOrder
     subtitle?: SortOrder
-    link?: SortOrder
+    offerLink?: SortOrder
+    instagram?: SortOrder
+    facebook?: SortOrder
     active?: SortOrder
     sortOrder?: SortOrder
     createdAt?: SortOrder

@@ -138,14 +138,16 @@ model StoreSettings {
 
 // NOVO MODELO DE BANNER
 model Banner {
-  id        String   @id @default(cuid())
-  imageUrl  String
-  title     String?
-  subtitle  String?
-  link      String?  // URL de destino (opcional)
-  active    Boolean  @default(true)
-  sortOrder Int      @default(0)
-  createdAt DateTime @default(now())
+  id          String   @id @default(cuid())
+  imageUrl    String
+  title       String?
+  subtitle    String?
+  offerLink   String?  // Link do botão principal (Ofertas/Saiba Mais)
+  instagram   String?  // Link do Instagram
+  facebook    String?  // Link do Facebook
+  active      Boolean  @default(true)
+  sortOrder   Int      @default(0)
+  createdAt   DateTime @default(now())
 }
 
 // --- MODELOS DO CONSTRUTOR DE MASSAS ---

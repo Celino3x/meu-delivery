@@ -1,7 +1,7 @@
 'use client'
 import { useState, useEffect } from 'react'
 import { createPortal } from 'react-dom'
-import { Search, ShoppingBag, MapPin, Clock, Star, UtensilsCrossed, AlertCircle } from 'lucide-react'
+import { ShoppingBag, MapPin, Clock, Star, AlertCircle } from 'lucide-react'
 import { useCartStore } from '@/store/useCartStore'
 import ProductModal from './ProductModal'
 import CartDrawer from './CartDrawer'
@@ -106,73 +106,19 @@ export default function ClientHome({
         </header>
 
         {/* 2. Hero Section */}
-        <section className="w-full px-4 md:px-6 py-8 md:py-16">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-
-            <div className="lg:col-span-6 space-y-6">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#E8F0E7] text-[#2D5A27] text-xs font-semibold border border-[#2D5A27]/15">
-                <Star size={12} className="fill-current" />
-                <span>Feito com ingredientes selecionados</span>
-              </div>
-
-              <h1 className="font-serif text-4xl sm:text-5xl lg:text-[54px] font-bold leading-[1.08] tracking-tight">
-                Massa artesanal feita hoje, na sua mesa em <span className="italic underline decoration-4 underline-offset-4" style={{ color: brandPrimary, textDecorationColor: `${brandPrimary}50` }}>30 min.</span>
-              </h1>
-
-              <p className="text-[#6B655E] text-base sm:text-lg leading-relaxed max-w-xl">
-                Trefilada no bronze para abraçar cada gota do molho e enviada em embalagem térmica selada que preserva o ponto perfeito até a sua porta.
-              </p>
-
-              <div className="flex flex-col sm:flex-row gap-3.5 pt-2">
-                <a
-                  href="#cardapio"
-                  className="inline-flex items-center justify-center gap-2.5 text-white font-semibold px-7 py-4 rounded-2xl shadow-lg transition-transform hover:-translate-y-0.5 touch-manipulation"
-                  style={{ backgroundColor: isStoreOpen ? brandPrimary : '#9CA3AF' }}
-                >
-                  <span>Pedir Pratos Prontos</span>
-                </a>
-                <button
-                  type="button"
-                  onClick={() => handleTryAction(() => setIsBuilderOpen(true))}
-                  className={`inline-flex items-center justify-center gap-2.5 bg-white border border-[#1C1917]/15 font-semibold px-7 py-4 rounded-2xl transition-all touch-manipulation ${isStoreOpen ? 'hover:bg-[#F2ECE1]' : 'opacity-50 cursor-not-allowed'}`}
-                >
-                  <UtensilsCrossed size={20} style={{ color: isStoreOpen ? brandPrimary : '#9CA3AF' }} />
-                  <span>Monte sua Massa</span>
-                </button>
+        <section className="w-full px-4 md:px-6 py-8 md:py-12">
+          {banners.length > 0 ? (
+            <div className="w-full relative">
+              <Carousel banners={banners} />
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+              <div className="space-y-6">
+                <h1 className="font-serif text-5xl font-bold">Sua loja pronta para vender.</h1>
+                <p className="text-[#6B655E]">Cadastre um banner no painel Admin para substituir este texto.</p>
               </div>
             </div>
-
-            <div className="lg:col-span-6 relative">
-              {/* O CARROSSEL ENTRA AQUI */}
-              {banners.length > 0 ? (
-                <Carousel banners={banners} />
-              ) : (
-                <div className="relative rounded-[32px] overflow-hidden shadow-xl aspect-[4/3] bg-[#F2ECE1] border border-[#1C1917]/10">
-                  {heroProduct?.imageUrl ? (
-                    <img src={heroProduct.imageUrl} alt="Destaque" className="w-full h-full object-cover" />
-                  ) : (
-                    <div className="w-full h-full flex items-center justify-center text-6xl opacity-30">🍝</div>
-                  )}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
-                  {heroProduct && (
-                    <div className="absolute bottom-6 left-6 right-6 text-white flex justify-between items-end">
-                      <div>
-                        <span className="text-[10px] uppercase tracking-wider text-amber-300 font-bold block mb-1">Destaque do Chef</span>
-                        <p className="font-serif text-xl font-semibold">{heroProduct.name}</p>
-                      </div>
-                      <button
-                        type="button"
-                        onClick={() => handleTryAction(() => setSelectedProduct(heroProduct))}
-                        className="bg-white text-black px-4 py-2 rounded-xl text-sm font-bold shadow-lg touch-manipulation"
-                      >
-                        Ver
-                      </button>
-                    </div>
-                  )}
-                </div>
-              )}
-            </div>
-          </div>
+          )}
         </section>
 
         {/* 3. Cardápio */}
